@@ -12,20 +12,427 @@
     },
     {
       "path": "CollatzBarriers/BARRIERS.md",
-      "source_sha256": "7c3806fc5c65f4ce6b38e0e546552ed381cbf78ca7fbb49c197a0332bb57f2b0",
+      "source_sha256": "154ee47f25ce12e7a0aeb7cbaf0f74247157bf96c94997e574149b7d99e3343c",
       "source_lines": 52,
-      "reader_sha256": "37225a7447e3b3f2be145e083b92cdda8b590588de6ea30269b83a115d9f73b8",
+      "reader_sha256": "6a010473bb24fc40b50515b0d6d07b23263d91d764d8245c1c0ce0ad79a8b515",
       "reader_lines": 52,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CollatzBarriers/RecordOffsets.lean",
-      "source_sha256": "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
-      "source_lines": 307,
-      "reader_sha256": "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
-      "reader_lines": 307,
+      "path": "CollatzBarriers/Defs.lean",
+      "source_sha256": "3a7e0f9a7f4023e719f38bd74e28064610b250a5573ef601417d17ef419bce51",
+      "source_lines": 483,
+      "reader_sha256": "3a7e0f9a7f4023e719f38bd74e28064610b250a5573ef601417d17ef419bce51",
+      "reader_lines": 483,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
-      "dossier_sha256": "accc9db430a84dcf8ea13c7befbb2558e2d96aa9c9bf94fd209a7b3c964f964c",
+      "dossier_sha256": "5350196c710a33b3fa43c390c0ef4546dfd380f092986beaf8ea6c2e5f53d7ea",
+      "dossier_code_sha256": "3f8ac741bf04bb21ec7cb2860332c7f9bcfd61c35ffdf6d0e16749c7626fd58a",
+      "dossier_doc_slots": [
+        [
+          25,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "mod_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          29,
+          false,
+          "decl_doc"
+        ],
+        [
+          32,
+          false,
+          "decl_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          41,
+          false,
+          "decl_doc"
+        ],
+        [
+          48,
+          false,
+          "decl_doc"
+        ],
+        [
+          49,
+          false,
+          "decl_doc"
+        ],
+        [
+          50,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          57,
+          false,
+          "decl_doc"
+        ],
+        [
+          59,
+          false,
+          "decl_doc"
+        ],
+        [
+          61,
+          false,
+          "decl_doc"
+        ],
+        [
+          63,
+          false,
+          "decl_doc"
+        ],
+        [
+          65,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          70,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          77,
+          false,
+          "decl_doc"
+        ],
+        [
+          80,
+          false,
+          "decl_doc"
+        ],
+        [
+          82,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          96,
+          false,
+          "decl_doc"
+        ],
+        [
+          103,
+          false,
+          "decl_doc"
+        ],
+        [
+          106,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          110,
+          false,
+          "decl_doc"
+        ],
+        [
+          112,
+          false,
+          "decl_doc"
+        ],
+        [
+          115,
+          false,
+          "decl_doc"
+        ],
+        [
+          118,
+          false,
+          "decl_doc"
+        ],
+        [
+          121,
+          false,
+          "decl_doc"
+        ],
+        [
+          124,
+          false,
+          "decl_doc"
+        ],
+        [
+          130,
+          false,
+          "decl_doc"
+        ],
+        [
+          136,
+          false,
+          "decl_doc"
+        ],
+        [
+          138,
+          false,
+          "decl_doc"
+        ],
+        [
+          146,
+          false,
+          "decl_doc"
+        ],
+        [
+          149,
+          false,
+          "decl_doc"
+        ],
+        [
+          155,
+          false,
+          "decl_doc"
+        ],
+        [
+          159,
+          false,
+          "decl_doc"
+        ],
+        [
+          164,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          170,
+          false,
+          "decl_doc"
+        ],
+        [
+          173,
+          false,
+          "decl_doc"
+        ],
+        [
+          180,
+          false,
+          "decl_doc"
+        ],
+        [
+          184,
+          false,
+          "decl_doc"
+        ],
+        [
+          187,
+          false,
+          "decl_doc"
+        ],
+        [
+          191,
+          false,
+          "decl_doc"
+        ],
+        [
+          193,
+          false,
+          "decl_doc"
+        ],
+        [
+          195,
+          false,
+          "decl_doc"
+        ],
+        [
+          197,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          204,
+          false,
+          "decl_doc"
+        ],
+        [
+          206,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          212,
+          false,
+          "decl_doc"
+        ],
+        [
+          214,
+          false,
+          "decl_doc"
+        ],
+        [
+          218,
+          false,
+          "decl_doc"
+        ],
+        [
+          220,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          227,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          233,
+          false,
+          "decl_doc"
+        ],
+        [
+          236,
+          false,
+          "decl_doc"
+        ],
+        [
+          238,
+          false,
+          "decl_doc"
+        ],
+        [
+          240,
+          false,
+          "decl_doc"
+        ],
+        [
+          243,
+          false,
+          "decl_doc"
+        ],
+        [
+          245,
+          false,
+          "decl_doc"
+        ],
+        [
+          247,
+          false,
+          "decl_doc"
+        ],
+        [
+          255,
+          false,
+          "decl_doc"
+        ],
+        [
+          257,
+          false,
+          "decl_doc"
+        ],
+        [
+          262,
+          false,
+          "decl_doc"
+        ],
+        [
+          266,
+          false,
+          "decl_doc"
+        ],
+        [
+          268,
+          false,
+          "decl_doc"
+        ],
+        [
+          270,
+          false,
+          "decl_doc"
+        ],
+        [
+          272,
+          false,
+          "decl_doc"
+        ],
+        [
+          274,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CollatzBarriers/RecordOffsets.lean",
+      "source_sha256": "1163844878ab9ee82f95461cfa916eb7cd05b5a8a801e48a575ee90c6f191919",
+      "source_lines": 311,
+      "reader_sha256": "1163844878ab9ee82f95461cfa916eb7cd05b5a8a801e48a575ee90c6f191919",
+      "reader_lines": 311,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
       "dossier_code_sha256": "061eb36de39f3795951595103f66b413c17828f1611686b66c310448e8e7d6be",
       "dossier_doc_slots": [
         [
@@ -85,8 +492,81 @@
         ]
       ],
       "dossier_sha256s": [
+        "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
         "accc9db430a84dcf8ea13c7befbb2558e2d96aa9c9bf94fd209a7b3c964f964c",
         "dc4583d01fb8ef212395dd9e5bc0d256386c94d9c5e4123856dccd6e44fd55a1"
+      ]
+    },
+    {
+      "path": "CollatzBarriers/SelfCollision.lean",
+      "source_sha256": "3669690727370e50bf9e150546befa1bafb02036628e946950c629cbc87eedc4",
+      "source_lines": 411,
+      "reader_sha256": "3669690727370e50bf9e150546befa1bafb02036628e946950c629cbc87eedc4",
+      "reader_lines": 411,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5fec827ab97a68eed8a79af0814829d8e29df2b510fe65a96b3f2b049a87f72e",
+      "dossier_code_sha256": "82acbee507f4ceb205f2011b547beb10a2da1dd7ea1f97f851355e69f0ca45e7",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ]
       ]
     },
     {
@@ -255,10 +735,10 @@
     },
     {
       "path": "CollatzBarriers/Thm11Reserves.lean",
-      "source_sha256": "45e4cd3ac8bd6892c836ce78aff0c6978edd4a74c7049be26f880fce3174b4d3",
-      "source_lines": 4659,
-      "reader_sha256": "45e4cd3ac8bd6892c836ce78aff0c6978edd4a74c7049be26f880fce3174b4d3",
-      "reader_lines": 4659,
+      "source_sha256": "d7d80f2047a3f9f3333543e2e3ef850f1ce2f1cca29bef716fb9d3354b4bebf6",
+      "source_lines": 4660,
+      "reader_sha256": "d7d80f2047a3f9f3333543e2e3ef850f1ce2f1cca29bef716fb9d3354b4bebf6",
+      "reader_lines": 4660,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "037c06d5ce7263f28e547f3a60e8407c2cb76a88fb411efe3ae30f361d1ac6e2",
       "dossier_code_sha256": "fa96005199f6823cc3fb59e697a1e6adc4d7ba0c1e00a6d4506ee1b711f043bb",
@@ -645,26 +1125,26 @@
     },
     {
       "path": "CollatzBarriers/fidelity.json",
-      "source_sha256": "4b5612064f4d8c1dca787edeef016a774f247ea38e32319457c8e106211040f4",
+      "source_sha256": "a853e18f8a42ae7613567edcc88aa0f51c9e4d95ff09293788a161f3f384fe35",
       "source_lines": 2832,
-      "reader_sha256": "1bb9187147b9ade1d7fb98a55274964337e2137a58fa74b12f37b904304a17c4",
+      "reader_sha256": "aba988e00db926010c588d2ac5feef6bb821e2d1e0b050329a682f9717f5718a",
       "reader_lines": 2798,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CollatzBarriers/receipt.json",
-      "source_sha256": "bbd1a6628c23e422020a25d7f917eb703c4e676e96dbdca5132ed66baf706e43",
-      "source_lines": 10905,
-      "reader_sha256": "a2d3273ab48ad2ffeaa2f60db29ea49f573885de44c4591d7a7eafe4a78699cd",
+      "source_sha256": "14f78256d93f1cd1fac8057e4fafc33a7f77f3c8b0301c3902832ba27512afa2",
+      "source_lines": 10910,
+      "reader_sha256": "acf8267ed42980b6c0304a090e538f485e8ff36a00b171d9037765ebbba5ab15",
       "reader_lines": 10506,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "d416de39bb08f4f3a2aa7e5b9a07ba179be71b105e52afcb684de301833879e9",
-      "source_lines": 58,
-      "reader_sha256": "fd7338a65e6bb0915f46be91466583f98b004652eafb359618279188cc586910",
-      "reader_lines": 60,
+      "source_sha256": "e827e12424db2cd8898ef8547c54457656ba1e562f042e9a9b2669e664a10025",
+      "source_lines": 59,
+      "reader_sha256": "e8c38597a68c0d6d52ca267fac4642ae3a868fbdea1194870e4c36040531adb2",
+      "reader_lines": 61,
       "summary": "reader checksum note added"
     },
     {
@@ -690,9 +1170,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "fff82e5e0c234339ebac70f217e65cd8dcc40811e29e516bec5816fc595d98f0",
+      "source_sha256": "6ce4d2b3c81cba86c9487ab97461a8b64b796a0946dd3f698017b9a864b89aba",
       "source_lines": 386,
-      "reader_sha256": "fc762de6437722459ee92e88e98f8050c896296cb864c96c62f19c436efd15a8",
+      "reader_sha256": "f45d66f2ba162592c44636ff38a89d4f29ce24de48392ce7c2913e65a603c29d",
       "reader_lines": 386,
       "summary": "standalone reader metadata export"
     }

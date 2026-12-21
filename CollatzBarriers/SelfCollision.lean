@@ -44,11 +44,13 @@ Remark 1 and `papers/ouroboros/research/pointwise-witnesses/symbolic-window-entr
    (where `M = max a_y`), then the resulting Hölder bound `(s^{q - 1} M^{q - 2} C_2)^{1/q}` equals
    `(√(s C_2))^{2/q} · (s M)^{1 - 2/q}` — a weighted geometric mean of `√(s C_2)` and `s M` —
    and therefore is ALWAYS `≥ min(√(s C_2), s M)`!
-5. **Contrast Witness (`third_moment_genuine_improvement_witness`):**
-   One fiber of size `8` and `511` fibers of size `1` (`C_2 = 575, C_3 = 1023, s = 8, M = 8`)
-   yields `(s^2 C_3)^{1/3} < s M < √(s C_2)` (`40.30... < 64 < 67.82...`), proving that a genuine
-   arithmetic third-moment bound CAN beat `min(√(s C_2), s M)` even though the trivial `M^{q-2} C_2`
-   bound cannot!
+5. **Scalar Arithmetic Contrast Check (`third_moment_genuine_improvement_witness`):**
+   Checks the exact scalar moment and Hölder inequalities for the histogram parameters
+   corresponding to one fiber of size `8` and `511` fibers of size `1`
+   (`C_2 = 8^2 + 511 · 1^2 = 575`, `C_3 = 8^3 + 511 · 1^3 = 1023`, `s = 8`, `M = 8`):
+   `(s^2 C_3)^{1/3} < s M < √(s C_2)` (`40.30... < 64 < 67.82...`), showing numerically that a
+   genuine third-moment bound can beat `min(√(s C_2), s M)` even though the trivial `M^{q-2} C_2`
+   lifting cannot (without constructing a concrete finite set/map in Lean).
 
 Generated and checked by AI systems.
 -/
@@ -184,11 +186,13 @@ theorem holder_trivial_moment_no_improvement {s C2 M q : ℝ}
     _ ≤ (Real.sqrt (s * C2)) ^ (2 / q) * (s * M) ^ (1 - 2 / q) :=
         mul_le_mul h1 h2 (Real.rpow_nonneg hm_pos.le _) (Real.rpow_nonneg (Real.sqrt_nonneg _) _)
 
-/-- **Contrast Witness (Paper 4, Proof of Theorem 12):**
-One fiber of size `8` and `511` fibers of size `1` gives `C_2 = 575`, `C_3 = 1023`, `M = 8`.
-At menu size `s = 8`, the genuine third-moment Hölder bound `(s^2 C_3)^{1/3} = (64 · 1023)^{1/3}`
-is strictly smaller than BOTH `s M = 64` AND `√(s C_2) = √(8 · 575)` (`40.30... < 64 < 67.82...`)!
-(Verified by exact integer comparisons `8^2 · 1023 < (8 · 8)^3` and `(8 · 8)^2 < 8 · 575`.) -/
+/-- **Scalar Arithmetic Contrast Check (Paper 4, Proof of Theorem 12):**
+Checks the exact scalar inequalities for the histogram parameters of one fiber of size `8` and
+`511` singleton fibers (`C_2 = 8^2 + 511 · 1^2 = 575`, `C_3 = 8^3 + 511 · 1^3 = 1023`, `M = 8`,
+`s = 8`): the third-moment Hölder bound `(s^2 C_3)^{1/3} = (64 · 1023)^{1/3}` is strictly smaller
+than both `s M = 64` and `√(s C_2) = √(8 · 575)` (`40.30... < 64 < 67.82...`), verified by exact
+integer comparisons `8^2 · 1023 < (8 · 8)^3` and `(8 · 8)^2 < 8 · 575` (scalar arithmetic check;
+no concrete finite set/map is constructed in Lean). -/
 theorem third_moment_genuine_improvement_witness :
     (8 ^ 2 + 511 * 1 ^ 2 = 575) ∧
     (8 ^ 3 + 511 * 1 ^ 3 = 1023) ∧
@@ -247,7 +251,7 @@ private theorem rpow_young_le {a b α : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
   rw [hdiv_eq, div_le_one hm_pos] at hlhs
   exact hlhs
 
-/-- **Full Finite-Fiber Higher-Moment Hölder Barrier & Contrast Witness (Paper 4, Theorem 12):**
+/-- **Full Finite-Fiber Higher-Moment Hölder Barrier & Scalar Contrast Check (Paper 4, Theorem 12):**
 Given any finite set `A : Finset α`, fiber map `f : α → β`, fiber cap `M > 0`
 (`∀ z ∈ A.image f, |(fiberOf A f z)| ≤ M`), menu budget `s > 0`, and exponent `q > 2`, let
 `C_2 := ∑_{z ∈ A.image f} |fiberOf A f z|^2` and `C_q := ∑_{z ∈ A.image f} |fiberOf A f z|^q`.
@@ -257,9 +261,11 @@ Given any finite set `A : Finset α`, fiber map `f : α → β`, fiber cap `M > 
    `∑_{z ∈ A.image f} |fiberOf A f z| · r z ≤ (s^{q - 1} · C_q)^{1 / q}`.
 3. *Trivial-lifting non-improvement (when `A.Nonempty`):* Replacing `C_q` by `M^{q - 2} C_2`
    gives `(s^{q - 1} · (M^{q - 2} · C_2))^{1 / q} = (√(s C_2))^{2 / q} · (s M)^{1 - 2 / q} ≥ min(√(s C_2), s M)`.
-4. *Concrete fiber-distribution contrast witness (`q = 3`):* One fiber of size `8` and `511`
-   fibers of size `1` (`M = 8`, `s = 8`, `C_2 = 575`, `C_3 = 1023`) satisfy
-   `(s^2 C_3)^{1 / 3} < s M < √(s C_2)`. -/
+4. *Scalar arithmetic contrast check (`q = 3`):* Verifies the scalar inequalities
+   `(8^2 · (8^3 + 511 · 1^3))^{1 / 3} < 8 · 8 < √(8 · (8^2 + 511 · 1^2))` for the histogram
+   parameters (`M = 8`, `s = 8`, `C_2 = 575`, `C_3 = 1023` for one size-`8` fiber and `511`
+   singletons; Lean verifies the scalar inequalities without constructing a concrete finite set
+   or map). -/
 theorem holder_fiber_moment_barrier_and_counterexample {α β : Type*} [DecidableEq β]
     (A : Finset α) (f : α → β) {s M q : ℝ} (hs : 0 < s) (hM : 0 < M) (hq : 2 < q)
     (hcap : ∀ z ∈ A.image f, ((fiberOf A f z).card : ℝ) ≤ M) :

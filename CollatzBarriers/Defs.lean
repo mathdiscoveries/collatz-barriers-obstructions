@@ -33,9 +33,10 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 /-!
 # Unified Core Definitions for `CollatzBarriers`
 
-Byte-for-byte mirror of the imports, section scope, and all 71 public definitions and
-inductives in `Challenge.lean`, ensuring exact kernel-`Expr` identity (shared `match_1`
-deduplication and identical typeclass synthesis) for Palomar Comparator verification.
+Parallel definition module mirroring the imports, section scope, and all 77 public definitions
+and inductives of `Challenge.lean` in the same order (matching `Challenge.lean`'s definition
+blocks after comments and whitespace are removed, and checked for kernel-`Expr` agreement across
+110 definition comparisons in `CollatzBarriers/receipt.json`) for Palomar Comparator verification.
 
 Generated and checked by AI systems.
 -/

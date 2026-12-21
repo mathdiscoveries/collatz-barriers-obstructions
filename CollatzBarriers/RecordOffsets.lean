@@ -25,7 +25,9 @@ and Structural Obstructions Beyond Two Windows*, Theorem 1(a), Proposition 2, an
 
 1. **Exact `j`-step affine trajectory expansion (`affine_orbit_expansion`):**
    For any real sequence obeying `x_{i+1} = (a_i / b) * x_i + c_i / b`,
-   `x_j = x_0 * ∏_{i < j} (a_i / b) + ∑_{i < j} (c_i / b) * ∏_{k ∈ Ico (i+1) j} (a_k / b)`.
+   `x_j = x_0 * ∏_{i < j} (a_i / b) + ∑_{i < j} (c_i / b) * ∏_{k ∈ Ico (i+1) j} (a_k / b)`
+   (ordinary real division for `b ≠ 0`; at `b = 0`, Lean's totalized real division `r / 0 = 0`
+   gives `x_j = 0` for every `j ≥ 1` without reciprocal cancellation).
 2. **Record-time geometric offset bound (`record_time_geometric_offset_bound`):**
    If `j` is a record time for the tilted log-slope `U_k = S_k + λ k` (`λ > 0`), i.e.,
    `∏_{k ∈ Ico (i+1) j} (|a_k| / b) ≤ exp(-λ · (j - i - 1))` for all `i < j`, and `|c_i| ≤ C`,
@@ -52,7 +54,9 @@ namespace CollatzBarriers
 
 /-! ## 1. Exact Affine Orbit Expansion and Record-Time Geometric Offset Bound -/
 
-/-- Exact `j`-step affine expansion of an orbit `x_{i+1} = (a_i / b) * x_i + c_i / b`. -/
+/-- Exact `j`-step affine expansion of an orbit `x_{i+1} = (a_i / b) * x_i + c_i / b`
+(ordinary real division for `b ≠ 0`; for `b = 0`, Lean's totalized real division `r / 0 = 0`
+gives `x_j = 0` for all `j ≥ 1` without reciprocal cancellation). -/
 theorem affine_orbit_expansion (b : ℝ) (a c x : ℕ → ℝ)
     (hstep : ∀ i : ℕ, x (i + 1) = (a i / b) * x i + c i / b) (j : ℕ) :
     x j = x 0 * (∏ i ∈ Finset.range j, (a i / b)) +

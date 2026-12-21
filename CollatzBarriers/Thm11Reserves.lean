@@ -52,10 +52,11 @@ Theorem 11 (*Inverse-Tree Height-Reserve Ceiling and Decimal First-Moment*):
    shared-lift projection onto the 25-row system.
 4. `cap24_tree_count_from_row_inequalities`: classical inverse-tree cardinality bound
    and surplus exponent bump directly from height-0 lower bound and atomic row inequalities.
-5. `unrestricted_operator_ceiling`: complete reserve-free transfer operator ceiling
-   `s ≤ 1 - 1 / (48 k 3^k)` directly from the transfer series `unrestrictedOp k s W` on its
-   positive convergent domain `s > 0` (the `s ≤ 0` case satisfies the scalar inequality
-   `s ≤ 1 - 1 / (48 k 3^k)` directly without evaluating the series).
+5. `unrestricted_operator_ceiling`: reserve-free transfer-operator ceiling
+   `s ≤ 1 - 1 / (48 k 3^k)` on feasible exponents `s > 0` admitting an admissible weight table
+   `W : Fin (3^k) → ℝ` (positive on unit residues mod `3^k`, zero on multiples of `3`, satisfying
+   `W (x mod 3^k) ≤ unrestrictedOp k s W x` on all unit lifts mod `3^{k+1}`); the `s ≤ 0` case
+   satisfies the scalar inequality directly without evaluating the series.
 6. `decimal_escape_first_moment_ge_93_80`: decimal escaping-orbit first moment `≥ 93 / 80`
    directly from any escaping `T_10` orbit.
 
@@ -2143,15 +2144,15 @@ private theorem unrestricted_operator_gt_one_false {k : ℕ} (hk : 1 ≤ k) {s :
         (1 / 2 : ℝ) * (((N + 1 : ℕ) : ℝ) * (W r5 * (1 - (2 : ℝ) ^ (1 - s)))) by ring]
   linarith
 
-/-- **Complete Reserve-Free Transfer Operator Ceiling `s ≤ 1 - 1 / (48 k 3^k)`
+/-- **Reserve-Free Transfer-Operator Ceiling on Feasible Exponents `s ≤ 1 - 1 / (48 k 3^k)`
 (Paper 4, Theorem 11 / U4):**
 Directly from the concrete reserve-free operator `unrestrictedOp k s W` on `Fin (3 * 3^k)`
 (without taking defect vector `R` or oscillation profile `ω` as inputs!), proves for every
-`k ≥ 1`, every real `s > 0` (the positive convergent domain of the transfer series; the `s ≤ 0`
-case satisfies the scalar inequality `s ≤ 1 - 1 / (48 k 3^k)` directly without evaluating the
-series), and every weight table `W : Fin (3^k) → ℝ` that is strictly positive
-on unit residues (`r % 3 ≠ 0`), vanishes on multiples of `3`, and obeys `W (x mod 3^k) ≤ P_s W x`
-on all `2 * 3^k` unit lifts:
+`k ≥ 1` and every feasible exponent `s > 0` (the positive convergent domain of the transfer
+series; `s ≤ 0` satisfies the scalar inequality `s ≤ 1 - 1 / (48 k 3^k)` directly without
+evaluating the series) that admits an admissible weight table `W : Fin (3^k) → ℝ` — strictly
+positive on unit residues (`r % 3 ≠ 0`), vanishing on multiples of `3`, and obeying
+`W (x mod 3^k) ≤ unrestrictedOp k s W x` on all `2 * 3^k` unit lifts — that
 `s ≤ 1 - 1 / (48 * k * 3^k)` (covering `0 < s < 1/2`, `1/2 ≤ s ≤ 1` via exact zero-sum defect
 identity and derivative bound, and `s > 1` via the disjoint inverse tree rooted at `5`). -/
 theorem unrestricted_operator_ceiling {k : ℕ} (hk : 1 ≤ k) {s : ℝ} (hs : 0 < s)
