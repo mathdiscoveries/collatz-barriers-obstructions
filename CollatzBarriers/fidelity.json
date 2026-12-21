@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "target": "CollatzBarriers",
-  "sources_sha256": "fd8ce56b298dba357eb11c95ad031d516dc1ab6e097c2b7483e81b589f11b78c",
-  "scope": "Generated and checked by AI systems. No human mathematician has yet refereed the proof. This audit covers 79 compared statements and five outside-Lean groups. The resolvent assumes strict common-iterate contraction. Positive and signed transport use separate one-sided (T) hypotheses. The decimal moving-target clock has no outside hypothesis. For the classical composition the tail holds for all k, the coarse estimate and slice results use k ≥ 2^40, and the sharper shell and cumulative estimates require both cover and collision inputs outside the specified bands. The reserve implications retain their row assumptions. The AF result is an equivalence. Domain conventions follow. binaryEntropy — Entropy interpretation on [0,1]. cap24NextH — Reserve edges use v at least cap24FirstV h. fejerKernel — M >= 1 rationalShiftWeight — Overlap uses D positive and R nonnegative. rationalShiftMajorant — Comparison uses D positive and V the natural floor of RD for nonnegative R. afMap — AF orbits use positive states. Binary simulation requires enabledness and excludes 3 and 7. spineComparisonMap — Spine advancement uses seeds t₀ at least two. cap24LiftChild — Only eligible lifts supply child residues. afBinDigits — Canonical binary bodies encode z at least one. afBinWord — Canonical binary words encode z at least one. pushforwardProb — Probability interpretation requires nonnegative weights summing to one on the support. harmonicShellWeight — Use X at least one and X ≤ n < 2X. collatzOddAccel — Odd acceleration starts at positive odd inputs. unrestrictedOp — Series interpretation uses s positive. decOddAccel — Odd acceleration starts at positive odd inputs. binaryTiltEnt — Tilt z is strictly between zero and one. T10PrimeExp — Tracked primes are 3,5,7.",
+  "sources_sha256": "4ec5e0e2914b5f574ca00b545452652a5b3e5932b05642942493b103117e6905",
+  "scope": "Generated and checked by AI systems. No human mathematician has yet refereed the proof. This audit covers 79 compared statements and five outside-Lean groups. The resolvent assumes strict common-iterate contraction. Positive and signed transport use separate one-sided (T) hypotheses. The decimal moving-target clock has no outside hypothesis and holds on a density-one set of starts (at most C_exc X / (log X)^d exceptions in (X, 2X] for sufficiently large X). For the classical composition the tail holds for all k, the coarse estimate and slice results use k ≥ 2^40, and the sharper shell and cumulative estimates require both cover and collision inputs outside the specified bands. The reserve implications retain their row assumptions. The AF result equates AF termination on well-formed words with every positive T_10 orbit hitting 1 or an odd multiple of 5. Domain conventions follow. binaryEntropy — Entropy interpretation on [0,1]. cap24NextH — Reserve edges use v at least cap24FirstV h. fejerKernel — M >= 1 rationalShiftWeight — Overlap uses D positive and R nonnegative. rationalShiftMajorant — Comparison uses D positive and V the natural floor of RD for nonnegative R. afMap — AF orbits use positive states. Binary simulation requires enabledness and excludes 3 and 7. spineComparisonMap — Spine advancement uses seeds t₀ at least two. cap24LiftChild — Only eligible lifts supply child residues. afBinDigits — Canonical binary bodies encode z at least one. afBinWord — Canonical binary words encode z at least one. pushforwardProb — Probability interpretation requires nonnegative weights summing to one on the support. harmonicShellWeight — Use X at least one and X ≤ n < 2X. collatzOddAccel — Odd acceleration starts at positive odd inputs. unrestrictedOp — Series interpretation uses s positive. decOddAccel — Odd acceleration starts at positive odd inputs. binaryTiltEnt — Tilt z is strictly between zero and one. T10PrimeExp — Tracked primes are 3,5,7.",
   "claims": [
     {
       "claim_id": "C1",
@@ -901,7 +901,7 @@
     },
     {
       "claim_id": "U3",
-      "informal_statement": "Independent 128-bit outward-series C11 branch-and-bound rectangle cover (165 wide and 1,171 tight classical rectangles, 1,336 total) certifying the 8-corner exponents `V`, together with Paper 1's finite-sample collision inequality `collisionCount Slice f_k ≤ C_close + C_far` on good shells outside `Ks`.",
+      "informal_statement": "External 128-bit outward-series C11 branch-and-bound rectangle cover (165 wide and 1,171 tight classical rectangles, 1,336 total) supplying the 8-corner exponents `V` (external input whose reported computation is not included in or confirmed by this package snapshot), together with Paper 1's finite-sample collision inequality `collisionCount Slice f_k ≤ C_close + C_far` on good shells outside `Ks`.",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "is_main": false,
@@ -910,7 +910,7 @@
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The 128-bit C11 cover checks for 165 wide and 1,171 tight rectangles have no kernel certificate here. Paper 1’s finite-sample ordered collision estimate for each matching rectangle on eligible shells is a separate assumption. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
+      "outside_lean_barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. Paper 1’s finite-sample ordered collision estimate for each matching rectangle on eligible shells is a separate external hypothesis. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
     },
     {
       "claim_id": "U4",
@@ -936,7 +936,7 @@
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and termination equivalence independently of these solver reports."
+      "outside_lean_barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
     }
   ],
   "external_hypotheses": [
@@ -959,8 +959,8 @@
       "claim_id": "U3",
       "name": "Rectangle certificates and collision input",
       "class": "external_compute_scale",
-      "statement": "Independent 128-bit outward-series C11 branch-and-bound rectangle cover (165 wide and 1,171 tight classical rectangles, 1,336 total) certifying the 8-corner exponents `V`, together with Paper 1's finite-sample collision inequality `collisionCount Slice f_k ≤ C_close + C_far` on good shells outside `Ks`.",
-      "barrier": "The 128-bit C11 cover checks for 165 wide and 1,171 tight rectangles have no kernel certificate here. Paper 1’s finite-sample ordered collision estimate for each matching rectangle on eligible shells is a separate assumption. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
+      "statement": "External 128-bit outward-series C11 branch-and-bound rectangle cover (165 wide and 1,171 tight classical rectangles, 1,336 total) supplying the 8-corner exponents `V` (external input whose reported computation is not included in or confirmed by this package snapshot), together with Paper 1's finite-sample collision inequality `collisionCount Slice f_k ≤ C_close + C_far` on good shells outside `Ks`.",
+      "barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. Paper 1’s finite-sample ordered collision estimate for each matching rectangle on eligible shells is a separate external hypothesis. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
     },
     {
       "claim_id": "U4",
@@ -974,7 +974,7 @@
       "name": "Bounded matrix interpretation search",
       "class": "external_compute_scale",
       "statement": "Bounded SAT matrix-interpretation termination UNSAT grid on the faithful 12-rule avoid-five SRS AF (114 CaDiCaL 1.9.5 UNSAT solver reports across d ∈ {1..5}, natural rw ∈ {2..5}, arctic rw ∈ {3..6}; 54 timeouts, 72 unrun; arctic d = 5, rw = 8 not reached).",
-      "barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and termination equivalence independently of these solver reports."
+      "barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
     }
   ],
   "footgun_signoffs": [

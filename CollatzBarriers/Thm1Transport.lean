@@ -35,8 +35,10 @@ Theorem 1 (*Uniform First-Landing Transport on `T_10`*):
 1. `decimal_nine_step_nonalignment_loops`: all five 9-step non-alignment loop triples on
    the 5-chart decimal chain with exact products `(15, 225, 525, 225, 525)`, ratio `15`,
    additive differences `Δ_s = (320, 100, 200, 800, 400)`, and `lcm = 1600`.
-2. `decimal_reverse_path_mass_exact`: exact telescoping weight `1 / (5 · 2^n)` for every
-   length-`n` reverse path under `P^*(u, s) = π_s / (2 π_u)` and terminal reward `1 / (5 π_s)`.
+2. `decimal_reverse_path_mass_exact`: exact telescoping terminally reweighted reverse-path mass
+   under stationary start `π(u_0)`, edge-supported reverse kernel `P^*(u, s) = π_s / (2 π_u)`,
+   and terminal reward `1 / (5 π(u_n))` (equal to `1 / (5 · 2^n)` on admissible length-`n`
+   paths and `0` on inadmissible paths).
 3. `decimal_stationary_rates_and_log_R_bounds`: exact stationary prime rates `(4/15, 1/6, 1/30)`,
    mean logarithmic drift `μ ∈ (-67080580/10^9, -67080579/10^9)`, first-passage clock
    `1 / (-μ) ∈ (14907444/10^6, 14907445/10^6)`, and fixed-tilt `-log_2 R > 517263 / 10^8`
@@ -79,7 +81,7 @@ theorem decimal_nine_step_nonalignment_loops :
 private theorem decStationaryNum_ne_zero (c : Fin 5) : (decStationaryNum c : ℚ) ≠ 0 := by
   fin_cases c <;> norm_num [decStationaryNum]
 
-/-- **Edge-Supported Reverse-Kernel Path Mass (Paper 4, Theorem 1(b)):**
+/-- **Terminally Reweighted Edge-Supported Reverse-Kernel Path Mass (Paper 4, Theorem 1(b)):**
 For every length `n : ℕ` and every sequence of decimal charts `u : Fin (n + 1) → Fin 5`,
 starting from stationary law `π(u_0)`, stepping via the edge-supported reverse kernel
 `decReverseKernel (u_i) (u_{i+1})` (equal to `π(u_{i+1}) / (2 π(u_i))` on genuine reverse

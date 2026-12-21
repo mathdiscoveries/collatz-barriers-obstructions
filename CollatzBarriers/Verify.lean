@@ -10,9 +10,9 @@ public import CollatzBarriers
 /-!
 # Verification Harness for `CollatzBarriers`
 
-Prints the axiom dependencies of the `176` explicitly listed declarations in
-`CollatzBarriers` (`99` public declarations — `79` compared + `20` library-only — + `77`
-public definitions/inductives = `176` declarations, across `RecordOffsets`,
+Prints the axiom dependencies of the `176` explicitly queried declarations in
+`CollatzBarriers` (`99` public theorems — `79` compared + `20` library-only — + `77`
+public definitions/inductives = `176` explicitly queried declarations, across `RecordOffsets`,
 `TailCutoff`, `SelfCollision`, `SparseEdits`, `Thm1Transport`, `Thm1TransportExt`,
 `Thm1Resolvent`, `Thm1AzumaClock`, `Thm5Bridge`, `Thm5BridgeExt`, `Thm5ConcreteSlices`,
 `Thm11Reserves`, `Thm11DecimalTree`, `Thm14Obstructions`, and `OriginalReductions`).

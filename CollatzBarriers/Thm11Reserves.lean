@@ -53,7 +53,9 @@ Theorem 11 (*Inverse-Tree Height-Reserve Ceiling and Decimal First-Moment*):
 4. `cap24_tree_count_from_row_inequalities`: classical inverse-tree cardinality bound
    and surplus exponent bump directly from height-0 lower bound and atomic row inequalities.
 5. `unrestricted_operator_ceiling`: complete reserve-free transfer operator ceiling
-   `s ≤ 1 - 1 / (48 k 3^k)` directly from `unrestrictedOp k s W` for all real `s`.
+   `s ≤ 1 - 1 / (48 k 3^k)` directly from the transfer series `unrestrictedOp k s W` on its
+   positive convergent domain `s > 0` (the `s ≤ 0` case satisfies the scalar inequality
+   `s ≤ 1 - 1 / (48 k 3^k)` directly without evaluating the series).
 6. `decimal_escape_first_moment_ge_93_80`: decimal escaping-orbit first moment `≥ 93 / 80`
    directly from any escaping `T_10` orbit.
 
@@ -2145,8 +2147,9 @@ private theorem unrestricted_operator_gt_one_false {k : ℕ} (hk : 1 ≤ k) {s :
 (Paper 4, Theorem 11 / U4):**
 Directly from the concrete reserve-free operator `unrestrictedOp k s W` on `Fin (3 * 3^k)`
 (without taking defect vector `R` or oscillation profile `ω` as inputs!), proves for every
-`k ≥ 1`, every real `s > 0` (the convergent real-`tsum` domain; `s ≤ 0` satisfies the scalar
-ceiling trivially), and every weight table `W : Fin (3^k) → ℝ` that is strictly positive
+`k ≥ 1`, every real `s > 0` (the positive convergent domain of the transfer series; the `s ≤ 0`
+case satisfies the scalar inequality `s ≤ 1 - 1 / (48 k 3^k)` directly without evaluating the
+series), and every weight table `W : Fin (3^k) → ℝ` that is strictly positive
 on unit residues (`r % 3 ≠ 0`), vanishes on multiples of `3`, and obeys `W (x mod 3^k) ≤ P_s W x`
 on all `2 * 3^k` unit lifts:
 `s ≤ 1 - 1 / (48 * k * 3^k)` (covering `0 < s < 1/2`, `1/2 ≤ s ≤ 1` via exact zero-sum defect

@@ -85,8 +85,9 @@ Theorem 14 (*Four Structural Obstructions Beyond Two Windows*):
    decimal tilted-flow word lower bounds, multi-block concatenation, and sharp deadline walls.
 9. `failed_stage_division_budget`: Theorem 14(b) asymptotic affine division-budget obstruction.
 10. `af_simulation_normalization_and_termination`: Theorem 14(d) complete `AF` rewriting semantics,
-    redex uniqueness, `S1` normalization, exact `T_10` avoid-five simulation, and global `T_10`
-    termination equivalence.
+    redex uniqueness, `S1` normalization, exact `T_10` avoid-five simulation, and equivalence
+    between `AF` termination on well-formed words and every positive `T_10` orbit hitting `1` or
+    an odd multiple of `5`.
 
 Generated and checked by AI systems.
 -/
@@ -2859,7 +2860,7 @@ private theorem af_transGen_to_chain {α : Type*} {R : α → α → Prop} {x y 
       exact hbc
 
 /-- **Theorem 14(d) (U5) Complete `AF` Rewriting Semantics, Redex Uniqueness, `S1` Normalization,
-Exact `T_10` Return Simulation, and Global `T_10` Termination Equivalence:**
+Exact `T_10` Return Simulation, and Well-Formed Termination Equivalence (Hitting `1` or an Odd Multiple of `5` under `T_10`):**
 1. *`S1` normalization:* Every digit body `body` denotes `afDecodeBody 1 body ≥ 1` and normalizes
    under `S1 = afCarryRules ++ afLeadRules` to `afBinWord (afDecodeBody 1 body)`.
 2. *Exact enabledness and redex uniqueness on binary words (exact `AF` domain):* For `z ≥ 1`, an
@@ -3632,7 +3633,7 @@ theorem af_simulation_normalization_and_termination :
       exact (hF_step _ (hbad_Fi i)).2.1
   refine ⟨hnorm, fun z hz => ⟨henabled z hz, huniq z hz, hactive_step z hz⟩,
     hT10_ret, ⟨hwf_iff_af, haf_iff_T10⟩, ?_⟩
-  -- Conjunct 5: universal termination equivalence
+  -- Conjunct 5: well-formed termination equivalence (hitting 1 or an odd multiple of 5 under T_10)
   rw [hwf_iff_af, haf_iff_T10]
   constructor
   · intro h n hn1

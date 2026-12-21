@@ -51,7 +51,7 @@ without `native_decide` or `sorry`:
      `-log_2 R > 3/580`, hence **`(102/100) · (-log_2 R) > 52334 / 10^7`** (spectral pressure
      minimization `σ_10 ≥ -log_2 R` over all `t > 0` is prose).
    - Exact 5-chart stationary measure `π = (5, 3, 1, 4, 2)/15`, reverse-kernel stochasticity
-     `∑_{s → u} π_s / (2 π_u) = 1`, and 9-step loop denominator `lcm(320, 100, 200, 800, 400) = 1600`
+     `∑_{s → u} π_s / (2 π_u) = 1`, and 9-step loop additive-difference `lcm(320, 100, 200, 800, 400) = 1600`
      (`decimal_reverse_kernel_stationary`, Proposition 4).
    - Classical 14-bit shell rounding and `K = 2^{40}` constant-absorption arithmetic
      (`classical_shell_rounding_certificates`, Proposition 6).
@@ -295,7 +295,7 @@ theorem decimal_perron_rows_and_scaled_log_R_bounds :
 2. For EVERY chart `u ∈ Fin 5`, the incoming stationary mass from even and odd transitions
    satisfies `∑_{s : even(s) = u} π_s + ∑_{s : odd(s) = u} π_s = 2 π_u`, so the reverse kernel
    `P^*(u, s) = π_s / (2 π_u)` is exact row-stochastic on every chart;
-3. The 9-step loop denominators `(320, 100, 200, 800, 400)` have exact least common multiple `1600`. -/
+3. The five 9-step loop additive differences `(320, 100, 200, 800, 400)` have exact least common multiple `1600`. -/
 theorem decimal_reverse_kernel_stationary :
     (∑ c : Fin 5, (decStationaryNum c : ℚ) / 15) = 1 ∧
     (∀ u : Fin 5,
