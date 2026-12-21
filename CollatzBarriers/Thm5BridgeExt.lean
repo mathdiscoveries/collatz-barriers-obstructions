@@ -41,7 +41,10 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
    correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`, `v_m = β k - m ∈ [0, 1)`), direct +
    full-collision Cauchy–Schwarz slice combination `≤ 2^{64} (k + 1) 2^{V k}`, slice
    summation with cover-wide common exponent `V ≥ 0.943928` + `k ≥ 2^{40}` absorption, and
-   passage from Paper 1's exceptional bands to `N_{T_3}(X) < 5 X^a` (`X ≥ 2^{2K}`).
+   passage from the exceptional bands `[K_i, (150801/49597) K_i]` of the unrefereed companion
+   Zenodo preprint (*Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite
+   Stopping Times: N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of
+   Theorems 1–2 and Lemma 14; referred to as Paper 1) to `N_{T_3}(X) < 5 X^a` (`X ≥ 2^{2K}`).
 
 Generated and checked by AI systems.
 -/
@@ -1504,7 +1507,7 @@ theorem thm5b_classical_shell_and_cumulative_reduction :
       _ ≤ (2 : ℝ) ^ (a * (k : ℝ)) :=
           Real.rpow_le_rpow_of_exponent_le (by norm_num)
             (mul_le_mul_of_nonneg_right ha (Nat.cast_nonneg k))
-  · -- Part 6: Passage from Paper 1 exceptional bands to N_{T3}(X) < 5 X^a
+  · -- Part 6: Passage from companion Paper 1 (unrefereed Zenodo preprint doi:10.5281/zenodo.24758733, Sec. 3 / Lem. 14) exceptional bands to N_{T3}(X) < 5 X^a
     intro K hK a b1w ha78 ha944 hab hb1w S Ks hStriv hSb1w hSgood X hX2K hKs
     have hX_pos : (0 : ℝ) < X := lt_of_lt_of_le (by positivity) hX2K
     have ha_pos : (0 : ℝ) < a := by linarith

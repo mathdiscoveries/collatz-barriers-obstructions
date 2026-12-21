@@ -4212,17 +4212,19 @@ private theorem T10_cycle_of_bounded_subseq {n : ℕ} (hn : 1 ≤ n)
     exact orbitMin_le T10 n (kc + i1)
   exact ⟨c, p, hc_ge, hc_min, hp1, hper_c⟩
 
-/-- **Theorem 11(iii): Decimal `s = 1247/2500` Disjoint Last-Exit Bands, Many-Cycle Case,
-and Finite-Attractor `liminf` Equivalence (Paper 4, Theorem 11(iii) / U4):**
-From ONLY the atomic 771,750-state decimal first-odd-entry certificate hypothesis at
-`s = 1247 / 2500`:
+/-- **Theorem 11(iii): Decimal Disjoint Last-Exit Bands, Many-Cycle Case,
+and Globally Bounded Orbit-Minima `liminf` Equivalence (Paper 4, Theorem 11(iii) / U4):**
+For any `s > 0` and `c0 > 0`, given the atomic decimal first-odd-entry certificate hypothesis
+(specializing to `s = 1247 / 2500`, `c0 = 1 / 80000` from the external 771,750-state table):
 1. *Escaping-orbit disjoint last-exit bands:* Any escaping `T_10`-orbit forces
    `X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s → ∞` for every fixed `B : ℕ`, via pairwise
    disjoint last-exit bands `(16^j, 12 · 16^j]`.
 2. *Many-cycle divergence:* Unboundedly many distinct periodic cycle minima force
    `X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s → ∞` for every fixed `B : ℕ`.
-3. *Exact finite-attractor equivalence:* Globally bounded orbit minima (equivalently finitely
-   many attracting cycles) hold if and only if
+3. *Exact finite-attractor equivalence:* Globally bounded orbit minima
+   (`∃ B : ℕ, ∀ n ≥ 1, orbitMin T_10 n ≤ B` — equivalently, every positive `T_10`-orbit
+   eventually enters one of finitely many periodic cycles, ruling out both escaping trajectories
+   and unbounded cycle minima) hold if and only if
    `liminf_{X → ∞} X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s < ∞` for some `B : ℕ`. -/
 theorem decimal_reserve_finite_attractor_iff
     {s c0 : ℝ} (hs : 0 < s) (hc0 : 0 < c0)

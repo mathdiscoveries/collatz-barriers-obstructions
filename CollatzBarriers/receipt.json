@@ -3031,7 +3031,7 @@
         "claim_id": "U3",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. Paper 1’s finite-sample ordered collision estimate for each matching rectangle on eligible shells is a separate external hypothesis. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
+        "outside_lean_barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. The finite-sample ordered collision estimate and wrap-separation exceptional bands come from the unrefereed companion preprint Hughes (2026, Zenodo doi:10.5281/zenodo.24758733, Sec. 3, Proof of Thms. 1–2 parts (ii)–(iii) and Lems. 13–14; \"Paper 1\"; no human mathematician has yet refereed the proof) and are taken as explicit external hypotheses. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
       },
       {
         "claim_id": "U4",
@@ -3051,7 +3051,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CollatzBarriers/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "4ec5e0e2914b5f574ca00b545452652a5b3e5932b05642942493b103117e6905",
+  "sources_sha256": "8e870fec8b6c8538b2c92e1aed24f2dc6d81339b2fd74e2a14649666a72ed86e",
   "per_file_sha256": {
     "CollatzBarriers.lean": "b002d2e7c387b8ebd672730aad143e7d9274bdb68b6e24152b7a7318224f95b3",
     "CollatzBarriers/Defs.lean": "5350196c710a33b3fa43c390c0ef4546dfd380f092986beaf8ea6c2e5f53d7ea",
@@ -3062,15 +3062,15 @@
     "CollatzBarriers/SparseEdits.lean": "b2f8eaea12d61475d80206d0af2d46372836b6b3a7ba330f187b88ddae071338",
     "CollatzBarriers/TailCutoff.lean": "f0cad516635f279269b1ee1e44b102b2b1303b060e20395baa7f5a325bd15f58",
     "CollatzBarriers/Thm11DecimalTree.lean": "a0f8182cf6185f69047019995fab6ec66a3d5a2c9aaf8e579b50f2c4e1837506",
-    "CollatzBarriers/Thm11Reserves.lean": "e70a25123af26218f77e2478de744b92ebe3924169002c540d12f61c0141a182",
-    "CollatzBarriers/Thm14Obstructions.lean": "d1b6c661bd383f8fe881a6cf1463654ac9c7b344f213b9fea9036d89005fe655",
+    "CollatzBarriers/Thm11Reserves.lean": "45e4cd3ac8bd6892c836ce78aff0c6978edd4a74c7049be26f880fce3174b4d3",
+    "CollatzBarriers/Thm14Obstructions.lean": "995d3cce3ab2728026523ac90ec519c4432e24b509780f387692c69d6855218b",
     "CollatzBarriers/Thm1AzumaClock.lean": "54959f28de33f9ae8cab22f64235efc3a6fa4e8b7ddbba20ce5931081082ea65",
     "CollatzBarriers/Thm1Resolvent.lean": "34a93d9c4d015a333137e3c569ea327f943dc6b7308823ed983ea063ebd24906",
     "CollatzBarriers/Thm1Transport.lean": "273a62d1baddf6f8ec23b6671ce253cb29bb733ed854618fd6794231d4b437dc",
     "CollatzBarriers/Thm1TransportExt.lean": "5814d99835c73c6f60e7df9fada79b90eebc360beaeb501c716bb556a183caf7",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "c00b058901c3f03466387ee52bdb07b72c76cf6b0ca4ab4972071ce2ebd7cfe3",
-    "CollatzBarriers/Thm5ConcreteSlices.lean": "c7acbfc324fff51eb9e660e10854549d20d395faa0a2dd24f10532075414168b",
+    "CollatzBarriers/Thm5BridgeExt.lean": "bb150646cf5bd79722cca1ebd3b37ded7553cf9fcf9c889cca7fd91b5ea15269",
+    "CollatzBarriers/Thm5ConcreteSlices.lean": "f44f28b735bb1b8ba4eeeee0cc0c3277404d3592e8eb2bfa5f1e8f2632a29c2a",
     "CollatzBarriers/Verify.lean": "6b0eed96e910c8b4a82844ddb15b8f3e4b17496ebc82d2d54a57edd755cad076"
   },
   "inputs_sha256": {
@@ -3083,15 +3083,15 @@
     "CollatzBarriers/SparseEdits.lean": "b2f8eaea12d61475d80206d0af2d46372836b6b3a7ba330f187b88ddae071338",
     "CollatzBarriers/TailCutoff.lean": "f0cad516635f279269b1ee1e44b102b2b1303b060e20395baa7f5a325bd15f58",
     "CollatzBarriers/Thm11DecimalTree.lean": "a0f8182cf6185f69047019995fab6ec66a3d5a2c9aaf8e579b50f2c4e1837506",
-    "CollatzBarriers/Thm11Reserves.lean": "e70a25123af26218f77e2478de744b92ebe3924169002c540d12f61c0141a182",
-    "CollatzBarriers/Thm14Obstructions.lean": "d1b6c661bd383f8fe881a6cf1463654ac9c7b344f213b9fea9036d89005fe655",
+    "CollatzBarriers/Thm11Reserves.lean": "45e4cd3ac8bd6892c836ce78aff0c6978edd4a74c7049be26f880fce3174b4d3",
+    "CollatzBarriers/Thm14Obstructions.lean": "995d3cce3ab2728026523ac90ec519c4432e24b509780f387692c69d6855218b",
     "CollatzBarriers/Thm1AzumaClock.lean": "54959f28de33f9ae8cab22f64235efc3a6fa4e8b7ddbba20ce5931081082ea65",
     "CollatzBarriers/Thm1Resolvent.lean": "34a93d9c4d015a333137e3c569ea327f943dc6b7308823ed983ea063ebd24906",
     "CollatzBarriers/Thm1Transport.lean": "273a62d1baddf6f8ec23b6671ce253cb29bb733ed854618fd6794231d4b437dc",
     "CollatzBarriers/Thm1TransportExt.lean": "5814d99835c73c6f60e7df9fada79b90eebc360beaeb501c716bb556a183caf7",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "c00b058901c3f03466387ee52bdb07b72c76cf6b0ca4ab4972071ce2ebd7cfe3",
-    "CollatzBarriers/Thm5ConcreteSlices.lean": "c7acbfc324fff51eb9e660e10854549d20d395faa0a2dd24f10532075414168b",
+    "CollatzBarriers/Thm5BridgeExt.lean": "bb150646cf5bd79722cca1ebd3b37ded7553cf9fcf9c889cca7fd91b5ea15269",
+    "CollatzBarriers/Thm5ConcreteSlices.lean": "f44f28b735bb1b8ba4eeeee0cc0c3277404d3592e8eb2bfa5f1e8f2632a29c2a",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "127a5922bd5bb8d83cbdcef615377993e30dc164b3b092c4c4c30c149bc5272e"
   },

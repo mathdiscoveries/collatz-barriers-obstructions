@@ -1571,7 +1571,7 @@ theorem af_srs_faithful_and_s1_terminates :
     · left
       simp [afCountTern_append, afCountTern, afIsTern]
 
-/-! ## Theorem 14(a) Combinatorial Lower Bounds (U5): Classical Rotation & 5-Chart Eulerian Walks -/
+/-! ## Theorem 14(a) Combinatorial Lower Bounds: Classical Rotation & 5-Chart Eulerian Walks -/
 
 private def decEulerWalk : ℕ → Fin 5 → (Fin 5 → List Bool) → List Bool
   | 0, _, _ => []
@@ -1939,7 +1939,7 @@ private theorem list_ofFn_count_false_neg {len : ℕ} (S : Finset (Fin len)) :
   exact ⟨by omega, by omega⟩
 
 /-- **Classical Rotation and 5-Chart Directed Last-Exit Eulerian Walk Lower Bounds
-(Paper 4, Theorem 14(a) / U5):**
+(Paper 4, Theorem 14(a)):**
 1. *Classical rotation lower bound:* For every `n > 0`, `k : ℕ`, and step-weight function
    `u : Bool → ℝ` with nonnegative total surplus `k · u(true) + (n - k) · u(false) ≥ 0`, at least
    `C(n, k) / n` length-`n` Boolean words with `k` ones have nonnegative prefix sums throughout.
@@ -2298,7 +2298,7 @@ theorem decimal_eulerian_walk_count_lower_bound :
           (Set.ncard_coe_finset _).symm
       _ ≤ Target.ncard := Set.ncard_le_ncard hsub hTarget_fin
 
-/-! ## Theorem 14(d) Complete `AF` Rewriting Semantics, Normalization, and Termination (U5) -/
+/-! ## Theorem 14(d) Complete `AF` Rewriting Semantics, Normalization, and Termination (Bounded SAT Reports Remain Outside Lean in `U5`) -/
 
 private theorem afDecodeBody_ge_one (v : ℕ) (hv : 1 ≤ v) (body : List AFSym) :
     1 ≤ afDecodeBody v body := by
@@ -2859,8 +2859,8 @@ private theorem af_transGen_to_chain {α : Type*} {R : α → α → Prop} {x y 
       simp only [le_rfl, show ¬ (i + 1 ≤ i) by omega, ↓reduceIte, hflen]
       exact hbc
 
-/-- **Theorem 14(d) (U5) Complete `AF` Rewriting Semantics, Redex Uniqueness, `S1` Normalization,
-Exact `T_10` Return Simulation, and Well-Formed Termination Equivalence (Hitting `1` or an Odd Multiple of `5` under `T_10`):**
+/-- **Theorem 14(d) Complete `AF` Rewriting Semantics, Redex Uniqueness, `S1` Normalization,
+Exact `T_10` Return Simulation, and Well-Formed Termination Equivalence (Hitting `1` or an Odd Multiple of `5` under `T_10`; Bounded SAT Matrix-Interpretation Reports Remain Outside Lean in `U5`):**
 1. *`S1` normalization:* Every digit body `body` denotes `afDecodeBody 1 body ≥ 1` and normalizes
    under `S1 = afCarryRules ++ afLeadRules` to `afBinWord (afDecodeBody 1 body)`.
 2. *Exact enabledness and redex uniqueness on binary words (exact `AF` domain):* For `z ≥ 1`, an
@@ -3815,7 +3815,7 @@ theorem failed_stage_division_budget :
         mul_lt_mul_of_pos_left hδ_lt (by linarith)
       linarith [show (1 - H) * (1 / (q + Real.logb 2 3)) = (1 - H) / (q + Real.logb 2 3) by ring]
 
-/-! ## Theorem 14(a) (U5): Binomial Entropy, Classical & Decimal Words, Multi-Block, and Deadline Walls -/
+/-! ## Theorem 14(a): Binomial Entropy, Classical & Decimal Words, Multi-Block, and Deadline Walls -/
 
 private theorem binomial_sum_one (n : ℕ) (q : ℝ) :
     ∑ j ∈ Finset.range (n + 1), (Nat.choose n j : ℝ) * q ^ j * (1 - q) ^ (n - j) = 1 := by
@@ -4721,7 +4721,7 @@ private theorem classical_sym_part3 (J : ℕ → ℕ)
   linarith
 
 /-- **Theorem 14(a) Classical Symbolic Window Entropy, Multi-Block Concatenation, and `T_3` Deadline Wall
-(Paper 4, Theorem 14(a) / U5, classical — 100% unconditional in Lean 4):**
+(Paper 4, Theorem 14(a), classical — 100% unconditional in Lean 4):**
 With `H := binaryEntropy (Real.logb 3 2)`:
 1. *Single-block entropy lower bound:* For every `n ≥ 3`, setting `k := ⌈n · log_3 2⌉₊`, there are
    at least `2^{H n} / (32 (n + 1)^2)` parity words of length `n` with `k` odd steps (shared product
@@ -4762,7 +4762,7 @@ theorem classical_symbolic_entropy_and_deadline_wall :
   exact ⟨classical_sym_part1, classical_sym_part2,
     fun J hJ _ _ hh hK => classical_sym_part3 J hJ hh hK⟩
 
-/-! ## Decimal Theorem 14(a) (U5): 6-Cycle Basis Rounding, Rotation, Padding, Multi-Block, & `T_10` Deadline Wall -/
+/-! ## Decimal Theorem 14(a): 6-Cycle Basis Rounding, Rotation, Padding, Multi-Block, & `T_10` Deadline Wall -/
 
 private theorem decWalkEnd_append (s : Fin 5) (w1 w2 : List Bool) :
     decWalkEnd s (w1 ++ w2) = decWalkEnd (decWalkEnd s w1) w2 := by
@@ -6531,7 +6531,7 @@ private theorem dec_tilted_flow_part3
   linarith
 
 /-- **Theorem 14(a) Decimal Tilted-Flow Word Lower Bound, Multi-Block Concatenation, and `T_10` Deadline Wall
-(Paper 4, Theorem 14(a) / U5, decimal — conditional ONLY on the atomic balanced zero-mean tilted flow):**
+(Paper 4, Theorem 14(a), decimal — conditional ONLY on the atomic balanced zero-mean tilted flow):**
 Given ANY positive balanced probability flow `(f0, f1 : Fin 5 → ℝ)` on the 5-chart decimal chain
 with zero mean log-multiplier `∑_s (f0 s * (-1) + f1 s * log_2(d_s / 2)) = 0` and Markov entropy
 `H_f = ∑_s (f0 s + f1 s) · H_2(f0 s / (f0 s + f1 s))`:
@@ -6592,7 +6592,7 @@ theorem decimal_tilted_flow_to_words_and_deadline_wall
     fun J hJ h K hh hK => dec_tilted_flow_part3 hH_bounds.1 hH_bounds.2 hc_pos hlog154.1 hpart1 J hJ hh hK⟩
 
 /-- **Theorem 14(a) Perron-Tilted Decimal Flow, Exact Entropy Identity `H = 1 + log_2 ρ`,
-and Composed Word-Count / Deadline Wall (Paper 4, Theorem 14(a) / U5):**
+and Composed Word-Count / Deadline Wall (Paper 4, Theorem 14(a)):**
 From ONLY the atomic Perron–Frobenius left/right eigenvector and stationary-tilt datum
 `(t_star, ρ, u, v)` for the primitive `5 × 5` decimal transfer matrix `N_t` (`u_s, v_s > 0`,
 `∑_s u_s v_s = 1`, `N_{t_*} v = ρ v`, `u^T N_{t_*} = ρ u^T`, and `u^T N'_{t_*} v = 0`):
@@ -6837,7 +6837,7 @@ theorem decimal_perron_tilt_to_words_and_deadline_wall
   refine ⟨B, c, N0, hc, hp1, hp2, fun J hJ h K hh hK => hp3 J hJ ?_ hK⟩
   dsimp only [H]; linarith
 
-/-! ## 17. Unconditional Decimal Perron–Frobenius Stationary Tilt, Global Pressure Minimum, and Deadline Wall (Eliminating U5) -/
+/-! ## 17. Unconditional Decimal Perron–Frobenius Stationary Tilt, Global Pressure Minimum, and Deadline Wall (Discharging the Tilted-Flow Input; Bounded SAT Reports Remain Outside Lean in `U5`) -/
 
 private noncomputable def decPerronE (t : ℝ) : ℝ := (2 : ℝ) ^ (-t)
 
@@ -7437,7 +7437,7 @@ private lemma decPerronStat_one_pos : 0 < decPerronStat 1 := by
   linarith
 
 /-- **Unconditional Decimal Perron–Frobenius Stationary Tilt, Global Spectral Pressure Minimum,
-and Sharp `T_10` Deadline Wall (Paper 4, Theorem 14(a) & Proposition 3 — Eliminates U5):**
+and Sharp `T_10` Deadline Wall (Paper 4, Theorem 14(a) & Proposition 3 — Discharges the Tilted-Flow Input; Bounded SAT Reports for `AF` Remain Outside Lean in `U5`):**
 Without ANY external Perron–Frobenius or spectral-tilting hypothesis, proves directly in Lean 4:
 1. Existence of the stationary Perron–Frobenius tilt `t_star ∈ (0, 1)`, eigenvalue `ρ ∈ (0, 1)`,
    and strictly positive biorthogonal eigenvectors `(u, v)` (`∑ u_s v_s = 1`, `M(t_star) v = ρ v`,

@@ -48,8 +48,11 @@ Pure-kernel Lean 4 formalization of the concrete classical `T_3` slice construct
    menu cutoff `s' ≥ m_2 k - p(1 - ε) v_m`, applying the certified 14-bit rectangle cover
    (preserving `2^13 ≤ mz2 < 2^14`, i.e. `z_2 ≥ 1/2`, and the non-strict `14` and `2^7` shifts),
    and directly instantiating `S(k) = |S_diag(k)|` to conclude
-   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside Paper 1's
-   exceptional bands `[2^{K_i}, 2^{3.06 K_i}]`.
+   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside the
+   exceptional bands `[2^{K_i}, 2^{3.06 K_i}]` of the unrefereed companion Zenodo preprint
+   (*Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping Times:
+   N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2,
+   parts (ii)–(iii), and Lemmas 13–14; referred to as Paper 1).
 
 Generated and checked by AI systems.
 -/
@@ -967,8 +970,10 @@ external menu-image cap):
    `|f_k(Slice(k, s, sr))| ≤ 2^{B(m_k, m_2 k - p(1 - ε) v_m; z_2)}` for `z_2 ∈ [1/2, 1)`;
 4. Conditional end-to-end composition from ONLY a certified 14-bit rectangle cover `Rects` of
    `[-10^{-7}, 0.012] × [-10^{-7}, 1] × [0.63092975, 0.63092976]` (preserving `2^{13} ≤ mz2 < 2^{14}`
-   and the non-strict `14` and `2^7` shifts) plus Paper 1's finite-sample collision inequality on
-   concrete `(Slice, f_k)` outside `Ks`, yielding the good-shell bound `|S_diag(k)| ≤ 2^{a k}` and
+   and the non-strict `14` and `2^7` shifts) plus the finite-sample collision inequality on
+   concrete `(Slice, f_k)` outside `Ks` from the unrefereed companion Zenodo preprint
+   (`doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2, parts (ii)–(iii), and
+   Lemmas 13–14; referred to as Paper 1), yielding the good-shell bound `|S_diag(k)| ≤ 2^{a k}` and
    the direct cumulative diagonal bound
    `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside
    `⋃_{K_i ∈ Ks} [2^{K_i}, 2^{3.06 K_i}]`. -/
@@ -1020,7 +1025,7 @@ theorem thm5b_concrete_slice_to_cumulative_composition
             binaryTiltEnt ((k : ℝ) - (r_k : ℝ)) ((s : ℝ) - (sr : ℝ)) y)) ∧
         (∀ z2 : ℝ, (1 / 2 : ℝ) ≤ z2 → z2 < 1 →
           (((Slice s sr).image f_k).card : ℝ) ≤ (2 : ℝ) ^ binaryTiltEnt (m_k : ℝ) (m2 * (k : ℝ) - p * (1 - ε) * vm) z2))) ∧
-    -- (4) Conditional good-shell and cumulative diagonal bound from certified 14-bit cover + Paper 1 collision bound
+    -- (4) Conditional good-shell and cumulative diagonal bound from certified 14-bit cover + companion Paper 1 (unrefereed Zenodo preprint doi:10.5281/zenodo.24758733, Sec. 3, Proof of Thms. 1–2 parts (ii)–(iii)) collision bound
     (∀ {ι : Type*} (Rects : Finset ι) (d0 d1 e0 e1 p0 p1 χ_r : ι → ℝ)
       (mx_r my_r mw1_r mw0_r mq_r mz2_r : ι → ℕ) (Ks : Finset ℕ),
       (∀ idx ∈ Rects,
@@ -1328,7 +1333,7 @@ theorem thm5b_concrete_slice_to_cumulative_composition
       rw [hwt]
       exact hmenu_cut n hn
     exact ⟨hd_lo, hd_hi, he_lo, he_hi, hmenu_cut, hdir_uncond, hmenu_uncond⟩
-  -- Part (4): Conditional good-shell and cumulative diagonal bound from certified 14-bit cover + Paper 1 collision bound
+  -- Part (4): Conditional good-shell and cumulative diagonal bound from certified 14-bit cover + companion Paper 1 (unrefereed Zenodo preprint doi:10.5281/zenodo.24758733, Sec. 3) collision bound
   refine ⟨htail, hBadShell, hCov, ?_⟩
   intro ι Rects d0 d1 e0 e1 p0 p1 χ_r mx_r my_r mw1_r mw0_r mq_r mz2_r Ks
     hRect_valid hRect_cover hRect_8corners hPaper1_coll
@@ -1572,7 +1577,7 @@ theorem thm5b_concrete_slice_to_cumulative_composition
               binaryTiltEnt β m2 z2 * (k : ℝ) + 28
             rw [hmk_eq]
             linarith [hsh_f]
-          -- Shift Paper 1 collision cap (`C_close + C_far`) -> `≤ 13 (k+1)^2 2^{N k + 84} + 2^{F k + 98}`
+          -- Shift companion Paper 1 (unrefereed Zenodo preprint doi:10.5281/zenodo.24758733, Sec. 3) collision cap (`C_close + C_far`) -> `≤ 13 (k+1)^2 2^{N k + 84} + 2^{F k + 98}`
           have hsep_coll := hPaper1_coll k hk40 hgood_k s sr hs_le hsr_le hs_lt idx hidx_mem
             hd0_le hd1_le he0_le he1_le hp0_le hp1_le
           have hcoll_sh : (collisionCount (Slice s sr) f_k : ℝ) ≤
