@@ -12,9 +12,9 @@
     },
     {
       "path": "CollatzBarriers/BARRIERS.md",
-      "source_sha256": "154ee47f25ce12e7a0aeb7cbaf0f74247157bf96c94997e574149b7d99e3343c",
+      "source_sha256": "f1bfa227521e572baa7cd0a5f13ea11bd68e0e3a3f6205f482d4463850cbd8a6",
       "source_lines": 52,
-      "reader_sha256": "6a010473bb24fc40b50515b0d6d07b23263d91d764d8245c1c0ce0ad79a8b515",
+      "reader_sha256": "164fc94b9f0f5cb098cc07ec33554fb513446e5d5c4eef077c6e4b286231bb6b",
       "reader_lines": 52,
       "summary": "standalone reader metadata export"
     },
@@ -1141,9 +1141,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "e827e12424db2cd8898ef8547c54457656ba1e562f042e9a9b2669e664a10025",
+      "source_sha256": "3f329e37a9ec94006bf7bc3e25160a9439474c33d6a154d8d261898de0025526",
       "source_lines": 59,
-      "reader_sha256": "e8c38597a68c0d6d52ca267fac4642ae3a868fbdea1194870e4c36040531adb2",
+      "reader_sha256": "14a318bf85697647ca7ab455d513086c70662abae8d25015fbcda1a42b0a75ec",
       "reader_lines": 61,
       "summary": "reader checksum note added"
     },
@@ -1170,9 +1170,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "6ce4d2b3c81cba86c9487ab97461a8b64b796a0946dd3f698017b9a864b89aba",
+      "source_sha256": "07579b70f98fd913e6178382e12d44b5234c85bb80a9996e059c897023e109d4",
       "source_lines": 386,
-      "reader_sha256": "f45d66f2ba162592c44636ff38a89d4f29ce24de48392ce7c2913e65a603c29d",
+      "reader_sha256": "a1146c7e373a057efa22a62d1648f25cab41cd86869d3bff9dc6fdfcae0be0b2",
       "reader_lines": 386,
       "summary": "standalone reader metadata export"
     }
