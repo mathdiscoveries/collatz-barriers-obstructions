@@ -3031,7 +3031,7 @@
         "claim_id": "U3",
         "fidelity": "unformalized",
         "outside_lean_class": "external_compute_scale",
-        "outside_lean_barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. The finite-sample ordered collision estimate and wrap-separation exceptional bands come from the unrefereed companion preprint Hughes (2026, Zenodo doi:10.5281/zenodo.24758733, Sec. 3, Proof of Thms. 1–2 parts (ii)–(iii) and Lems. 13–14; \"Paper 1\"; no human mathematician has yet refereed the proof) and are taken as explicit external hypotheses. C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
+        "outside_lean_barrier": "The external 1,336-rectangle (165 wide, 1,171 tight) cover and its reported C11 computation are neither kernel-certified nor included in or confirmed by this package snapshot; they are retained as an external hypothesis of C79. C79 also takes a single finite set Ks : Finset ℕ of exceptional band starts and requires the finite-sample ordered collision estimate on every eligible shell k ≥ 2^40 outside ⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i] (so every sufficiently large shell satisfies the bound, and an unbounded family of bands cannot be substituted directly; motivated by the unrefereed companion preprint Hughes 2026, Zenodo doi:10.5281/zenodo.24758733, Sec. 3, Proof of Thms. 1–2 parts (ii)–(iii) and Lems. 13–14; \"Paper 1\"; no human mathematician has yet refereed the proof). C79 proves coverage by slices, both unconditional exponents, both slice caps and the conditional composition."
       },
       {
         "claim_id": "U4",
@@ -3051,7 +3051,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CollatzBarriers/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "0b7c255cb1031d5dbcc89d8e48bf0a91603c6715cd8034b6d1676d838bc51239",
+  "sources_sha256": "d1012b481ab33e2da5768aa75a8572ce52ee83c636fd9076f767bfcd38433cb8",
   "per_file_sha256": {
     "CollatzBarriers.lean": "b002d2e7c387b8ebd672730aad143e7d9274bdb68b6e24152b7a7318224f95b3",
     "CollatzBarriers/Defs.lean": "3a7e0f9a7f4023e719f38bd74e28064610b250a5573ef601417d17ef419bce51",
@@ -3069,8 +3069,8 @@
     "CollatzBarriers/Thm1Transport.lean": "273a62d1baddf6f8ec23b6671ce253cb29bb733ed854618fd6794231d4b437dc",
     "CollatzBarriers/Thm1TransportExt.lean": "5814d99835c73c6f60e7df9fada79b90eebc360beaeb501c716bb556a183caf7",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "bb150646cf5bd79722cca1ebd3b37ded7553cf9fcf9c889cca7fd91b5ea15269",
-    "CollatzBarriers/Thm5ConcreteSlices.lean": "f44f28b735bb1b8ba4eeeee0cc0c3277404d3592e8eb2bfa5f1e8f2632a29c2a",
+    "CollatzBarriers/Thm5BridgeExt.lean": "cf44d260606ce8d9d0ea17b05a22b1ed655c7a542dec9f5cf8c3a2b9caf472df",
+    "CollatzBarriers/Thm5ConcreteSlices.lean": "672045ba7c2a36126364eaa3b2a8db07283a799aa6c0880dfcacd462a89cf5c4",
     "CollatzBarriers/Verify.lean": "6b0eed96e910c8b4a82844ddb15b8f3e4b17496ebc82d2d54a57edd755cad076"
   },
   "inputs_sha256": {
@@ -3090,8 +3090,8 @@
     "CollatzBarriers/Thm1Transport.lean": "273a62d1baddf6f8ec23b6671ce253cb29bb733ed854618fd6794231d4b437dc",
     "CollatzBarriers/Thm1TransportExt.lean": "5814d99835c73c6f60e7df9fada79b90eebc360beaeb501c716bb556a183caf7",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "bb150646cf5bd79722cca1ebd3b37ded7553cf9fcf9c889cca7fd91b5ea15269",
-    "CollatzBarriers/Thm5ConcreteSlices.lean": "f44f28b735bb1b8ba4eeeee0cc0c3277404d3592e8eb2bfa5f1e8f2632a29c2a",
+    "CollatzBarriers/Thm5BridgeExt.lean": "cf44d260606ce8d9d0ea17b05a22b1ed655c7a542dec9f5cf8c3a2b9caf472df",
+    "CollatzBarriers/Thm5ConcreteSlices.lean": "672045ba7c2a36126364eaa3b2a8db07283a799aa6c0880dfcacd462a89cf5c4",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "127a5922bd5bb8d83cbdcef615377993e30dc164b3b092c4c4c30c149bc5272e"
   },
