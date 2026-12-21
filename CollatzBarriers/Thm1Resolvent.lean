@@ -35,9 +35,14 @@ Pure-kernel Lean 4 formalization of the resolvent spectral-contraction construct
    (the Gelfand spectral-radius criterion `ρ(M_t) < R`, valid even for reducible chains), the
    resolvent series `v q = ∑' j, R ^ (-j) * (M_t^[j] 1) q` converges absolutely, obeys
    `1 ≤ v q ≤ vmax`, and satisfies the exact resolvent inequality `M_t v q = R * (v q - 1) ≤ R * v q`.
-2. `thm1a_resolvent_finite_scale_bound`: full Theorem 1(a) finite-scale bound without any manual
-   test vector `v`, deriving `v` from the resolvent series and providing both signed-shell and
-   positive-shell finite-scale bounds.
+2. `thm1a_resolvent_finite_scale_bound`: Theorem 1(a) finite-scale bound without any manual
+   test vector `v`, deriving `v` from the resolvent series, invoking
+   `thm1a_end_to_end_finite_scale_bound` internally, and exporting `L b^ℓ`-periodicity,
+   matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds,
+   and the uniform `K_{1a}` finite-scale exceptional bounds on both signed shells and positive
+   shells (`C_{1a}` is constrained only to `C_{1a} > 0` in the compared signature; the separate
+   large-threshold `Y ≥ 2 H_λ + 2` bound with explicit coefficient `C_{1a}` is exported by
+   `thm1a_end_to_end_finite_scale_bound`).
 3. `thm1b_positive_shell_conditional_transport`: positive-shell specialization of Theorem 1(b)
    (Definition 16 positive convention for positive-only maps such as `T_3` and `T_10`), taking
    positive smooth supports `suppS (u^α) ⊆ [u^α, u^{α^2}]`, positive harmonic shells
@@ -360,8 +365,14 @@ theorem resolvent_test_vector_of_spectral_contraction
 /-- **Theorem 1(a) Resolvent Finite-Scale Bound (no manual test vector `v`, Paper 4 Thm. 1(a)):**
 Under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid even
 for reducible chains) and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test vector via the
-resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1` and derives the full Theorem 1(a) finite-scale
-exceptional bound on BOTH signed shells `[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)`. -/
+resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1`, invokes `thm1a_end_to_end_finite_scale_bound`
+internally, and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record
+offsets and signed record-fiber bounds, and the uniform `K_{1a}` finite-scale exceptional bounds
+(`≤ K_{1a} (1 + log X)^r X Y^{-σ}` for all natural `X ≥ 1` and real `Y ≥ 1`) on BOTH signed shells
+`[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained only to `C_{1a} > 0`
+in this compared signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit
+coefficient `C_{1a}` is exported by the manual-vector theorem
+`thm1a_end_to_end_finite_scale_bound`). -/
 theorem thm1a_resolvent_finite_scale_bound
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)

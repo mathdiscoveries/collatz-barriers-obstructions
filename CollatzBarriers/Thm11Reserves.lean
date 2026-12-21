@@ -4223,13 +4223,13 @@ private theorem T10_cycle_of_bounded_subseq {n : ℕ} (hn : 1 ≤ n)
     exact orbitMin_le T10 n (kc + i1)
   exact ⟨c, p, hc_ge, hc_min, hp1, hper_c⟩
 
-/-- **Theorem 11(iii): Decimal Disjoint Last-Exit Bands, Many-Cycle Case,
+/-- **Theorem 11(iii): Decimal Escaping-Orbit Divergence, Many-Cycle Divergence,
 and Globally Bounded Orbit-Minima `liminf` Equivalence (Paper 4, Theorem 11(iii) / U4):**
 For any `s > 0` and `c0 > 0`, given the atomic decimal first-odd-entry certificate hypothesis
 (specializing to `s = 1247 / 2500`, `c0 = 1 / 80000` from the external 771,750-state table):
-1. *Escaping-orbit disjoint last-exit bands:* Any escaping `T_10`-orbit forces
-   `X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s → ∞` for every fixed `B : ℕ`, via pairwise
-   disjoint last-exit bands `(16^j, 12 · 16^j]`.
+1. *Escaping-orbit moment divergence:* Any escaping `T_10`-orbit forces
+   `X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s → ∞` for every fixed `B : ℕ` (established in
+   the proof via pairwise disjoint last-exit bands `(16^j, 12 · 16^j]`).
 2. *Many-cycle divergence:* Unboundedly many distinct periodic cycle minima force
    `X^{-s} ∑_{1 ≤ n ≤ X} (orbitMin T_10 n - B)_+^s → ∞` for every fixed `B : ℕ`.
 3. *Exact finite-attractor equivalence:* Globally bounded orbit minima
