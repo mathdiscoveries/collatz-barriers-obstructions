@@ -75,7 +75,9 @@ Theorem 14 (*Four Structural Obstructions Beyond Two Windows*):
 4. `dyadic_fejer_dirichlet_majorant`: exact pointwise dyadic Fejér majorant
    `‖D_N(z)‖ ≤ 10 ∑_{j ≤ ⌊log_2(N+1)⌋} F_{2^j}(z)` for all `N : ℕ` and `z : ℝ`.
 5. `fejer_overlap_domination`: finite-group Parseval equivalence `S ≤ A ≤ C · S` on `Fin m`
-   for nonnegative signals and pointwise majorized shift weights.
+   (`m > 0`) for nonnegative signals `f` and shift weights `W, W'` with real DFTs
+   (`(finDFT m W ξ).im = 0`, `(finDFT m W' ξ).im = 0`), pointwise domination `W' ≤ C · W`, and
+   Fourier majorization `‖finDFT m W ξ‖ ≤ (finDFT m W' ξ).re`.
 6. `af_srs_faithful_and_s1_terminates`: universal mixed-radix faithfulness of all 12 rules of
    the avoid-five string rewriting system `AF` and strong normalization of side system `S1`.
 7. `dyadic_fejer_coefficients`, `rational_shift_fejer_majorant`, `rational_shift_overlap_domination`:

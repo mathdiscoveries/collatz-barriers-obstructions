@@ -43,8 +43,9 @@ Theorem 1 (*Uniform First-Landing Transport on `T_10`*):
 3. `decimal_stationary_rates_and_log_R_bounds`: exact stationary prime rates `(4/15, 1/6, 1/30)`,
    mean logarithmic drift `μ ∈ (-67080580/10^9, -67080579/10^9)`, first-passage clock
    `1 / (-μ) ∈ (14907444/10^6, 14907445/10^6)`, and fixed-tilt `-log_2 R > 517263 / 10^8`
-   (unconditional global spectral minimization `σ_10 = -log_2 ρ ≥ -log_2 R` over all `t > 0`
-   is proved in `decimal_unconditional_perron_deadline_wall` in `Thm14Obstructions.lean`).
+   (unconditional global positive-test-vector spectral pressure minimization `ρ ≤ R` over all
+   real tilts `t` and positive test vectors `w` is proved in
+   `decimal_unconditional_perron_deadline_wall` in `Thm14Obstructions.lean`).
 4. `conditional_scale_tower_transfer`: concrete first-landing pushforward, harmonic-shell
    domination, scale-tower transfer, and dyadic-shell summation to `[1, X]` for Theorem 1(b).
 5. `decimal_polylog_window_and_prime_fiber_reduction`: window-minimizer contraction, geometric

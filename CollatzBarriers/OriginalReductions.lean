@@ -29,7 +29,7 @@ import Mathlib.Tactic.Positivity
 /-!
 # Original finite reduction arguments
 
-Statements and pure-kernel proofs of the original finite reduction arguments (C50-C58).
+Statements and pure-kernel proofs of the 11 original finite reduction theorems.
 Generated and checked by AI systems.
 -/
 

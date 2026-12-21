@@ -42,17 +42,26 @@ Pure-kernel Lean 4 formalization of the concrete classical `T_3` slice construct
    3D coordinatewise-convexity reduction bounding `U`, `(N + M_2) / 2`, and `(F + M_2) / 2`
    on every certified box `[d_0, d_1] × [e_0, e_1] × [p_0, p_1]` by its 8 corners.
 4. `thm5b_concrete_slice_to_cumulative_composition`: full concrete Theorem 5(b) composition
-   for classical `T_3`, constructing concrete `S_diag(k)`, `A_{12}(k)`, `S_tail(k)`, `(s, s_r)`
-   slices, proving coverage of `A_{12}(k)` inside `[-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]`,
-   constructing the concrete second-window parity map `f_k : ℕ → (Fin m → Bool)`, transferring the
-   menu cutoff `s' ≥ m_2 k - p(1 - ε) v_m`, applying the certified 14-bit rectangle cover
-   (preserving `2^13 ≤ mz2 < 2^14`, i.e. `z_2 ≥ 1/2`, and the non-strict `14` and `2^7` shifts),
-   and directly instantiating `S(k) = |S_diag(k)|` from a single finite set `Ks : Finset ℕ` of
-   exceptional band starts and a collision estimate holding on every eligible shell `k ≥ 2^{40}`
-   outside `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (so every sufficiently large shell satisfies
-   the estimate; an unbounded family of exceptional bands cannot be substituted directly) to
-   conclude `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside
-   every closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`, as in the unrefereed companion Zenodo
+   for classical `T_3`. Unconditionally, it constructs concrete `S_diag(k)`, `A_{12}(k)`,
+   `S_tail(k)`, and `(s, s_r)` slices, proves the high-product tail bound
+   `|S_tail(k)| ≤ 2^{(943928 / 10^6) k}`, the one-window bad-shell bound
+   `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}` (`k ≥ 2^{40}`), and the inclusion
+   `S_diag(k) ⊆ A_{12}(k) ⊆ S_tail(k) ∪ ⋃_{s, s_r ≤ k} Slice(k, s, s_r)` (so `A_{12}(k)` is
+   covered by the high-product tail together with the slices); for every nonempty low-product
+   slice (`s < 1.012 · (log_3 2) · k`), it proves coordinate coverage inside the box
+   `[-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]`, constructs the concrete second-window
+   parity map `f_k : ℕ → (Fin m → Bool)`, transfers the menu cutoff
+   `s' ≥ m_2 k - p(1 - ε) v_m`, and proves the unconditional direct-slice and menu-image caps.
+   Conditionally on an externally supplied 14-bit rectangle cover `Rects` of that box
+   (preserving `2^{13} ≤ mz2 < 2^{14}`, i.e. `z_2 ≥ 1/2`, and the non-strict `14` and `2^7`
+   shifts) satisfying the 8-corner bounds at exponent `V`, together with a single finite set
+   `Ks : Finset ℕ` of exceptional band starts and an external finite-sample collision estimate
+   holding on every eligible shell `k ≥ 2^{40}` outside
+   `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (so every sufficiently large shell satisfies the
+   estimate; an unbounded family of exceptional bands cannot be substituted directly), it
+   deduces the improved good-shell bound `|S_diag(k)| ≤ 2^{a k}` and cumulative bound
+   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside every
+   closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`, as in the unrefereed companion Zenodo
    preprint *Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping Times:
    N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2,
    parts (ii)–(iii), and Lemmas 13–14; referred to as Paper 1).
@@ -965,8 +974,9 @@ external menu-image cap):
 2. Unconditional one-window Lagarias/Terras bad-shell cap `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}`
    for every `k ≥ 2^{40}`;
 3. Unconditional concrete `(s, s_r)` slice construction and coverage
-   `S_diag(k) ⊆ A_{12}(k) ⊆ S_tail(k) ∪ ⋃ Slice(k, s, sr)` with
-   `(d, e, log_3 2) ∈ [-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]`, concrete second-window
+   `S_diag(k) ⊆ A_{12}(k) ⊆ S_tail(k) ∪ ⋃ Slice(k, s, sr)`, with coordinate coverage
+   `(d, e, log_3 2) ∈ [-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]` for every nonempty
+   low-product slice (`s < 1.012 · (log_3 2) · k`), concrete second-window
    parity map `f_k : ℕ → (Fin m → Bool)`, menu cutoff transfer
    `m_2 k - p(1 - ε) v_m ≤ T3OddCount m (T3^[k] n)`, unconditional two-window direct slice cap
    `|Slice(k, s, sr)| ≤ 2^{B(r_k, s_r; x) + B(L_k, j_k; y)}`, and unconditional menu-image cap

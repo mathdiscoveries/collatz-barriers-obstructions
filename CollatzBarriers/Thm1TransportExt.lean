@@ -410,7 +410,9 @@ with prime support `P : Fin r → ℕ` and positive spectral test vector `M_t v 
 (`e^{t λ} R ≤ b^{-σ}`): proves `L b^ℓ`-periodicity, matrix-moment bound
 `≤ (vmax / vmin) b^{-σ ℓ}`, affine record offset `H_λ` and signed record-fiber bound
 `≤ 12 (8 H_λ + 4) (E_X + 1)^r X / |m|`, and signed-shell finite-scale exceptional bound
-`O_σ((1 + log X)^r X Y^{-σ})` for all `X ≥ 1` and all real `Y ≥ 1`. -/
+`≤ K_{1a} (1 + log X)^r X Y^{-σ}` (with explicit constant `K_{1a}` depending on the fixed affine
+and spectral data `L, b, C, Amax, λ, σ, vmin, vmax, r`, uniform in natural `X ≥ 1` and real
+`Y ≥ 1`). -/
 theorem thm1a_end_to_end_finite_scale_bound
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)

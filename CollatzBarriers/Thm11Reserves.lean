@@ -43,9 +43,11 @@ import Mathlib.Tactic.Positivity
 Pure-kernel Lean 4 formalization of the inverse-tree reserve cores of Paper 4,
 Theorem 11 (*Inverse-Tree Height-Reserve Ceiling and Decimal First-Moment*):
 
-1. `cap24_reserve_inequality_forces_zero_135_139`: complete all-modulus, all-`s ≥ 135/139` impossibility
-   of positive cap-24 height-reserve certificates via the exact 25-row contraction witness
-   and diagonal `2^{-(s - 135/139) h / 4}` rescaling.
+1. `cap24_reserve_inequality_forces_zero_135_139`: scalar 25-row cap-24 height-reserve
+   impossibility for all `s ≥ 135/139` via the exact 25-row contraction witness and diagonal
+   `2^{-(s - 135/139) h / 4}` rescaling (combined with
+   `cap24_shared_lift_projection_forces_zero_135_139` below to rule out positive shared-lift
+   cap-24 certificates across the modulus family `Q = 3^k`, `k ≥ 1`).
 2. `reserve_step_and_decimal_93_80`: exact classical reserve step identity,
    `3 · 2^{-7/4} < 9/10`, and exact decimal escape first-moment series `93/80`.
 3. `cap24_shared_lift_projection_forces_zero_135_139`: all-`Q = 3^k` modulus-summing
@@ -58,8 +60,8 @@ Theorem 11 (*Inverse-Tree Height-Reserve Ceiling and Decimal First-Moment*):
    `W : Fin (3^k) → ℝ` (positive on unit residues mod `3^k`, zero on multiples of `3`, satisfying
    `W (x mod 3^k) ≤ unrestrictedOp k s W x` on all unit lifts mod `3^{k+1}`); the `s ≤ 0` case
    satisfies the scalar inequality directly without evaluating the series.
-6. `decimal_escape_first_moment_ge_93_80`: decimal escaping-orbit first moment `≥ 93 / 80`
-   directly from any escaping `T_10` orbit.
+6. `decimal_escape_first_moment_ge_93_80`: decimal escaping-orbit truncated natural-excess first
+   moment `≥ 93 / 80` directly from any escaping `T_10` orbit.
 
 Generated and checked by AI systems.
 -/
