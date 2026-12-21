@@ -51,7 +51,8 @@ Theorem 11 (*Inverse-Tree Height-Reserve Ceiling and Decimal First-Moment*):
 3. `cap24_shared_lift_projection_forces_zero_135_139`: all-`Q = 3^k` modulus-summing
    shared-lift projection onto the 25-row system.
 4. `cap24_tree_count_from_row_inequalities`: classical inverse-tree cardinality bound
-   and surplus exponent bump directly from height-0 lower bound and atomic row inequalities.
+   and surplus exponent bump (for valuation cutoff `V ≤ 42` and `m_star ≤ S`) directly from
+   height-0 lower bound and atomic row inequalities.
 5. `unrestricted_operator_ceiling`: reserve-free transfer-operator ceiling
    `s ≤ 1 - 1 / (48 k 3^k)` on feasible exponents `s > 0` admitting an admissible weight table
    `W : Fin (3^k) → ℝ` (positive on unit residues mod `3^k`, zero on multiples of `3`, satisfying
@@ -3818,16 +3819,20 @@ private theorem T3_reaches_of_collatzOddAccel_iter {d n b : ℕ}
           rw [hsub, Function.iterate_add_apply, ht1_eq]
           exact ht2_ge (j - t1) (by omega)
 
-/-- **Theorem 11(i): Classical `s = 7/8` First-Entry Bound & Dyadic-Lift Moment Equivalence
+/-- **Theorem 11(i): Conditional Classical First-Entry Bound & Dyadic-Lift Moment Equivalence
 (Paper 4, Theorem 11(i) / U4):**
-From ONLY the atomic height-reserve certificate hypotheses (`k ≥ 1`, `V ≤ 42`, `s = 7/8`,
-`0 < W h r ≤ S`, `0 < w_0 ≤ W 0 r`, `0 < m_* ≤ S`, shared-lift row inequality):
+From ONLY the atomic height-reserve certificate hypotheses (`k ≥ 1`, valuation cutoff `V ≤ 42`
+on the row sum `v ∈ [cap24FirstV h, V]`, any `s > 0`, bounded weights `0 ≤ W h r ≤ S`, positive
+height-0 lower bound `0 < w_0 ≤ W 0 r` on unit residues, strict surplus `0 < m_* ≤ S`, and the
+shared-lift row inequality at exponent `s`; `V ≤ 42` is used for the surplus exponent bump
+`s' = s + m_* / (42 S)` in the reverse implication):
 1. *First-entry bound:* For every `M ≥ 10`, odd unit `1 ≤ a ≤ M` (`3 ∤ a`), and real
    `X ≥ 16 M + 5`, constructs a finite set `T ⊆ [1, X]` of odd units whose first
    odd-accelerated `U_Col`-entry into `[1, M]` is `a` (with all prior `U_Col`-iterates `> M`),
-   of cardinality `|T| ≥ (13 w_0 / (18 S)) · (X / (16 M + 5))^{7/8}`.
+   of cardinality `|T| ≥ ((1 - 2^{-6s}) / (1 + 2^{-2s})) (w_0 / S) (X / (16 M + 5))^s`
+   (specializing to `|T| ≥ (13 w_0 / (18 S)) (X / (16 M + 5))^s` whenever `s ≥ 7/8`).
 2. *Dyadic-lift moment equivalence:* Every positive integer enters `1` under `T_3` if and only if
-   `liminf_{X → ∞} X^{-7/8} ∑_{X/2 < n ≤ X} (orbitMin T_3 n - 1)_+^{7/8} < ∞`. -/
+   `liminf_{X → ∞} X^{-s} ∑_{X/2 < n ≤ X} (orbitMin T_3 n - 1)_+^s < ∞`. -/
 theorem classical_reserve_first_entry_and_dyadic_moment_iff {k V : ℕ} (hk : 1 ≤ k) (hV : V ≤ 42)
     {s : ℝ} (hs : 0 < s)
     (W : Fin 25 → Fin (3 ^ k) → ℝ) {w0 S m_star : ℝ}

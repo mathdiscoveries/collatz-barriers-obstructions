@@ -31,7 +31,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 
 /-!
-# One-Window Tail-Cutoff Exponent Arithmetic & Sharp Deadline Obstructions
+# One-Window Tail-Cutoff Exponent Arithmetic & Deadline Obstructions
 
 This module formalizes the exact exponent-comparison and deadline-obstruction theorems of
 Paper 4 (*Uniform First-Landing Transport, Quantitative Band Transfer, and Structural Obstructions
@@ -48,8 +48,9 @@ without `native_decide` or `sorry`:
    - Self-contained `t = 27/250` 5-chart row-ratio certificate (Proposition 3):
      all 5 odd-digit `250`-th power ceilings verify every row ratio of `N_{27/250}` on `barrierVec` is
      `≤ R = 4811771190836044491 / 4829054255000000000`, and `8 · R_num^{580} < R_den^{580}` proves
-     `-log_2 R > 3/580`, hence **`(102/100) · (-log_2 R) > 52334 / 10^7`** (spectral pressure
-     minimization `σ_10 ≥ -log_2 R` over all `t > 0` is prose).
+     `-log_2 R > 3/580`, hence **`(102/100) · (-log_2 R) > 52334 / 10^7`** (global spectral
+     pressure minimization `ρ ≤ R` over all real tilts `t` and positive test vectors `w` is
+     unconditionally proved in `Thm14Obstructions.decimal_unconditional_perron_deadline_wall`).
    - Exact 5-chart stationary measure `π = (5, 3, 1, 4, 2)/15`, reverse-kernel stochasticity
      `∑_{s → u} π_s / (2 π_u) = 1`, and 9-step loop additive-difference `lcm(320, 100, 200, 800, 400) = 1600`
      (`decimal_reverse_kernel_stationary`, Proposition 4).
@@ -59,7 +60,7 @@ without `native_decide` or `sorry`:
    - Single-window exponent `220867/10^6` vs two-window `1069/5000 = 0.2138`: strictly improves
      (`1069/5000 < 220867/10^6`) while staying strictly above the Cauchy–Schwarz self-collision
      floor `220866 / (2 · 10^6) < 1069 / 5000`.
-4. **Sharp Deadline & Sublinear-Clock Partner Obstructions (Theorem 14(a)):**
+4. **One-Sided Deadline & Sublinear-Clock Partner Obstructions (Theorem 14(a)):**
    - For ANY shortcut map satisfying `x ≤ 2 · T(x)` (even/odd halving lower bound) and `T(x) ≤ 5x`
      (upper growth cap on both classical Collatz and decimal Ouroboros):
      - Any start `n` reaching `T^k(n) ≥ 2^q · n` automatically satisfies `T^{k+i}(n) ≥ 2^{q-i} · n`
@@ -333,7 +334,7 @@ theorem avoidFive_exponent_vs_half_floor :
     (1069 : ℚ) / 5000 < 220867 / 10 ^ 6 := by
   norm_num
 
-/-! ## 3. Sharp Deadline & Sublinear-Clock Partner Obstructions -/
+/-! ## 3. One-Sided Deadline & Sublinear-Clock Partner Obstructions -/
 
 /-- **Deadline Halving-Buffer Lemma (`symbolic-window-entropy.md`):**
 For ANY map `T : ℕ → ℕ` obeying `x ≤ 2 · T(x)` (every step loses at most one bit),

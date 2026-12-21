@@ -82,7 +82,8 @@ Theorem 14 (*Four Structural Obstructions Beyond Two Windows*):
    complete Theorem 14(c) rational-shift Fejér overlap domination `S ≤ A ≤ 100 J_T J_V S`.
 8. `decimal_eulerian_walk_count_lower_bound`, `classical_symbolic_entropy_and_deadline_wall`,
    `decimal_tilted_flow_to_words_and_deadline_wall`: Theorem 14(a) classical unconditional and
-   decimal tilted-flow word lower bounds, multi-block concatenation, and sharp deadline walls.
+   decimal tilted-flow word lower bounds, multi-block concatenation, and one-sided deadline-wall
+   obstructions.
 9. `failed_stage_division_budget`: Theorem 14(b) asymptotic affine division-budget obstruction.
 10. `af_simulation_normalization_and_termination`: Theorem 14(d) complete `AF` rewriting semantics,
     redex uniqueness, `S1` normalization, exact `T_10` avoid-five simulation, and equivalence
@@ -4729,9 +4730,10 @@ With `H := binaryEntropy (Real.logb 3 2)`:
 2. *Multi-block concatenation:* For any finite tuple of block lengths `ns : Fin M → ℕ` (`∀ t, 3 ≤ ns t`),
    concatenating one nonnegative-prefix bounded-surplus block per `t` produces at least
    `∏ t, 2^{H · ns t} / (32 (ns t + 1)^2)` distinct words of length `∑ t, ns t`.
-3. *Sharp `T_3` deadline wall:* For every deadline `J : ℕ → ℕ` with `J(2^{k+1}) = k + o(k)`,
-   every `h > 1 - H`, and every `K > 0`, there exist `X, Y : ℕ` (`Y ≥ 1`) with
-   `K · X · Y^{-h} < #{1 ≤ n ≤ X : ∀ j ≤ J X, Y < T3^[j] n}`. -/
+3. *One-sided `T_3` deadline-wall obstruction:* For every deadline `J : ℕ → ℕ` with
+   `J(2^{k+1}) = k + o(k)`, every `h > 1 - H`, and every `K > 0`, there exist `X, Y : ℕ` (`Y ≥ 1`)
+   with `K · X · Y^{-h} < #{1 ≤ n ≤ X : ∀ j ≤ J X, Y < T3^[j] n}` (a one-sided obstruction on the
+   proved range `h > 1 - H`, without asserting optimality across all deadlines). -/
 theorem classical_symbolic_entropy_and_deadline_wall :
     let H : ℝ := binaryEntropy (Real.logb 3 2)
     (∀ (n : ℕ) (hn : 3 ≤ n),
@@ -6541,9 +6543,11 @@ with zero mean log-multiplier `∑_s (f0 s * (-1) + f1 s * log_2(d_s / 2)) = 0` 
    surpluses `≥ 0` and final surplus `≤ B`.
 2. *Multi-block concatenation:* For any finite tuple of block lengths `ns : Fin M → ℕ` (`∀ t, N0 ≤ ns t`),
    concatenating blocks yields at least `∏ t, c (ns t + 1)^{-10} 2^{H_f ns t}` words.
-3. *Sharp `T_10` deadline wall:* For every deadline `J : ℕ → ℕ` with `J(5 · 2^{k+1}) = k + o(k)`,
-   every `h > 1 - H_f`, and every `K > 0`, there exist `X, Y : ℕ` (`Y ≥ 1`) with
-   `K · X · Y^{-h} < #{1 ≤ n ≤ X : ∀ j ≤ J X, Y < T10^[j] n}`. -/
+3. *One-sided `T_10` deadline-wall obstruction:* For every deadline `J : ℕ → ℕ` with
+   `J(5 · 2^{k+1}) = k + o(k)`, every `h > 1 - H_f`, and every `K > 0`, there exist `X, Y : ℕ`
+   (`Y ≥ 1`) with `K · X · Y^{-h} < #{1 ≤ n ≤ X : ∀ j ≤ J X, Y < T10^[j] n}` (a one-sided
+   obstruction on the proved range `h > 1 - H_f`, without asserting optimality across all
+   deadlines). -/
 theorem decimal_tilted_flow_to_words_and_deadline_wall
     (f0 f1 : Fin 5 → ℝ)
     (hf_pos : ∀ s : Fin 5, 0 < f0 s ∧ 0 < f1 s)
@@ -6601,9 +6605,10 @@ From ONLY the atomic Perron–Frobenius left/right eigenvector and stationary-ti
    sums to `1`, satisfies exact chart balance (`inflow = outflow = u_s v_s`), and has zero
    mean log-multiplier `∑_s (f_0(s)(-1) + f_1(s) log_2(d_s / 2)) = 0`.
 2. *Exact entropy identity:* `H_f = 1 + log_2 ρ` (equivalently `1 - H_f = -log_2 ρ = σ_{10}`).
-3. *Composed word-count, multi-block, and sharp `T_10` deadline wall:* Yields the full
-   Theorem 14(a) word count (`≥ c (n + 1)^{-10} 2^{(1 + log_2 ρ) n}`), multi-block product
-   bound, and sharp `T_10` deadline wall for every `h > -log_2 ρ`. -/
+3. *Composed word-count, multi-block, and one-sided `T_10` deadline-wall obstruction:* Yields the
+   Theorem 14(a) word count (`≥ c (n + 1)^{-10} 2^{(1 + log_2 ρ) n}`), multi-block product bound,
+   and one-sided `T_10` deadline-wall obstruction for every `J(5 · 2^{k+1}) = k + o(k)` and every
+   `h > -log_2 ρ` (without asserting optimality across all deadlines). -/
 theorem decimal_perron_tilt_to_words_and_deadline_wall
     (t_star ρ : ℝ) (hρ : 0 < ρ) (u v : Fin 5 → ℝ)
     (hu_pos : ∀ s : Fin 5, 0 < u s)
@@ -7437,7 +7442,7 @@ private lemma decPerronStat_one_pos : 0 < decPerronStat 1 := by
   linarith
 
 /-- **Unconditional Decimal Perron–Frobenius Stationary Tilt, Global Spectral Pressure Minimum,
-and Sharp `T_10` Deadline Wall (Paper 4, Theorem 14(a) & Proposition 3 — Discharges the Tilted-Flow Input; Bounded SAT Reports for `AF` Remain Outside Lean in `U5`):**
+and One-Sided `T_10` Deadline-Wall Obstruction (Paper 4, Theorem 14(a) & Proposition 3 — Discharges the Tilted-Flow Input; Bounded SAT Reports for `AF` Remain Outside Lean in `U5`):**
 Without ANY external Perron–Frobenius or spectral-tilting hypothesis, proves directly in Lean 4:
 1. Existence of the stationary Perron–Frobenius tilt `t_star ∈ (0, 1)`, eigenvalue `ρ ∈ (0, 1)`,
    and strictly positive biorthogonal eigenvectors `(u, v)` (`∑ u_s v_s = 1`, `M(t_star) v = ρ v`,
@@ -7446,8 +7451,10 @@ Without ANY external Perron–Frobenius or spectral-tilting hypothesis, proves d
    and EVERY strictly positive vector `w : Fin 5 → ℝ` satisfying `(M(t) w)_s ≤ R · w_s` for all
    `s : Fin 5`, we have `ρ ≤ R`. In particular, `ρ ≤ barrierRNum / barrierRDen`, so
    `517263 / 10^8 < -log_2 ρ` and `3 / 580 < -log_2 ρ`.
-3. *Unconditional Theorem 14(a) word count, multi-block concatenation, and sharp `T_10` deadline
-   wall* at exact entropy `H = 1 + log_2 ρ = 1 - σ_{10}` for every `h > -log_2 ρ`. -/
+3. *Unconditional Theorem 14(a) word count, multi-block concatenation, and one-sided `T_10`
+   deadline-wall obstruction* at entropy `H = 1 + log_2 ρ = 1 - σ_{10}` for every deadline
+   `J(5 · 2^{k+1}) = k + o(k)`, every `h > -log_2 ρ`, and every `K > 0` (a one-sided obstruction
+   without asserting optimality across all deadlines). -/
 theorem decimal_unconditional_perron_deadline_wall :
     ∃ (t_star ρ : ℝ) (u v : Fin 5 → ℝ),
       0 < t_star ∧ t_star < 1 ∧ 0 < ρ ∧ ρ < 1 ∧
