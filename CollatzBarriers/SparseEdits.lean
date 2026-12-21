@@ -146,10 +146,11 @@ theorem spine_original_maps_contract {t0 : ℕ} (ht : 2 ≤ t0) (j : ℕ) :
     change T10 (T10 (T10 (T10 s))) = _; rw [h10_1, h10_2, h10_3, h10_4]
   exact ⟨ht3, by rw [ht3]; omega, ht10, by rw [ht10]; omega⟩
 
-/-- **Exponent-1 Geometric Tail Sum (`E(X, Y) ≤ 6 X / Y` With Escape):**
-Because `s_{j+1} ≥ (6 / 5) s_j`, summing `X / s_{j_0 + k}` over `k = 0, ..., N` for any `s_{j_0} > Y`
-is bounded by `(X / Y) · ∑_{k < N} (5/6)^k ≤ 6 X / Y`, showing that an exponent-1 upper tail
-bound `E(X, Y) ≤ 6 X / Y` can coexist with an escaping orbit (`s_0 < s_1 < ... → ∞`)! -/
+/-- **Exponent-1 Geometric Tail Sum (`E(X, Y) ≤ 6 X / Y` Bound):**
+Because `s (k + 1) ≥ (6 / 5) * s k` and `s 0 > Y`, summing `X / s k` over `k < N` (`Finset.range N`)
+is bounded by `(X / Y) · ∑_{k < N} (5/6)^k ≤ 6 X / Y`. Applied to the escaping spine
+(`comparison_map_escaping_tail_le_six`), this yields an exponent-1 upper tail bound
+`E(X, Y) ≤ 6 X / Y` coexisting with an escaping orbit (`s_0 < s_1 < ... → ∞`). -/
 theorem exponent_one_tail_sum_le_six {X Y : ℝ} (hX : 0 ≤ X) (hY : 0 < Y)
     (s : ℕ → ℝ) (hs0 : Y < s 0) (hgrow : ∀ k : ℕ, (6 / 5 : ℝ) * s k ≤ s (k + 1)) (N : ℕ) :
     ∑ k ∈ Finset.range N, X / s k ≤ 6 * X / Y := by
@@ -250,10 +251,11 @@ theorem decimal_53_pair_homogenization {h : ℕ} (hh : 1 ≤ h) (h11 : (4 * h - 
   change T10 (T10 x) = x'
   rw [h1, h2]; omega
 
-/-- **Formal Post-Peak Non-Vanishing Obstruction (`climb-partners/peak-obstruction.md`):**
-For EVERY `s ≥ 1` and EVERY odd integer `a` with `0 < a < 4^s`, `25 * a ≠ 3 * 15^s`
-(i.e. `a / 15^s ≠ 3 / 25`), which ensures the formal post-peak trajectory of the smaller dilate
-never vanishes at zero after one halving and stays disjoint from the first climb! -/
+/-- **Scalar Post-Peak Ratio Obstruction (`climb-partners/peak-obstruction.md`):**
+For every `s ≥ 1` and every natural number `a < 4^s`, `25 * a ≠ 3 * 15^s`
+(equivalently `a / 15^s ≠ 3 / 25`). The Lean theorem formalizes only this scalar inequality;
+its application in the companion paper to post-peak trajectory non-vanishing and disjointness
+from the first climb lies outside the present formalization. -/
 theorem peak_obstruction_ratio_ne_three_twentyfifths {s a : ℕ} (hs : 1 ≤ s)
     (ha_lt : a < 4 ^ s) :
     25 * a ≠ 3 * 15 ^ s := by

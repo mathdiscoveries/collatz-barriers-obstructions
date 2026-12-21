@@ -197,7 +197,10 @@ at the fixed tilt `t = 27 / 250`:
 1. Every chart row ratio of `N_{27 / 250}` on `barrierVec` is `≤ R`;
 2. `3 / 580 < -Real.logb 2 R`;
 3. Therefore **`(102 / 100) · (-Real.logb 2 R) > 52334 / 10^7`**.
-Spectral pressure minimization `σ_10 ≥ -log_2 R` over all `t > 0` is prose outside Lean. -/
+This theorem certifies the fixed-tilt `t = 27 / 250` numerical bound only; the global
+positive-test-vector spectral pressure bound `ρ ≤ R` and its specialization to
+`R = barrierRNum / barrierRDen` are proved in `CollatzBarriers.decimal_unconditional_perron_deadline_wall`
+(`CollatzBarriers/Thm14Obstructions.lean`). -/
 theorem decimal_perron_rows_and_scaled_log_R_bounds :
     (∀ c : Fin 5,
       (1 / 2 : ℝ) * ((2 : ℝ) ^ (-(27 / 250 : ℝ)) * (barrierVec (decEvenChart c) : ℝ) +
@@ -294,8 +297,10 @@ theorem decimal_perron_rows_and_scaled_log_R_bounds :
 /-- **5-Chart Stationary Balance and Reverse-Kernel Stochasticity (Paper 4, Proposition 4):**
 1. `∑_{c : Fin 5} π_c = 1` (`5 + 3 + 1 + 4 + 2 = 15`);
 2. For EVERY chart `u ∈ Fin 5`, the incoming stationary mass from even and odd transitions
-   satisfies `∑_{s : even(s) = u} π_s + ∑_{s : odd(s) = u} π_s = 2 π_u`, so the reverse kernel
-   `P^*(u, s) = π_s / (2 π_u)` is exact row-stochastic on every chart;
+   satisfies `∑_{s : even(s) = u} π_s + ∑_{s : odd(s) = u} π_s = 2 π_u`, so the edge-supported
+   reverse kernel `P^*(u, s)` (`decReverseKernel u s`), equal to `π_s / (2 π_u)` on genuine
+   reverse edges (`decEvenChart s = u ∨ decOddChart s = u`) and `0` on non-edges (such as `(0, 1)`),
+   is exact row-stochastic on every chart;
 3. The five 9-step loop additive differences `(320, 100, 200, 800, 400)` have exact least common multiple `1600`. -/
 theorem decimal_reverse_kernel_stationary :
     (∑ c : Fin 5, (decStationaryNum c : ℚ) / 15) = 1 ∧

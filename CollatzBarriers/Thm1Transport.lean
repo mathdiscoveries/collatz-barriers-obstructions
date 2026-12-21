@@ -36,7 +36,8 @@ Theorem 1 (*Uniform First-Landing Transport on `T_10`*):
    the 5-chart decimal chain with exact products `(15, 225, 525, 225, 525)`, ratio `15`,
    additive differences `Δ_s = (320, 100, 200, 800, 400)`, and `lcm = 1600`.
 2. `decimal_reverse_path_mass_exact`: exact telescoping terminally reweighted reverse-path mass
-   under stationary start `π(u_0)`, edge-supported reverse kernel `P^*(u, s) = π_s / (2 π_u)`,
+   under stationary start `π(u_0)`, edge-supported reverse kernel `P^*(u, s)` (equal to
+   `π_s / (2 π_u)` on genuine reverse edges and `0` on non-edges),
    and terminal reward `1 / (5 π(u_n))` (equal to `1 / (5 · 2^n)` on admissible length-`n`
    paths and `0` on inadmissible paths).
 3. `decimal_stationary_rates_and_log_R_bounds`: exact stationary prime rates `(4/15, 1/6, 1/30)`,
@@ -208,8 +209,10 @@ private theorem sum_range_3_pos (w : ℝ) :
 1. Exact stationary prime rates `ν_3 = 4/15`, `ν_5 = 1/6`, `ν_7 = 1/30`;
 2. Exact mean log-slope `μ = (1/30) log(3^8 · 5^5 · 7 / 2^{30}) ∈ (-67080580/10^9, -67080579/10^9)`;
 3. Exact first-passage clock `1 / (-μ) ∈ (14907444/10^6, 14907445/10^6)`;
-4. Exact fixed-tilt `t = 27 / 250` bound `-log_2 R > 517263 / 10^8` (spectral pressure minimization
-   `σ_10 ≥ -log_2 R` over all `t > 0` is prose outside Lean). -/
+4. Exact fixed-tilt `t = 27 / 250` bound `-log_2 R > 517263 / 10^8` (this numerical certificate
+   covers the fixed tilt `t = 27 / 250` only; the global positive-test-vector spectral pressure
+   bound `ρ ≤ R` and its specialization to `R = barrierRNum / barrierRDen` are proved in
+   `CollatzBarriers.decimal_unconditional_perron_deadline_wall` in `Thm14Obstructions.lean`). -/
 theorem decimal_stationary_rates_and_log_R_bounds :
     let μ : ℝ := (1 / 30 : ℝ) * Real.log (((3 ^ 8 * 5 ^ 5 * 7 : ℕ) : ℝ) / (2 ^ 30 : ℝ))
     ((decStationaryNum 3 + 2 * decStationaryNum 4 : ℚ) / 30 = 4 / 15) ∧

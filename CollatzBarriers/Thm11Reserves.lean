@@ -3435,8 +3435,11 @@ private theorem decimal_escape_dyadic_A_lb {r : ℕ → ℕ} {B m E : ℕ} {η :
 /-- **Theorem 11 Decimal Escaping-Orbit First Moment `≥ 93 / 80` (Paper 4, Theorem 11 / U4):**
 Stated with satisfiable hypothesis `n0 ≥ 1` (mirroring `least_T3_exception_shape`): for every
 positive integer `n0 ≥ 1`, EITHER its `T_10`-orbit has a bounded subsequence
-(`∃ M, ∀ K, ∃ k ≥ K, T10^[k] n0 ≤ M`), OR it escapes to infinity and the first moment satisfies
-`∀ B : ℕ, ∀ ε > 0, ∃ X0 : ℕ, ∀ X ≥ X0, (93 / 80 - ε) * X ≤ ∑_{1 ≤ n ≤ X} (orbitMin T10 n - B)`. -/
+(`∃ M, ∀ K, ∃ k ≥ K, T10^[k] n0 ≤ M`), OR it escapes to infinity and the truncated natural-excess
+first moment satisfies
+`∀ B : ℕ, ∀ ε > 0, ∃ X0 : ℕ, ∀ X ≥ X0, (93 / 80 - ε) * X ≤ ∑_{1 ≤ n ≤ X} (orbitMin T10 n - B)_+`,
+where `(orbitMin T10 n - B)_+ := ((orbitMin T10 n - B : ℕ) : ℝ) = max(orbitMin T10 n - B, 0)`
+is natural subtraction (positive part) cast to `ℝ`. -/
 theorem decimal_escape_first_moment_ge_93_80 {n0 : ℕ} (hn0 : 1 ≤ n0) :
     (∃ M : ℕ, ∀ K : ℕ, ∃ k ≥ K, T10^[k] n0 ≤ M) ∨
     (∀ (B : ℕ) (ε : ℝ), 0 < ε →
