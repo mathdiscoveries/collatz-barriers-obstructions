@@ -927,7 +927,7 @@
     },
     {
       "claim_id": "U5",
-      "informal_statement": "Bounded SAT matrix-interpretation termination UNSAT grid on the faithful 12-rule avoid-five SRS AF (114 CaDiCaL 1.9.5 UNSAT solver reports across d ∈ {1..5}, natural rw ∈ {2..5}, arctic rw ∈ {3..6}; 54 timeouts, 72 unrun; arctic d = 5, rw = 8 not reached).",
+      "informal_statement": "Bounded SAT matrix-interpretation termination UNSAT grid on the faithful 12-rule avoid-five SRS AF across 240 configurations (2 systems [`4a` = AF minus rule 3, `4c` = full AF] × 3 formulations [`bot`, `topL`, `full`] × 5 dimensions d ∈ {1..5} × [4 natural rw ∈ {2..5} + 4 arctic rw ∈ {3..6}] = 120 cells per system: 114 CaDiCaL 1.9.5 UNSAT solver reports [57 each], 54 timeouts [27 each], 72 unrun [36 each]; arctic d = 5, rw = 8 not reached).",
       "fidelity": "unformalized",
       "counts_as_lean": false,
       "is_main": false,
@@ -936,7 +936,7 @@
       "witness_coverage": "inapplicable",
       "nonvacuous_witness": null,
       "outside_lean_class": "external_compute_scale",
-      "outside_lean_barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
+      "outside_lean_barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells (57 on 4a and 57 on 4c, across the 2 × 3 × 5 × (4 + 4) = 240-cell grid over 2 systems [4a, 4c], 3 formulations [bot, topL, full], d ∈ {1..5}, natural rw ∈ {2..5}, and arctic rw ∈ {3..6}) lack logged DRAT or LRAT proofs. The other 54 timeouts (27 each) and 72 unrun cells (36 each) remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
     }
   ],
   "external_hypotheses": [
@@ -973,8 +973,8 @@
       "claim_id": "U5",
       "name": "Bounded matrix interpretation search",
       "class": "external_compute_scale",
-      "statement": "Bounded SAT matrix-interpretation termination UNSAT grid on the faithful 12-rule avoid-five SRS AF (114 CaDiCaL 1.9.5 UNSAT solver reports across d ∈ {1..5}, natural rw ∈ {2..5}, arctic rw ∈ {3..6}; 54 timeouts, 72 unrun; arctic d = 5, rw = 8 not reached).",
-      "barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells lack logged DRAT or LRAT proofs. The other 54 timeouts and 72 unrun cells remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
+      "statement": "Bounded SAT matrix-interpretation termination UNSAT grid on the faithful 12-rule avoid-five SRS AF across 240 configurations (2 systems [`4a` = AF minus rule 3, `4c` = full AF] × 3 formulations [`bot`, `topL`, `full`] × 5 dimensions d ∈ {1..5} × [4 natural rw ∈ {2..5} + 4 arctic rw ∈ {3..6}] = 120 cells per system: 114 CaDiCaL 1.9.5 UNSAT solver reports [57 each], 54 timeouts [27 each], 72 unrun [36 each]; arctic d = 5, rw = 8 not reached).",
+      "barrier": "The 114 reported CaDiCaL 1.9.5 UNSAT cells (57 on 4a and 57 on 4c, across the 2 × 3 × 5 × (4 + 4) = 240-cell grid over 2 systems [4a, 4c], 3 formulations [bot, topL, full], d ∈ {1..5}, natural rw ∈ {2..5}, and arctic rw ∈ {3..6}) lack logged DRAT or LRAT proofs. The other 54 timeouts (27 each) and 72 unrun cells (36 each) remain unresolved. C38 and C54 establish the rewrite semantics and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5 independently of these solver reports."
     }
   ],
   "footgun_signoffs": [
