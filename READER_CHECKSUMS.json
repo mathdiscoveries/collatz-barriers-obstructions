@@ -1,0 +1,227 @@
+{
+  "schema": "reader-checksums-v1",
+  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, `dossier_code_sha256` equals the normalized Lean code SHA-256 of the shipped file under the rule above, and matches `receipt.json` `per_file_code_signatures[path].code_sha256` for audited proof-library files listed in that map (specification files such as `Challenge.lean` are not listed in `per_file_code_signatures` and are verified directly by normalizing the shipped file). In verification receipts and fidelity manifests, `sources_sha256` hashes the shipped `.lean` source files, whereas `source_doc_sha256` (when present) hashes the shipped `source_doc` file itself.",
+  "files": [
+    {
+      "path": "CITATION.cff",
+      "source_sha256": "0b7d260b306255ecce50ea339972ae40fea4058a64d356b587976ef206966bdb",
+      "source_lines": 12,
+      "reader_sha256": "859c841993097ed8cbc4c63f2eb72cdd5fbfdc33498131bebe2a8b52825db42d",
+      "reader_lines": 11,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CollatzBarriers/BARRIERS.md",
+      "source_sha256": "94cb0475c0ad8953ac3a7305d26183d94cef0f32a85d4146876f35a88342ace2",
+      "source_lines": 51,
+      "reader_sha256": "23626ed44457fdb836432c962123114150add4479da20b754fb7a4bb481095e4",
+      "reader_lines": 51,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CollatzBarriers/RecordOffsets.lean",
+      "source_sha256": "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
+      "source_lines": 307,
+      "reader_sha256": "f188b3626fbeb668d22de7778e9b971f4c886b7570330a46e9399177cd2bbae6",
+      "reader_lines": 307,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "accc9db430a84dcf8ea13c7befbb2558e2d96aa9c9bf94fd209a7b3c964f964c",
+      "dossier_code_sha256": "061eb36de39f3795951595103f66b413c17828f1611686b66c310448e8e7d6be",
+      "dossier_doc_slots": [
+        [
+          10,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          42,
+          false,
+          "decl_doc"
+        ],
+        [
+          67,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "mod_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          147,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ],
+        [
+          209,
+          false,
+          "mod_doc"
+        ],
+        [
+          209,
+          false,
+          "decl_doc"
+        ]
+      ],
+      "dossier_sha256s": [
+        "accc9db430a84dcf8ea13c7befbb2558e2d96aa9c9bf94fd209a7b3c964f964c",
+        "dc4583d01fb8ef212395dd9e5bc0d256386c94d9c5e4123856dccd6e44fd55a1"
+      ]
+    },
+    {
+      "path": "CollatzBarriers/SparseEdits.lean",
+      "source_sha256": "b2f8eaea12d61475d80206d0af2d46372836b6b3a7ba330f187b88ddae071338",
+      "source_lines": 346,
+      "reader_sha256": "b2f8eaea12d61475d80206d0af2d46372836b6b3a7ba330f187b88ddae071338",
+      "reader_lines": 346,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "b5c18c50940d27447b30af872c00f9defbcea0e66f5c13b3b2e0ef8672651a58",
+      "dossier_code_sha256": "c58fbd0dcee60b571c83cc156a1bb7d682fc0cc07b7338a3148d37f66dea121e",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          52,
+          false,
+          "decl_doc"
+        ],
+        [
+          78,
+          false,
+          "decl_doc"
+        ],
+        [
+          119,
+          false,
+          "mod_doc"
+        ],
+        [
+          119,
+          false,
+          "decl_doc"
+        ],
+        [
+          140,
+          false,
+          "mod_doc"
+        ],
+        [
+          140,
+          false,
+          "decl_doc"
+        ],
+        [
+          165,
+          false,
+          "decl_doc"
+        ],
+        [
+          185,
+          false,
+          "mod_doc"
+        ],
+        [
+          185,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CollatzBarriers/fidelity-packet-record.json",
+      "source_sha256": "8cb2f351aa6dac70e990588062f02648e4bd6e8f22619364526dea077b67a011",
+      "source_lines": 1599,
+      "reader_sha256": "88c73a8ab4a4fa33af1d973e8e6c1e5cfbc2dd2613169f0a960fc8dc77d409ab",
+      "reader_lines": 1594,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "CollatzBarriers/fidelity.json",
+      "source_sha256": "84d87ef172573f558fbf351daad2792554b2caa0c152fe8947cd2a92c4da670b",
+      "source_lines": 2832,
+      "reader_sha256": "1c41ca79018e87c89a3e04b0c2a28b3b914bdfb14dcd60780762da53011f6435",
+      "reader_lines": 2798,
+      "summary": "standalone reader metadata export; shipped source digests recomputed"
+    },
+    {
+      "path": "CollatzBarriers/receipt.json",
+      "source_sha256": "b5ff7ec9800451ca84aca0141a16d50de9c861b80962a32a2a4d503044a454a4",
+      "source_lines": 10903,
+      "reader_sha256": "61a2b09122846441132fbd2ee445e0b0577608ea0066af860e3ed9c681cc0fae",
+      "reader_lines": 10506,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "3c9a0d70e26cd0601d7f514933579f11cde8fdece2e8b83368f94917f7a8cbbd",
+      "source_lines": 57,
+      "reader_sha256": "b73bd6c1fdc070a59024bb41afcfcbae3f20362bf2af724fae1e5b92ad062b61",
+      "reader_lines": 59,
+      "summary": "reader checksum note added"
+    },
+    {
+      "path": "Solution.lean",
+      "source_sha256": "27860e12748ad000553a27461789117b44d435f642486687d2503e9ea9dc87ec",
+      "source_lines": 21,
+      "reader_sha256": "27860e12748ad000553a27461789117b44d435f642486687d2503e9ea9dc87ec",
+      "reader_lines": 21,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bc843fa7a920a4678fda50328fae051184ae63b045d70e7bbc2f9c76a489c4a1",
+      "dossier_code_sha256": "c654bf734f72aabe3db3c5e2908d2bb92cfb9ee0ed7338d214bdbedd804aef68",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "96b06ade5dd069ce571adb4a5c74411ac35e5158966144c128462391e894bce8",
+      "source_lines": 378,
+      "reader_sha256": "487be64357a6e8e613763d6b41b27dd630df8793f5f62a7b87440442df11bbc6",
+      "reader_lines": 378,
+      "summary": "standalone reader metadata export"
+    }
+  ]
+}
