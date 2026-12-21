@@ -193,6 +193,55 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24758733"
     relationship: background
     note: "Unrefereed AI-assisted companion Zenodo preprint (v4, 2026; doi:10.5281/zenodo.24758733; no human mathematician has yet refereed the proof; referred to as Paper 1). Section 3 (Proof of Theorems 1 and 2, parts (ii)-(iii), building on Lemmas 13-14) supplies the external finite-sample close/distant collision inequality and wrap-separation exceptional bands [K_i, (150801/49597) K_i] / [2^{K_i}, 2^{3.06 K_i}] taken as explicit hypotheses in thm5b_concrete_slice_to_cumulative_composition and thm5b_classical_shell_and_cumulative_reduction (U3)."
+  - title: "Natural density one for almost bounded decimal last-digit orbits, with a Lean 4 formalization of the Collatz case"
+    authors: ["Tyler B. Hughes"]
+    id: "https://hexagonmath.org/abs/2612.02698v1"
+    type: "paper"
+    location: "https://hexagonmath.org/abs/2612.02698v1"
+    relationship: "background"
+    note: "Unrefereed. Hexagon 2612.02698v1, Theorem 3. The companion establishes qualitative density-one descent for a prescribed diverging target under the decimal shortcut. The internal estimates on pages 6 and 9 concern harmonic and non-hitting tails. Section 6 compares the first-hit clock of Theorem 1(c). PDF and theorem statement read."
+  - title: "Polylogarithmic descent for almost all Collatz orbits in natural density"
+    authors: ["I. A. Shaik"]
+    id: "https://doi.org/10.5281/zenodo.23132901"
+    type: "paper"
+    location: "https://shaikidris.github.io/polylog/paper/"
+    relationship: "background"
+    note: "Unrefereed comparison in version 4.0.2, Theorem 1.1 and Corollary 1.2 (doi:10.5281/zenodo.23132901). The classical shortcut comparison in Section 6 concerns a witnessing time and path maximum. Online manuscript read."
+  - title: "A power-saving bound, uniform in the endpoint, for Collatz orbits that stay above a fixed barrier"
+    authors: ["H. Nashida"]
+    id: "https://doi.org/10.5281/zenodo.22986670"
+    type: "paper"
+    location: "https://github.com/harappa/collatz-fixed-barrier-power-saving"
+    relationship: "background"
+    note: "Unrefereed. Revision 8, Theorem 1.1 (doi:10.5281/zenodo.22986670). The fixed-barrier estimate controls permanent avoidance for the raw map. Section 6 compares the deadline in Theorem 5(a). Repository README read, Zenodo PDF unchecked."
+  - title: "Collatz orbits above a fixed barrier: the power-saving exponent equals the fixed-barrier rate"
+    authors: ["u/fourier_wren"]
+    id: "https://rstation.ai/problems/collatz/papers/55"
+    type: "paper"
+    location: "https://rstation.ai/problems/collatz/papers/55"
+    relationship: "background"
+    note: "Unrefereed. rStation 55, Theorem 3. Section 6 cites the transfer from the fixed-barrier hypothesis to a permanent-avoidance bound for the classical shortcut. Full online text read."
+  - title: "Collatz orbits above a fixed barrier: a rate beyond the binomial window bound"
+    authors: ["u/fourier_wren"]
+    id: "https://rstation.ai/problems/collatz/papers/67"
+    type: "paper"
+    location: "https://rstation.ai/problems/collatz/papers/67"
+    relationship: "background"
+    note: "Unrefereed. rStation 67, Corollary 2. Section 6 cites the stated decimal threshold of 0.050044 for the permanent-avoidance exponent. The proof in Lemma E and Section 6 separately yields a finite-horizon estimate with a cubic shell loss. Full online text read."
+  - title: "Two-Window Passage and Correlated 2-Adic Carry Coupling for Decimal Ouroboros"
+    authors: ["Tyler B. Hughes"]
+    id: "urn:sha256:c11540c6a695338178ce923875dfbf14f4a29d3c1ce00873af66448d416ef671"
+    type: "paper"
+    location: "urn:sha256:c11540c6a695338178ce923875dfbf14f4a29d3c1ce00873af66448d416ef671"
+    relationship: "background"
+    note: "Paper 2, unrefereed archive snapshot of November 24, 2026. Draft dated November 23, 2026, hughes-ouroboros-two-window.tex, SHA-256 c11540c6a695338178ce923875dfbf14f4a29d3c1ce00873af66448d416ef671. The two-window shell saving for the decimal map and Theorem 1(b) on the diagonal count with exponent 0.9947666."
+  - title: "The Avoid-Five Subshift, Two-Chart Bipartite Skeleton, and Mixed-Switch Obstructions of Decimal Ouroboros"
+    authors: ["Tyler B. Hughes"]
+    id: "urn:sha256:ef10d98ca9cd30eafb327a5d37ddb5b1d61df9b555b3c9a12118460c22e653ea"
+    type: "paper"
+    location: "urn:sha256:ef10d98ca9cd30eafb327a5d37ddb5b1d61df9b555b3c9a12118460c22e653ea"
+    relationship: "background"
+    note: "Paper 3, unrefereed archive snapshot of November 24, 2026. Draft dated November 23, 2026, hughes-ouroboros-avoid-five-bipartite.tex, SHA-256 ef10d98ca9cd30eafb327a5d37ddb5b1d61df9b555b3c9a12118460c22e653ea. The nine-branch first return, the 0.2138 bound and the dual sieve through 2^152."
 
 status:
   scope: "Lean 4 + Mathlib formalization across 79 audited pure-kernel compared theorems registered in Challenge.lean / comparator.json and matched by local Lean 4 kernel spec-comparison in CollatzBarriers/receipt.json (strictly partitioned in comparator-roles.json into 63 core, 12 aux, and 4 numbered numeric propositions/lemmas; independent Palomar Comparator verification runs after submission) plus 20 library-only proved theorems (99 public theorems total) and 77 public definitions/inductives (176 explicitly queried declarations in CollatzBarriers/Verify.lean) in Solution.lean and the audited CollatzBarriers library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the 79 intentional Palomar Comparator sorry placeholders), plus kernel-checked definition and outer-binder sanity suite CollatzBarriers/Sanity.lean (219 public checks: 77 *_aff + 1 decReverseKernel_nonedge [75 classified affirmative in receipt], 77 *_neg [74 classified negative in receipt], and 64 *_nonvacuous checks covering the 61 required outer-binder checks plus 3 extra data-only checks — witnessing full abstract premise sets whenever mathematical hypotheses are outer binders, including thm1b_positive_shell_conditional_transport_nonvacuous via a halving-map witness for all four positive-shell (T) outer premises while (T) for the intended Collatz/Ouroboros maps remains an external unrefereed input in U1; for the three conditional theorems whose external premises sit inside implications in the conclusion, witnessing only outer binders: outer affine-map/resolvent hypotheses for thm1_complete_transport [not inner (T)], and outer scalar parameters only for thm5a_concrete_T3_T10_two_window_transfer [taking C1 = 0, k0 = 0 without witnessing the inner A_{12} shell bound or (T)] and thm5b_concrete_slice_to_cumulative_composition [scalar (sigma, V, a) only, without a cover or collision bound]). Under the finalized 7-main classification of the companion paper, Lean 4 directly proves 3 of 7 genuine main theorems (Theorem 7 full dynamical finite-attractor theorem for positivity-preserving maps, Theorem 8 sparse-spine, edited-map, and separate comparison-map construction with orbit agreement off {2^e s_j} and E(X, Y) <= 6X/Y, and Theorem 12 full finite-fiber Holder barrier with checked scalar q = 3 arithmetic contrast) and proves the end-to-end structural reductions, conditional implications, and unconditional sub-theorems of the 4 compound main theorems (Theorems 1, 5, 11, and 14, including unified Theorem 1(a)-(c) via resolvent spectral contraction without a manual test vector, both positive-shell and signed-shell Theorem 1(b) conditional transport from one-sided (T), and unconditional density-one Theorem 1(c) decimal T_10 moving-target (log n)^290 descent and centered clock allowing at most C_exc X / (log X)^d exceptions in (X, 2X] for sufficiently large X while discharging maximal-Azuma concentration in pure-kernel Lean, concrete Theorem 5(a) instantiation for both T_3 and T_10 directly from atomic Subspace-Theorem shell input A_{12}(l) and one-sided (T), concrete Theorem 5(b) slice-to-cumulative composition with unconditional high-product tail, one-window bad-shell, slice coverage, menu cutoff transfer, direct/menu tilt caps, and 8-corner composition from certified 14-bit covers plus the external finite-sample collision inequality from unrefereed companion Paper 1 (Hughes 2026, Zenodo doi:10.5281/zenodo.24758733, Sec. 3, Proof of Thms. 1-2 parts (ii)-(iii) and Lems. 13-14), conditional classical finite-row-to-count induction and odd-acceleration first-entry bound plus fixed-cutoff (cutoff 1) rescaled dyadic-shell (X/2, X] liminf moment characterization of every positive T_3 orbit hitting 1 (given a bounded cap-24 weight table with positive height-0 lower bound and strict row surplus 0 < m_* <= S at valuation cutoff V <= 42; numerical s = 7/8 specialization depends on the external 79.7M-state Q = 3^14 table in U4), conditional general decimal finite-row-to-all-scale-first-odd-entry induction and variable-cutoff (exists B) full-interval [1, X] cumulative liminf moment characterization of globally bounded T_10 orbit minima (given valid decimal row inequalities / uniform first-odd-entry counting bound; numerical s = 1247/2500, c_0 = 1/80000 specialization depends on the external 771,750-state table in U4), all-Q = 3^k shared-lift cap-24 projection for s >= 135/139, reserve-free transfer-operator ceiling s <= 1 - 1/(48 k 3^k) on feasible exponents s > 0 admitting an admissible weight table satisfying W(x mod 3^k) <= unrestrictedOp k s W x on all unit lifts, decimal 93/80 escaping-orbit first moment, unconditional classical (h > 1 - H_2(log_3 2), J(2^(k+1)) = k + o(k)) and decimal (h > -log_2 rho, J(5 * 2^(k+1)) = k + o(k)) Theorem 14(a) one-sided deadline-wall obstructions together with Proposition 3 global spectral pressure minimization rho <= R, asymptotic division-budget obstruction, full Theorem 14(c) dyadic Fejer/Parseval overlap domination, and full avoid-five SRS AF simulation, S1 normalization, and equivalence between AF termination on well-formed words and every positive T_10 orbit hitting 1 or an odd multiple of 5), alongside 4 supporting auxiliaries, 3 numerical checks (Props. 3, 4, and library-only Prop. 6), and 4 extracted results."
