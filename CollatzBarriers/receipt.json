@@ -3051,7 +3051,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "CollatzBarriers/Sanity.lean",
   "source_files": 19,
-  "sources_sha256": "75774b172d88834268b89a7c7a7f6713797660242ca9695a72e6e3de67efaa3f",
+  "sources_sha256": "b3901deff8c45bcfa391114a838309fb9887b28b007e3f52fadb02c3c8cdd4f4",
   "per_file_sha256": {
     "CollatzBarriers.lean": "b002d2e7c387b8ebd672730aad143e7d9274bdb68b6e24152b7a7318224f95b3",
     "CollatzBarriers/Defs.lean": "3a7e0f9a7f4023e719f38bd74e28064610b250a5573ef601417d17ef419bce51",
@@ -3069,7 +3069,7 @@
     "CollatzBarriers/Thm1Transport.lean": "782120087aed383c3c53ee9f11e008fda68579f6f0142bd4eaa4208146bfb9de",
     "CollatzBarriers/Thm1TransportExt.lean": "fb2ec6cb442a692620fc410997df689fb10fd98e9505c4595b60939dfe6649ff",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "cf44d260606ce8d9d0ea17b05a22b1ed655c7a542dec9f5cf8c3a2b9caf472df",
+    "CollatzBarriers/Thm5BridgeExt.lean": "e2915efce3d0e0037f4c8e74d84285a1e392e96018e8721625489f78385c85b2",
     "CollatzBarriers/Thm5ConcreteSlices.lean": "9c1915cd357fb4a2d61f920ac25b55ef2e15a6db73d434e231c1dcbfd7c8978d",
     "CollatzBarriers/Verify.lean": "6b0eed96e910c8b4a82844ddb15b8f3e4b17496ebc82d2d54a57edd755cad076"
   },
@@ -3090,7 +3090,7 @@
     "CollatzBarriers/Thm1Transport.lean": "782120087aed383c3c53ee9f11e008fda68579f6f0142bd4eaa4208146bfb9de",
     "CollatzBarriers/Thm1TransportExt.lean": "fb2ec6cb442a692620fc410997df689fb10fd98e9505c4595b60939dfe6649ff",
     "CollatzBarriers/Thm5Bridge.lean": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
-    "CollatzBarriers/Thm5BridgeExt.lean": "cf44d260606ce8d9d0ea17b05a22b1ed655c7a542dec9f5cf8c3a2b9caf472df",
+    "CollatzBarriers/Thm5BridgeExt.lean": "e2915efce3d0e0037f4c8e74d84285a1e392e96018e8721625489f78385c85b2",
     "CollatzBarriers/Thm5ConcreteSlices.lean": "9c1915cd357fb4a2d61f920ac25b55ef2e15a6db73d434e231c1dcbfd7c8978d",
     "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
     "lake-manifest.json": "127a5922bd5bb8d83cbdcef615377993e30dc164b3b092c4c4c30c149bc5272e"

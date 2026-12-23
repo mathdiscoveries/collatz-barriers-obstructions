@@ -36,16 +36,16 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
    concrete multiplier-product counts and record-fiber interval widths), small-`Y`
    absorption, and all-real `(X, Y)` bounds directly from the atomic Subspace-Theorem shell
    input on concrete `A_{12}(ℓ)` and one-sided `(T)`.
-2. `thm5b_classical_shell_and_cumulative_reduction`: complete intervening reductions of
-   Theorem 5(b): diagonal-to-prefix inclusion `S_k ≤ |A_{12}(k)|`, all five 14-bit
-   correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`, `v_m = β k - m ∈ [0, 1)`), direct +
-   full-collision Cauchy–Schwarz slice combination `≤ 2^{64} (k + 1) 2^{V k}`, slice
-   summation with cover-wide common exponent `V ≥ 0.943928` + `k ≥ 2^{40}` absorption, and
-   passage from a single finite set `Ks : Finset ℕ` of exceptional bands `[K_i, (150801/49597) K_i]`
-   (as in the unrefereed companion Zenodo preprint *Two-Window Ineffective Upper Bound for Classical
-   3x+1 Collatz Infinite Stopping Times: N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`,
-   Sec. 3, Proof of Theorems 1–2 and Lemma 14; referred to as Paper 1) to `N_{T_3}(X) < 5 X^a`
-   for all real `X ≥ 2^{2K}` outside every closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`).
+2. `thm5b_classical_shell_and_cumulative_reduction`: reductions of Theorem 5(b): `S_k ≤ |A_{12}(k)|`, all
+   five 14-bit correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`, `v_m = β k - m ∈ [0, 1)`), and,
+   conditionally, the slice bound `≤ 2^{64} (k + 1) 2^{V k}` from assumed direct, image and collision
+   caps on any finite slice and map, slice summation (`V ≥ 0.943928`, `k ≥ 2^{40}` absorption), and
+   passage from assumed bounds `S k ≤ 2^{b_{1w} k}` (large `k`) and `S k ≤ 2^{a k}` (off finitely many
+   bands `[K_i, (150801/49597) K_i]`, as in the unrefereed companion Zenodo preprint *Two-Window
+   Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping Times: N_T(X) = O(X^0.94476)*,
+   v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2 and Lemma 14; referred to as Paper
+   1), to `∑ S k < 5 X^a` for real `X ≥ 2^{2K}` outside every closed band `[2^{K_i}, 2^{3.06 K_i}]`
+   (`K_i ∈ Ks`).
 
 Generated and checked by AI systems.
 -/
@@ -1076,15 +1076,15 @@ private theorem T3_iter_upper_of_stays_ge {n : ℕ} (hn1 : 1 ≤ n)
         _ = (n : ℝ) * ((3 : ℝ) ^ (T3OddCount i n) * 3) * ((2 : ℝ) ^ (-(i : ℝ)) / 2) *
               ((1 + 1 / (3 * (n : ℝ))) ^ i * (1 + 1 / (3 * (n : ℝ)))) := by ring
 
-/-- Theorem 5(b) (U3) intervening classical reductions: (1) diagonal-to-prefix inclusion
-`S_k ≤ |A_{12}(k)|` whenever `log_2(1 + 1/(3 · 2^k)) ≤ ε` (including `k ≥ 2^{40}` at
-`ε = 10^{-7}`); (2) all five 14-bit correlated rounding shifts and full-collision
-Cauchy–Schwarz slice combination `≤ 2^{64} (k + 1) 2^{V k}`; (3) slice summation with
-cover-wide common exponent `V ≥ 0.943928` and `k ≥ 2^{40}` absorption `S_k ≤ 2^{a k}`; and
-(4) passage from a single finite set `Ks : Finset ℕ` of exceptional bands
-`[K_i, (150801/49597) K_i]` to the cumulative bound `∑_{k ≤ ⌊log_2 ⌊X⌋₊⌋} S(k) < 5 X^a` for
-every real `X ≥ 2^{2K}` outside all closed bands `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`,
-excluding band endpoints as well). -/
+/-- Theorem 5(b) (U3) reductions: (1) `S_k ≤ |A_{12}(k)|` whenever
+`log_2(1 + 1/(3 · 2^k)) ≤ ε` (including `k ≥ 2^{40}` at `ε = 10^{-7}`); (2) all five 14-bit
+rounding shifts, and the slice bound `≤ 2^{64} (k + 1) 2^{V k}` for any finite slice and map
+with assumed direct, image and collision caps; (3) from such slice bounds, slice coverage and
+tail `≤ 2^{0.943928 k}` with `0.943928 ≤ V`, the bound `S_k ≤ 2^{a k}` if `k ≥ 2^{40}`,
+`V + 4 · 10^{-9} ≤ a`; (4) for any `S k ≤ 2^k` with, for `k ≥ K`, `S k ≤ 2^{b_{1w} k}` and,
+off finitely many bands `[K_i, (150801/49597) K_i]`, `S k ≤ 2^{a k}`:
+`∑_{k ≤ ⌊log_2 ⌊X⌋₊⌋} S k < 5 X^a` for real `X ≥ 2^{2K}` outside all closed bands
+`[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`). -/
 theorem thm5b_classical_shell_and_cumulative_reduction :
     (∀ (k : ℕ) {ε β : ℝ}, 0 < ε → 0 ≤ β → Real.logb 2 (1 + 1 / (3 * (2 : ℝ) ^ k)) ≤ ε →
       (∀ n ∈ Finset.Ico (2 ^ k) (2 ^ (k + 1)), (∀ j : ℕ, 1 ≤ j → n ≤ T3^[j] n) →
