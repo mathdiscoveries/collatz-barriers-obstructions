@@ -366,9 +366,9 @@ theorem resolvent_test_vector_of_spectral_contraction
 For residue-class affine maps `T x = (a x * x + c x) / b` with `b ∣ L`, `L`-periodic `a`, `c`, and nonzero
 multipliers `a x` coprime to `b` (all affine hypotheses of `thm1a_end_to_end_finite_scale_bound`; claim C75 of
 `fidelity.json`), under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid
-even for reducible chains), `0 < λ < log b`, `t, σ, R > 0` and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test
+even for reducible chains) of `(M_t w)(q) = (1/b) ∑_{k<b} (|a q|/b)^t w(T(q + k L) mod L)`, `0 < λ < log b`, `t, σ, R > 0` and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test
 vector via the resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1` and exports `L b^ℓ`-periodicity, matrix-moment decay
-`≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds for integers `|m| ≥ 2 H_λ + 2`, and the
+`≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds for integers `|m| ≥ 2 H_λ + 2` (`H_λ = (C/b) / (1 - e^{-λ})`), and the
 uniform `K_{1a}` finite-scale exceptional bounds (`≤ K_{1a} (1 + log X)^r X Y^{-σ}` for all natural `X ≥ 1` and
 real `Y ≥ 1`) on BOTH signed shells `[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained
 only to `C_{1a} > 0` in this compared signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit
@@ -505,7 +505,7 @@ multipliers `a_i > 0` and nonnegative offsets `c_i ≥ 0` keep positive orbits p
 contraction hypotheses of `thm1a_resolvent_finite_scale_bound` (including `b ∣ L` and nonzero multipliers coprime to
 `b`; no manual test vector `v`) and positive-shell `(T)` (no negative-shell assumptions), with positive smooth supports
 `suppS (u^α) ⊆ [u^α, u^{α^2}]` and positive harmonic shells `Finset.Ico X' (2 * X')` with `harmonicShellWeight X'`
-(claim C76 of `fidelity.json`), and concludes the uniform fixed-height bound
+(claim C76 of `fidelity.json`) and exponent gaps `δ + r η ≤ σ`, `0 < δ ≤ η D`, and concludes the uniform fixed-height bound
 `#{1 ≤ n ≤ ⌊X⌋ : staysAbove T ⌊Y⌋ ⌈C_dead log(2X)⌉₊ n} ≤ K_δ X Y^{-δ}` for all real `X, Y ≥ 1`. -/
 theorem thm1b_positive_shell_conditional_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)

@@ -36,8 +36,8 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
 4. `two_window_record_stopping_and_shell_sum`: two-window record stopping within
    `ε⁻¹ log_2(4X)` and dyadic shell fiber summation.
 5. `two_window_conditional_shell_transfer`: uniform all-shell bound, finite-range shell
-   cardinality from atomic Subspace-Theorem shell input + record stopping + fiber bound,
-   and full `[1, X]` conditional transfer via `conditional_scale_tower_transfer`.
+   cardinality from assumed Subspace-Theorem shell input, record stopping and fiber bound, and, under the gaps
+   `h + r η ≤ g'`, `h ≤ η D` and one-sided `(T)`, full `[1, X]` transfer via `conditional_scale_tower_transfer`.
 
 Generated and checked by AI systems.
 -/
@@ -465,20 +465,20 @@ theorem two_window_A12_concrete_record_step
   linarith
 
 /-- **Complete Two-Window Conditional Shell & Scale-Tower Transfer (Paper 4, Theorem 5(a) / U2):**
-1. *Finite-range shell cardinality:* From the atomic Subspace-Theorem shell input
+1. *Finite-range shell cardinality:* Let `Y ≥ 1`, `Z = exp(Y^η)`, `g' > 0`, `C_shell = max C_1 (2^{g' k0})` and
+   `F(X') = F_0 (1 + log X')^r` with `F_0, r ≥ 0`. From the assumed atomic Subspace-Theorem shell input
    `|A_{12}(ℓ)| ≤ C_1 · 2^{(1 - g') ℓ}` (`ℓ ≥ k0`) on `A_{12}(ℓ) ⊆ [2^ℓ, 2^{ℓ+1})`, atomic record
-   stopping, and atomic record-fiber count `≤ F · X' / 2^ℓ` on shells `X' ≤ Z^{α^2}` (`Z = exp(Y^η)`),
-   derives both the uniform all-shell bound `|A_{12}(ℓ)| ≤ max C_1 (2^{g' k0}) · 2^{(1 - g') ℓ}` and
-   the finite-range cardinality bound
-   `#{n ∈ [X', 2X') : staysAbove T Y ⌊ε⁻¹ log_2(4X')⌋₊ n} ≤ (2^{g'} / (1 - 2^{-g'})) F C_shell X' Y^{-g'}`.
-2. *Weighted base derivation + full `[1, X]` conditional transfer (NO `hBaseS` or `h ≤ c_late` assumption):* From part 1
-   and the support and weight bounds `suppS(u^α) ⊆ [u^α, u^{α^2}]`, `0 ≤ wS`, `wS(u^α, n) ≤ C_w / (n log u)`, derives the
+   stopping (`1 + β ≤ ε⁻¹`), and atomic record-fiber count `≤ F(X') · X' / 2^ℓ` on shells `1 ≤ X' ≤ Z^{α^2}`,
+   derives the uniform all-shell bound `|A_{12}(ℓ)| ≤ C_shell · 2^{(1 - g') ℓ}` and, for `1 ≤ X' ≤ Z^{α^2}`,
+   `#{n ∈ [X', 2X') : staysAbove T Y ⌊ε⁻¹ log_2(4X')⌋₊ n} ≤ (2^{g'} / (1 - 2^{-g'})) F(X') C_shell X' Y^{-g'}`.
+2. *Weighted base derivation + full `[1, X]` conditional transfer (NO `hBaseS` or `h ≤ c_late` assumption):* From part 1,
+   the exponent gaps `h + r η ≤ g'` and `0 < h ≤ η D`, the size condition `Y ≤ Z^{1/α}` (`α > 1`), and, for `Z^{1/α} < u ≤ Z`, the support and weight bounds `suppS(u^α) ⊆ [u^α, u^{α^2}]`, `0 ≤ wS`, `wS(u^α, n) ≤ C_w / (n log u)`, derives the
    weighted base estimate on `S_{u^α}` directly by dyadic-shell covering over `[u^α, u^{α^2}]` with finite-range deadline
    coefficient `C_fin = max 2 (α^2) * ε⁻¹ / log 2`, and, under the assumed one-sided landing comparisons (`hTV`,
    `hNarrow`) and late-time bounds (`hLateS`, `hLateH`), composes with `conditional_scale_tower_transfer` to yield
    `#{1 ≤ n ≤ X : staysAbove T Y ⌈C_h log(2X)⌉₊ n} ≤ 2 K_shell X Y^{-h}` where
    `C_h = max 2 (α^2) * ε⁻¹ / log 2 + (log 2)⁻¹ + (C_step + α) / (α - 1)` is completely independent
-   of `(k0, C_1)` while `K_shell` absorbs `C_shell = max C_1 (2^{g' k0})`. -/
+   of `(k0, C_1)` while `K_shell` absorbs `C_shell`. -/
 theorem two_window_conditional_shell_transfer
     (T : ℤ → ℤ) {Y : ℤ} (hY : 1 ≤ Y)
     {ε β g' h r η α D C_step C_TV C_late C_H F0 C1 C_w c_late : ℝ}

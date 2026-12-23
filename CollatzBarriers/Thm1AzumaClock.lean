@@ -1246,7 +1246,8 @@ theorem thm1c_unconditional_decimal_polylog_clock :
 
 /-- **Theorem 1 Complete Transport Wrapper (Paper 4, Theorem 1(a)–(c)):**
 Conjoins the parts of Theorem 1 under the affine (`b ∣ L`, nonzero multipliers coprime to `b`; claim C78 of
-`fidelity.json`) and Gelfand spectral-radius hypotheses (no manual `v`, top-level `(T)` or external `hAzuma`):
+`fidelity.json`) and Gelfand spectral-radius hypotheses (no manual `v`, top-level `(T)` or external `hAzuma`), with
+exponent gaps `δ + r η ≤ σ` and `0 < δ ≤ η D` in part (b):
 1. **Part (a):** Finite-scale exceptional bound (both signed and positive shells)
    via the resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1`.
 2. **Part (b), positive-shell convention (Def. 16):** Conditional on positive-shell `(T)` ONLY,
@@ -1254,7 +1255,8 @@ Conjoins the parts of Theorem 1 under the affine (`b ∣ L`, nonzero multipliers
 3. **Part (b), signed-shell convention (Def. 15):** Conditional on signed-shell `(T)` ONLY,
    uniform fixed-height bound on `[-X, X] \ {0}` and `[1, X]`.
 4. **Part (c), unconditional for `T_10`:** Moving target `(log n)^{290}` on `(X, 2X]` with
-   overshoot `[y/4, y]`, `O(√(N log N))` trajectory law, centered clock `(log n - 290 log log n)/|μ|`,
+   landing in `[y/4, y]` for `y = (log n)^{290}`, `O(√(N log N))` trajectory law (`N = log X`), centered clock
+   `(log n - 290 log log n)/|μ|` for `μ = (1/30) log(3^8 · 5^5 · 7 / 2^{30})`,
    and exceptional count `≤ C_exc · X / (log X)^d`. -/
 theorem thm1_complete_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)

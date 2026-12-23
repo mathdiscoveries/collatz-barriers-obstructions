@@ -407,10 +407,10 @@ private theorem affine_matrix_moment_bound
 
 /-- Theorem 1(a) end-to-end finite-scale bound for residue-class affine maps `T x = (a x * x + c x) / b` on `ℤ` with
 `b ≥ 2`, `b ∣ L`, `L`-periodic `a`, `c`, `|c x| ≤ C`, and nonzero multipliers `a x` coprime to `b` with `|a x| ≤ Amax` a
-product of powers of `P s ≥ 2` (`s : Fin r`), given a positive spectral test vector `M_t v ≤ R v` with
+product of powers of `P s ≥ 2` (`s : Fin r`), given a positive test vector `M_t v ≤ R v` for `(M_t w)(q) = (1/b) ∑_{k<b} (|a q|/b)^t w(T(q + k L) mod L)` with
 `e^{t λ} R ≤ b^{-σ}` (`0 < λ < log b`; all hypotheses: claim C69 of `fidelity.json`). Proves `L b^ℓ`-periodicity,
-matrix-moment bound `≤ (vmax / vmin) b^{-σ ℓ}`, for integers `|m| ≥ 2 H_λ + 2` affine record offset `H_λ` and signed record-fiber bound
-`≤ 12 (8 H_λ + 4) (E_X + 1)^r X / |m|`, and signed-shell exceptional bound `≤ K_{1a} (1 + log X)^r X Y^{-σ}` (explicit
+matrix-moment bound `≤ (vmax / vmin) b^{-σ ℓ}`, for integers `|m| ≥ 2 H_λ + 2` affine record offset `H_λ = (C/b) / (1 - e^{-λ})` and signed record-fiber bound
+`≤ 12 (8 H_λ + 4) (E_X + 1)^r X / |m|` with `E_X = ⌊λ⁻¹ log(4X) log_2 Amax⌋`, and signed-shell exceptional bound `≤ K_{1a} (1 + log X)^r X Y^{-σ}` (explicit
 `K_{1a}` depending on the fixed affine and spectral data `L, b, C, Amax, λ, σ, vmin, vmax, r`, uniform in natural
 `X ≥ 1` and real `Y ≥ 1`). -/
 theorem thm1a_end_to_end_finite_scale_bound
@@ -1441,7 +1441,7 @@ private theorem tower_guard_threshold_ext {α η y : ℝ} (hα : 1 < α) (hη : 
 set_option maxHeartbeats 800000 in
 /-- Theorem 1(b) (U1) conditional transport under all hypotheses of Theorem 1(a) (including `b ∣ L` and nonzero
 multipliers coprime to `b`) and one-sided `(T)`, with NO `hFinShell`, `hBaseS` or `hYZ` size guard, signed smooth
-support `u^α ≤ |n| ≤ u^{α^2}`, signed harmonic shells, and all real `X, Y ≥ 1` (claim C70 of `fidelity.json`). -/
+support `u^α ≤ |n| ≤ u^{α^2}`, signed harmonic shells, exponent gaps `δ + r η ≤ σ` and `0 < δ ≤ η D`, and the bound `K_δ X Y^{-δ}` for all real `X, Y ≥ 1` (all hypotheses: claim C70 of `fidelity.json`). -/
 theorem thm1b_complete_conditional_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)
@@ -4277,7 +4277,8 @@ private def decRecChain (stepI : ℕ → ℕ) (n : ℕ) : ℕ → ℕ × ℕ
   | r + 1 => let p := decRecChain stepI n r; (T10^[stepI p.1] p.1, p.2 + stepI p.1)
 
 set_option maxHeartbeats 600000 in
-/-- Theorem 1(c) for decimal `T_10`, assuming `hAzuma`, `0 < λ < -μ`, `σ > 0`, `B > 3/(2σ)`, `K ≥ 0`, `C_A > 0` and
+/-- Theorem 1(c) for decimal `T_10`. Write `μ = (4/15) log 3 + (1/6) log 5 + (1/30) log 7 - log 2`, `c_0 = (-μ - λ) / (2 log 2)`,
+`S10 n i = ∑_{p ∈ {3,5,7}} T10PrimeExp p i n · log p - i log 2` and `U10 n i = S10 n i + λ i`. Assume the maximal-Azuma bound `hAzuma`, `0 < λ < -μ`, `σ > 0`, `B > 3/(2σ)`, `K ≥ 0`, `C_A > 0` and
 `exp((27/250) λ) · barrierRNum / barrierRDen ≤ 2^{-σ}`. For large natural `X`, `N = log X`: (i) if `m ≥ N^F` and `|S10 m i - μ i| ≤ C_A √(ℓ log N)`
 for `i ≤ ℓ = ⌊log_2 m⌋`, the earliest minimizer `i*` of `U10 m` on `0..ℓ` has `i* ≥ 1` and `log(T_10^[i*] m) ≤ (1 - c_0) log m`; (ii) outside a counted
 set of starts `n ∈ [X, 2X)`, first passage `τ` to `≤ N^B` has `|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)` for `j ≤ τ` and `|τ - (1/|μ|) log n|

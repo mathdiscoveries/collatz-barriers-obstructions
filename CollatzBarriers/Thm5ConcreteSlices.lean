@@ -969,7 +969,9 @@ set_option maxHeartbeats 800000 in
 /-- **Theorem 5(b) Concrete Slice-to-Shell and Cumulative Composition for Classical `T_3` (Paper 4, Theorem 5(b)):**
 Composes every step of Theorem 5(b) concretely on classical `T_3` (zero abstract `A_slice`,
 `f`, `S(k)`, external tail cap, external one-window bad-shell cap, external direct slice cap, or
-external menu-image cap):
+external menu-image cap). Here `ε = 10^{-7}`, `β = 0.508`, `S_diag(k) = {n ∈ [2^k, 2^{k+1}) : ∀ j ≥ 1, n ≤ T_3^[j] n}`, `S_tail(k)` is the set of `n` in
+that shell with at least `1.012 · (log_3 2) · k` odd steps among the first `k`, `A_{12}(k)` the set with `2^{(1-ε) i} ≤ 3^{T3OddCount i n}` for
+`i ≤ k + ⌊β k⌋`, and `B(ℓ, J; q) = binaryTiltEnt ℓ J q`:
 1. Unconditional high-product tail count `|S_tail(k)| ≤ 2^{0.943928 k}` for every `k : ℕ`;
 2. Unconditional one-window Lagarias/Terras bad-shell cap `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}`
    for every `k ≥ 2^{40}`;

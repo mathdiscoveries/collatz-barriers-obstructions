@@ -1343,8 +1343,8 @@ private theorem dir_real_i5 (N : ℕ) (z : ℝ) : dirichletKernel N z = ((dirich
 private theorem re_abs_le_norm_i5 (w : ℂ) : |w.re| ≤ ‖w‖ := by
   exact Complex.abs_re_le_norm w
 
-/-- Rational-shift Fejér majorant (Paper 4, Thm 14(c)): with `V = ⌊R D⌋`,
-`0 ≤ W' ≤ 100 J_T J_V W`, both transforms are real, and `‖Ŵ‖ ≤ Re Ŵ'` pointwise. -/
+/-- Rational-shift Fejér majorant (Paper 4, Thm 14(c)): with `V = ⌊R D⌋` and
+`J_N = 1 + ⌊log_2(N+1)⌋`, `0 ≤ W' ≤ 100 J_T J_V W`, both transforms are real, and `‖Ŵ‖ ≤ Re Ŵ'` pointwise. -/
 theorem rational_shift_fejer_majorant (k : ℕ) (P : ℤ) (D T : ℕ) (hD : 0 < D)
     (R : ℝ) (hR : 0 ≤ R) :
     let W : Fin (2 ^ k) → ℝ := rationalShiftWeight k P D T R
@@ -1448,7 +1448,7 @@ theorem rational_shift_fejer_majorant (k : ℕ) (P : ℤ) (D T : ℕ) (hD : 0 < 
       (abs_nonneg _) (hΦ _ _)
 
 /-- Rational-shift signed-vs-absolute overlap equivalence (Paper 4, Thm 14(c)):
-for nonnegative `f` on `ℤ / 2^k ℤ`, `S ≤ A ≤ 100 J_T J_V S` with `V = ⌊R D⌋`. -/
+for nonnegative `f` on `ℤ / 2^k ℤ`, `S ≤ A ≤ 100 J_T J_V S` with `V = ⌊R D⌋` and `J_N = 1 + ⌊log_2(N+1)⌋`. -/
 theorem rational_shift_overlap_domination (k : ℕ) (P : ℤ) (D T : ℕ) (hD : 0 < D)
     (R : ℝ) (hR : 0 ≤ R) (f : Fin (2 ^ k) → ℝ) (hf : ∀ x : Fin (2 ^ k), 0 ≤ f x) :
     let W : Fin (2 ^ k) → ℝ := rationalShiftWeight k P D T R

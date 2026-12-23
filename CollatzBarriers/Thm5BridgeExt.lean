@@ -34,8 +34,8 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
    `two_window_conditional_shell_transfer` for both `T_3` (`isDec = false`, `r = 1`) and
    `T_10` (`isDec = true`, `r = 3`), deriving `hRec0`, `hRec_step`, `hFiber` (including
    concrete multiplier-product counts and record-fiber interval widths), small-`Y`
-   absorption, and bounds for all real `X, Y ≥ 1` directly from the atomic Subspace-Theorem shell
-   input on concrete `A_{12}(ℓ)` and one-sided `(T)`.
+   absorption, and bounds for all real `X, Y ≥ 1` from the assumed atomic Subspace-Theorem shell input
+   on concrete `A_{12}(ℓ)`, smooth support/weight bounds and one-sided `(T)`, with `h + r η ≤ g'` (`r = 1` or `3`) and `h ≤ η D`.
 2. `thm5b_classical_shell_and_cumulative_reduction`: reductions of Theorem 5(b): `S_k ≤ |A_{12}(k)|` for `ε > 0`,
    `β ≥ 0`, `log_2(1 + 1/(3 · 2^k)) ≤ ε`, all five 14-bit correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`,
    `v_m = β k - m ∈ [0, 1)`), and, conditionally, the slice bound `≤ 2^{64} (k + 1) 2^{V k}` from assumed direct,
@@ -223,9 +223,9 @@ private theorem tower_guard_threshold {α η y : ℝ} (hα : 1 < α) (hη : 0 < 
 set_option maxHeartbeats 600000 in
 /-- Theorem 5(a) (U2) concrete instantiation of two-window conditional transfer for both `T_3`
 (`isDec = false`, `r = 1`) and `T_10` (`isDec = true`, `r = 3`): derives `hRec0`, `hRec_step`,
-`hFiber` (including concrete product count and fiber widths), small-`Y` extension, and the bound for
-all real `X, Y ≥ 1` directly from the atomic Subspace-Theorem shell bound on concrete `A_{12}(ℓ)`
-and one-sided `(T)`. -/
+`hFiber` (including concrete product count and fiber widths) and small-`Y` extension. Conditional on the atomic Subspace-Theorem
+shell bound `|A_{12}(ℓ)| ≤ C_1 2^{(1 - g') ℓ}` (`ℓ ≥ k0`), smooth support and weight bounds and one-sided `(T)`, with `β ≥ 0`,
+`1 + β ≤ ε⁻¹`, `0 < h ≤ η D` and `h + r η ≤ g'` (`r = 1` for `T_3`, `r = 3` for `T_10`), bounds late survivors in `[1, X]` by `K_h X Y^{-h}` for all real `X, Y ≥ 1`. -/
 theorem thm5a_concrete_T3_T10_two_window_transfer
     (isDec : Bool)
     {ε β g' h η α D C_step C_TV C_late C_H C1 C_w c_late : ℝ}
@@ -1076,7 +1076,8 @@ private theorem T3_iter_upper_of_stays_ge {n : ℕ} (hn1 : 1 ≤ n)
         _ = (n : ℝ) * ((3 : ℝ) ^ (T3OddCount i n) * 3) * ((2 : ℝ) ^ (-(i : ℝ)) / 2) *
               ((1 + 1 / (3 * (n : ℝ))) ^ i * (1 + 1 / (3 * (n : ℝ)))) := by ring
 
-/-- Theorem 5(b) (U3) reductions: (1) `S_k ≤ |A_{12}(k)|` whenever `ε > 0`, `β ≥ 0` and
+/-- Theorem 5(b) (U3) reductions, where `S_k = #{n ∈ [2^k, 2^{k+1}) : ∀ j ≥ 1, n ≤ T_3^[j] n}` and `A_{12}(k)` is the set of `n` in the same
+shell with `2^{(1-ε) i} ≤ 3^{T3OddCount i n}` for all `i ≤ k + ⌊β k⌋`: (1) `S_k ≤ |A_{12}(k)|` whenever `ε > 0`, `β ≥ 0` and
 `log_2(1 + 1/(3 · 2^k)) ≤ ε` (including `k ≥ 2^{40}` at `ε = 10^{-7}`); (2) all five 14-bit rounding
 shifts, and the slice bound `≤ 2^{64} (k + 1) 2^{V k}` for any finite slice and map with assumed
 direct, image and collision caps and `min(U, max((N + M_2)/2, (F + M_2)/2)) ≤ V`; (3) from such
