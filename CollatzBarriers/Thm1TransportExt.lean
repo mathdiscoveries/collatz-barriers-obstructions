@@ -33,21 +33,21 @@ import Mathlib.Tactic.Ring
 Pure-kernel Lean 4 formalization of the complete original reductions in Paper 4, Theorem 1
 (*Uniform First-Landing Transport on `T_10`*):
 
-1. `thm1a_end_to_end_finite_scale_bound`: full finite-scale bound for any residue-class
-   affine map `(T, b, L, a, c)` with prime support `P : Fin r → ℕ` and spectral test vector
-   `M_t v ≤ R v` (`e^{t λ} R ≤ b^{-σ}`), proving `L b^ℓ`-periodicity, matrix-moment decay,
-   affine record offsets, signed record-fiber cardinality, dyadic shell summation, and
-   all-`Y ≥ 1` finite-scale exceptional bounds.
-2. `thm1b_complete_conditional_transport`: complete end-to-end conditional transport
-   composing Theorem 1(a) with the signed scale tower, deriving both `hFinShell` and `hBaseS`
-   over signed smooth supports `u^α ≤ |n| ≤ u^{α^2}` with no `hYZ` size guard and passing to
-   all real `X, Y ≥ 1`.
-3. `thm1c_decimal_polylog_trajectory_and_clock`: complete decimal `T_10` polylogarithmic
-   descent, earliest-minimizer record selection (`log m' ≤ (1 - c_0) log m`), first-exceptional-
-   record decomposition above/below `N^F`, narrow `(2 W + 1)^3` exponent box on the first
-   failure, trajectory law `|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)`, and
-   first-passage clock `|τ - (1 / |μ|) log n| ≤ C_clk √(N log N)` from isolated atomic
-   maximal-Azuma concentration.
+1. `thm1a_end_to_end_finite_scale_bound`: finite-scale bound for residue-class affine maps `T x = (a x * x + c x) / b`
+   with `b ∣ L`, `L`-periodic `a`, `c`, nonzero multipliers `a x` coprime to `b` that factor over fixed bases `P s ≥ 2`,
+   and a positive spectral test vector `M_t v ≤ R v` (`e^{t λ} R ≤ b^{-σ}`); all hypotheses are listed in claim C69 of
+   `fidelity.json`. Proves `L b^ℓ`-periodicity, matrix-moment decay, affine record offsets, record-fiber cardinality,
+   and all-`Y ≥ 1` exceptional bounds.
+2. `thm1b_complete_conditional_transport`: conditional transport under all hypotheses of Theorem 1(a) above (including
+   `b ∣ L` and nonzero multipliers coprime to `b`) and one-sided `(T)`, composing Theorem 1(a) with the signed scale
+   tower, deriving both `hFinShell` and `hBaseS` over signed smooth supports `u^α ≤ |n| ≤ u^{α^2}` with no `hYZ` size
+   guard, for all real `X, Y ≥ 1`.
+3. `thm1c_decimal_polylog_trajectory_and_clock`: for decimal `T_10`, from the assumed maximal-Azuma bound `hAzuma`, an
+   earliest strict minimizer with `log m' ≤ (1 - c_0) log m`, and, outside a counted exceptional set, polylogarithmic
+   descent with trajectory law `|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)` and first-passage clock
+   `|τ - (1 / |μ|) log n| ≤ C_clk √(N log N)`. Proof steps, not conclusions: the split at the first exceptional record
+   above or below `N^F` and the exponent box on the first failure, whose `(2 W + 1)^3` count is part of
+   `decimal_polylog_window_and_prime_fiber_reduction`.
 
 Generated and checked by AI systems.
 -/
@@ -405,14 +405,14 @@ private theorem affine_matrix_moment_bound
   rw [show (vmax / vmin) * R ^ ℓ = (vmax * R ^ ℓ) / vmin by ring, le_div_iff₀ hvmin]
   linarith
 
-/-- Theorem 1(a) end-to-end finite-scale bound for any residue-class affine map `(T, b, L, a, c)`
-with prime support `P : Fin r → ℕ` and positive spectral test vector `M_t v ≤ R v`
-(`e^{t λ} R ≤ b^{-σ}`): proves `L b^ℓ`-periodicity, matrix-moment bound
-`≤ (vmax / vmin) b^{-σ ℓ}`, affine record offset `H_λ` and signed record-fiber bound
-`≤ 12 (8 H_λ + 4) (E_X + 1)^r X / |m|`, and signed-shell finite-scale exceptional bound
-`≤ K_{1a} (1 + log X)^r X Y^{-σ}` (with explicit constant `K_{1a}` depending on the fixed affine
-and spectral data `L, b, C, Amax, λ, σ, vmin, vmax, r`, uniform in natural `X ≥ 1` and real
-`Y ≥ 1`). -/
+/-- Theorem 1(a) end-to-end finite-scale bound for residue-class affine maps `T x = (a x * x + c x) / b` on `ℤ` with
+`b ≥ 2`, `b ∣ L`, `L`-periodic `a`, `c`, `|c x| ≤ C`, and nonzero multipliers `a x` coprime to `b` with `|a x| ≤ Amax` a
+product of powers of `P s ≥ 2` (`s : Fin r`), given a positive spectral test vector `M_t v ≤ R v` with
+`e^{t λ} R ≤ b^{-σ}` (`0 < λ < log b`; all hypotheses: claim C69 of `fidelity.json`). Proves `L b^ℓ`-periodicity,
+matrix-moment bound `≤ (vmax / vmin) b^{-σ ℓ}`, affine record offset `H_λ`, signed record-fiber bound
+`≤ 12 (8 H_λ + 4) (E_X + 1)^r X / |m|`, and signed-shell exceptional bound `≤ K_{1a} (1 + log X)^r X Y^{-σ}` (explicit
+`K_{1a}` depending on the fixed affine and spectral data `L, b, C, Amax, λ, σ, vmin, vmax, r`, uniform in natural
+`X ≥ 1` and real `Y ≥ 1`). -/
 theorem thm1a_end_to_end_finite_scale_bound
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)
@@ -1439,9 +1439,9 @@ private theorem tower_guard_threshold_ext {α η y : ℝ} (hα : 1 < α) (hη : 
     _ ≤ Real.exp (y ^ η / α) := Real.exp_le_exp.mpr hlog_le
 
 set_option maxHeartbeats 800000 in
-/-- Theorem 1(b) (U1) complete end-to-end conditional transport from Theorem 1(a) and one-sided
-`(T)` with NO `hFinShell`, NO `hBaseS`, NO `hYZ` size guard, full signed smooth support
-`u^α ≤ |n| ≤ u^{α^2}`, signed harmonic shells, and all real `X, Y ≥ 1`. -/
+/-- Theorem 1(b) (U1) conditional transport under all hypotheses of Theorem 1(a) (including `b ∣ L` and nonzero
+multipliers coprime to `b`) and one-sided `(T)`, with NO `hFinShell`, `hBaseS` or `hYZ` size guard, signed smooth
+support `u^α ≤ |n| ≤ u^{α^2}`, signed harmonic shells, and all real `X, Y ≥ 1` (claim C70 of `fidelity.json`). -/
 theorem thm1b_complete_conditional_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)
@@ -4277,11 +4277,11 @@ private def decRecChain (stepI : ℕ → ℕ) (n : ℕ) : ℕ → ℕ × ℕ
   | r + 1 => let p := decRecChain stepI n r; (T10^[stepI p.1] p.1, p.2 + stepI p.1)
 
 set_option maxHeartbeats 600000 in
-/-- Theorem 1(c) complete decimal `T_10` polylogarithmic descent, earliest-minimizer record
-selection (`log m' ≤ (1 - c_0) log m`), first-exceptional-record decomposition above/below `N^F`,
-narrow `(2 W + 1)^3` exponent box on the first failure, trajectory law
-`|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)`, and first-passage clock
-`|τ - (1/|μ|) log n| ≤ C_clk √(N log N)` from isolated atomic maximal-Azuma concentration. -/
+/-- Theorem 1(c) for decimal `T_10`, from the assumed bound `hAzuma`: an earliest strict minimizer with
+`log m' ≤ (1 - c_0) log m`, and, outside a counted exceptional set, polylogarithmic descent with
+`|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)` and `|τ - (1/|μ|) log n| ≤ C_clk √(N log N)`. The proof (not the
+conclusion) splits at the first exceptional record above or below `N^F` and uses the `(2 W + 1)^3` exponent-box count of
+`decimal_polylog_window_and_prime_fiber_reduction`. -/
 theorem thm1c_decimal_polylog_trajectory_and_clock
     {lam σ B K C_A : ℝ}
     (hlam : 0 < lam)

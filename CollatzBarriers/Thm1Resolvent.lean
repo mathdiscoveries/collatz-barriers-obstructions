@@ -35,20 +35,20 @@ Pure-kernel Lean 4 formalization of the resolvent spectral-contraction construct
    (the Gelfand spectral-radius criterion `ρ(M_t) < R`, valid even for reducible chains), the
    resolvent series `v q = ∑' j, R ^ (-j) * (M_t^[j] 1) q` converges absolutely, obeys
    `1 ≤ v q ≤ vmax`, and satisfies the exact resolvent inequality `M_t v q = R * (v q - 1) ≤ R * v q`.
-2. `thm1a_resolvent_finite_scale_bound`: Theorem 1(a) finite-scale bound without any manual
-   test vector `v`, deriving `v` from the resolvent series, invoking
-   `thm1a_end_to_end_finite_scale_bound` internally, and exporting `L b^ℓ`-periodicity,
-   matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds,
-   and the uniform `K_{1a}` finite-scale exceptional bounds on both signed shells and positive
-   shells (`C_{1a}` is constrained only to `C_{1a} > 0` in the compared signature; the separate
+2. `thm1a_resolvent_finite_scale_bound`: Theorem 1(a) finite-scale bound without any manual test vector `v`, under
+   the affine hypotheses of `thm1a_end_to_end_finite_scale_bound` (including `b ∣ L` and nonzero multipliers
+   coprime to `b`; claim C75 of `fidelity.json`). It derives `v` from the resolvent series, invokes that theorem,
+   and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record offsets and signed
+   record-fiber bounds, and the uniform `K_{1a}` finite-scale exceptional bounds on both signed shells and
+   positive shells (`C_{1a}` is constrained only to `C_{1a} > 0` in the compared signature; the separate
    large-threshold `Y ≥ 2 H_λ + 2` bound with explicit coefficient `C_{1a}` is exported by
    `thm1a_end_to_end_finite_scale_bound`).
-3. `thm1b_positive_shell_conditional_transport`: positive-shell specialization of Theorem 1(b)
-   (Definition 16 positive convention for positive-only maps such as `T_3` and `T_10`), taking
-   positive smooth supports `suppS (u^α) ⊆ [u^α, u^{α^2}]`, positive harmonic shells
-   `Finset.Ico X' (2 * X')` with `harmonicShellWeight X'`, and spectral contraction (no manual `v`).
-4. `thm1b_signed_resolvent_conditional_transport`: signed-shell Theorem 1(b) using the resolvent
-   test vector (no manual `v`).
+3. `thm1b_positive_shell_conditional_transport`: Theorem 1(b) on positive shells (Definition 16 convention, for
+   positive-only maps such as `T_3` and `T_10`), under the affine and contraction hypotheses of item 2, with positive
+   smooth supports `suppS (u^α) ⊆ [u^α, u^{α^2}]` and positive harmonic shells `Finset.Ico X' (2 * X')` with
+   `harmonicShellWeight X'` (no manual `v`).
+4. `thm1b_signed_resolvent_conditional_transport`: signed-shell Theorem 1(b) under the same affine and contraction
+   hypotheses, using the resolvent test vector (no manual `v`).
 
 Generated and checked by AI systems.
 -/
@@ -363,16 +363,16 @@ theorem resolvent_test_vector_of_spectral_contraction
     exact ⟨hMv_eq, by linarith⟩
 
 /-- **Theorem 1(a) Resolvent Finite-Scale Bound (no manual test vector `v`, Paper 4 Thm. 1(a)):**
-Under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid even
-for reducible chains) and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test vector via the
-resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1`, invokes `thm1a_end_to_end_finite_scale_bound`
-internally, and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record
+For residue-class affine maps `T x = (a x * x + c x) / b` with `b ∣ L`, `L`-periodic `a`, `c`, and nonzero multipliers
+`a x` coprime to `b` (all affine hypotheses of `thm1a_end_to_end_finite_scale_bound`; claim C75 of `fidelity.json`),
+under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid even for reducible
+chains) and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test vector via the resolvent series
+`v = ∑_{j ≥ 0} (M_t / R)^j 1` and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record
 offsets and signed record-fiber bounds, and the uniform `K_{1a}` finite-scale exceptional bounds
 (`≤ K_{1a} (1 + log X)^r X Y^{-σ}` for all natural `X ≥ 1` and real `Y ≥ 1`) on BOTH signed shells
-`[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained only to `C_{1a} > 0`
-in this compared signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit
-coefficient `C_{1a}` is exported by the manual-vector theorem
-`thm1a_end_to_end_finite_scale_bound`). -/
+`[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained only to `C_{1a} > 0` in this compared
+signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit coefficient `C_{1a}` is exported by the
+manual-vector theorem `thm1a_end_to_end_finite_scale_bound`). -/
 theorem thm1a_resolvent_finite_scale_bound
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)
@@ -500,12 +500,12 @@ private lemma pos_large_y_guard {α η y : ℝ} (hα : 1 < α) (hη : 0 < η)
 
 set_option maxHeartbeats 600000 in
 /-- **Theorem 1(b) Positive-Shell Conditional Transport (Paper 4, Def. 16 & Thm. 1(b)):**
-Positive-source specialization of Theorem 1(b) for positive-only maps (such as `T_3` and `T_10`,
-where positive multipliers `a_i > 0` and nonnegative offsets `c_i ≥ 0` keep positive orbits positive).
-Uses ONLY positive smooth supports `suppS (u^α) ⊆ [u^α, u^{α^2}]`, positive harmonic shells
-`Finset.Ico X' (2 * X')` with `harmonicShellWeight X'`, positive-shell `(T)` hypotheses (zero
-negative-shell assumptions), and the Gelfand resolvent spectral contraction (zero manual test
-vector `v`), concluding the uniform fixed-height bound
+Positive-source specialization of Theorem 1(b) for positive-only maps (such as `T_3` and `T_10`, where positive
+multipliers `a_i > 0` and nonnegative offsets `c_i ≥ 0` keep positive orbits positive). Assumes the affine and Gelfand
+contraction hypotheses of `thm1a_resolvent_finite_scale_bound` (including `b ∣ L` and nonzero multipliers coprime to
+`b`; no manual test vector `v`) and positive-shell `(T)` (no negative-shell assumptions), with positive smooth supports
+`suppS (u^α) ⊆ [u^α, u^{α^2}]` and positive harmonic shells `Finset.Ico X' (2 * X')` with `harmonicShellWeight X'`
+(claim C76 of `fidelity.json`), and concludes the uniform fixed-height bound
 `#{1 ≤ n ≤ ⌊X⌋ : staysAbove T ⌊Y⌋ ⌈C_dead log(2X)⌉₊ n} ≤ K_δ X Y^{-δ}` for all real `X, Y ≥ 1`. -/
 theorem thm1b_positive_shell_conditional_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
@@ -990,8 +990,8 @@ theorem thm1b_positive_shell_conditional_transport
             (Real.rpow_pos_of_pos hY_pos (-δ)).le
 
 /-- **Theorem 1(b) Signed-Shell Resolvent Conditional Transport (no manual `v`):**
-Combines `resolvent_test_vector_of_spectral_contraction` with `thm1b_complete_conditional_transport`
-so signed-shell Theorem 1(b) also needs no manual test vector `v`. -/
+Combines `resolvent_test_vector_of_spectral_contraction` with `thm1b_complete_conditional_transport`, keeping its affine
+and signed `(T)` hypotheses, so signed-shell Theorem 1(b) also needs no manual test vector `v`. -/
 theorem thm1b_signed_resolvent_conditional_transport
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)

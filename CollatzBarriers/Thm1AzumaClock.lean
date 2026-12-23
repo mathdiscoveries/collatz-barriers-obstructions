@@ -48,8 +48,8 @@ Pure-kernel Lean 4 formalization of unconditional decimal `T_10` maximal Azuma c
    `y(n)/4 ≤ T_10^[τ] n ≤ y(n)`, trajectory law `|log(T_10^[j] n) - (log n + μ j)| ≤ C_traj √(N log N)`,
    centered clock `|τ - (log n - 290 log log n) / |μ|| ≤ C_clk √(N log N)`, and exceptional bound
    `C_exc · X / (log X)^d` for explicit `d > 0`.
-4. `thm1_complete_transport`: unified wrapper conjoining Theorem 1(a) (resolvent), Theorem 1(b)
-   (both positive-shell and signed-shell `(T)` implications), and Theorem 1(c) (unconditional).
+4. `thm1_complete_transport`: under the affine and contraction hypotheses of `thm1a_resolvent_finite_scale_bound`,
+   conjoins Theorem 1(a), Theorem 1(b) (positive-shell and signed-shell `(T)` implications), and Theorem 1(c).
 
 Generated and checked by AI systems.
 -/
@@ -1245,9 +1245,9 @@ theorem thm1c_unconditional_decimal_polylog_clock :
 /-! ## 4. Unified Theorem 1 Wrapper (`U1`) -/
 
 /-- **Theorem 1 Complete Transport Wrapper (Paper 4, Theorem 1(a)–(c)):**
-Conjoins all three parts of Theorem 1 under the general affine-periodic + Gelfand spectral-radius
-hypotheses (zero manual test vector `v`, zero top-level `(T)` assumption, zero external `hAzuma`):
-1. **Part (a):** Unconditional finite-scale exceptional bound (both signed and positive shells)
+Conjoins the parts of Theorem 1 under the affine (`b ∣ L`, nonzero multipliers coprime to `b`; claim C78 of
+`fidelity.json`) and Gelfand spectral-radius hypotheses (no manual `v`, top-level `(T)` or external `hAzuma`):
+1. **Part (a):** Finite-scale exceptional bound (both signed and positive shells)
    via the resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1`.
 2. **Part (b), positive-shell convention (Def. 16):** Conditional on positive-shell `(T)` ONLY,
    uniform fixed-height bound on `[1, X]`.
