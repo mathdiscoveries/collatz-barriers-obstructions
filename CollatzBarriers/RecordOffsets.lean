@@ -232,8 +232,8 @@ theorem record_fiber_exponent_gap_le_two {b L U : ℝ} {j1 j2 : ℕ}
   have hU_lt : U < 6 * L := (div_lt_iff₀ hL).mp hrat
   linarith only [hmul, hU_lt, hL]
 
-/-- For fixed `(m, A_signed, j)`, any two starting values `n_1, n_2` satisfying the record offset
-bound lie within distance `|n_1 - n_2| ≤ 2 H b^j / |A_signed| ≤ 8 H X / |m|`. -/
+/-- For fixed `(m, A_signed, j)`, `|m| ≥ 2H + 2` and `b^j ≤ 2 X |A_signed| / (|m| - H)`, any two starting values
+`n_1, n_2` satisfying the record offset bound lie within distance `|n_1 - n_2| ≤ 2 H b^j / |A_signed| ≤ 8 H X / |m|`. -/
 theorem record_fiber_start_interval_width {m n1 n2 A_signed b H X : ℝ} {j : ℕ}
     (hb : 0 < b) (hH : 0 ≤ H) (hA : 0 < |A_signed|) (hm : 2 * H + 2 ≤ |m|)
     (hbj_hi : b ^ j ≤ 2 * X * |A_signed| / (|m| - H))

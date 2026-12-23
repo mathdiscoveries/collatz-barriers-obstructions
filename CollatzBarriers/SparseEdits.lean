@@ -73,7 +73,7 @@ theorem spineT_ge_two {t0 : ℕ} (ht : 2 ≤ t0) (j : ℕ) : 2 ≤ spineT t0 j :
   | zero => exact ht
   | succ j ih => unfold spineT; omega
 
-/-- Every spine element `s_j` is an odd multiple of `105` (`105 ∣ s_j`, `s_j ≡ 5 mod 16`, `s_j ≡ 5 mod 20`),
+/-- For `t_0 ≥ 2`, every spine element `s_j` is an odd multiple of `105` (`105 ∣ s_j`, `s_j ≡ 5 mod 16, 20`),
 strictly increases with geometric ratio `s_{j+1} ≥ (6 / 5) s_j`, and satisfies `2 s_{j+1} ≤ 3 s_j + 1`. -/
 theorem spineS_properties {t0 : ℕ} (ht : 2 ≤ t0) (j : ℕ) :
     105 ∣ spineS t0 j ∧

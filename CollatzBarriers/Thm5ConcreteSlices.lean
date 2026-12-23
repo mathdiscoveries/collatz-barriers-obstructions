@@ -45,7 +45,7 @@ Pure-kernel Lean 4 formalization of the concrete classical `T_3` slice construct
    for classical `T_3`. Unconditionally, it constructs concrete `S_diag(k)`, `A_{12}(k)`,
    `S_tail(k)`, and `(s, s_r)` slices, proves the high-product tail bound
    `|S_tail(k)| ≤ 2^{(943928 / 10^6) k}`, the one-window bad-shell bound
-   `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}` (`k ≥ 2^{40}`), and the inclusion
+   `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}` (`k ≥ 2^{40}`), and, also for `k ≥ 2^{40}`, the inclusion
    `S_diag(k) ⊆ A_{12}(k) ⊆ S_tail(k) ∪ ⋃_{s, s_r ≤ k} Slice(k, s, s_r)` (so `A_{12}(k)` is
    covered by the high-product tail together with the slices); for every nonempty low-product
    slice (`s < 1.012 · (log_3 2) · k`), it proves coordinate coverage inside the box
@@ -973,7 +973,7 @@ external menu-image cap):
 1. Unconditional high-product tail count `|S_tail(k)| ≤ 2^{0.943928 k}` for every `k : ℕ`;
 2. Unconditional one-window Lagarias/Terras bad-shell cap `|S_diag(k)| ≤ 2^{(94995558 / 10^8) k}`
    for every `k ≥ 2^{40}`;
-3. Unconditional concrete `(s, s_r)` slice construction and coverage
+3. For every `k ≥ 2^{40}`, unconditional concrete `(s, s_r)` slice construction and coverage
    `S_diag(k) ⊆ A_{12}(k) ⊆ S_tail(k) ∪ ⋃ Slice(k, s, sr)`, with coordinate coverage
    `(d, e, log_3 2) ∈ [-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]` for every nonempty
    low-product slice (`s < 1.012 · (log_3 2) · k`), concrete second-window
