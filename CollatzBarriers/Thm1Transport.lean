@@ -32,22 +32,22 @@ import Mathlib.Tactic.FieldSimp
 Pure-kernel Lean 4 formalization of the algebraic and quantitative cores of Paper 4,
 Theorem 1 (*Uniform First-Landing Transport on `T_10`*):
 
-1. `decimal_nine_step_nonalignment_loops`: all five 9-step non-alignment loop triples on
-   the 5-chart decimal chain with exact products `(15, 225, 525, 225, 525)`, ratio `15`,
-   additive differences `Δ_s = (320, 100, 200, 800, 400)`, and `lcm = 1600`.
+1. `decimal_nine_step_nonalignment_loops`: five triples (A, B, baseline) of 9-step loop words on the
+   5-chart decimal chain. A and B share the products `(15, 225, 525, 225, 525)`, 15 times the baseline's;
+   their additive differences are `Δ_s = (320, 100, 200, 800, 400)`, with `lcm = 1600`.
 2. `decimal_reverse_path_mass_exact`: exact telescoping terminally reweighted reverse-path mass
    under stationary start `π(u_0)`, edge-supported reverse kernel `P^*(u, s)` (equal to
    `π_s / (2 π_u)` on genuine reverse edges and `0` on non-edges),
-   and terminal reward `1 / (5 π(u_n))` (equal to `1 / (5 · 2^n)` on admissible length-`n`
-   paths and `0` on inadmissible paths).
+   and positive terminal reward `1 / (5 π(u_n))`. The full reweighted path mass is
+   `1 / (5 · 2^n)` on admissible length-`n` paths and `0` on inadmissible paths.
 3. `decimal_stationary_rates_and_log_R_bounds`: exact stationary prime rates `(4/15, 1/6, 1/30)`,
    mean logarithmic drift `μ ∈ (-67080580/10^9, -67080579/10^9)`, first-passage clock
    `1 / (-μ) ∈ (14907444/10^6, 14907445/10^6)`, and fixed-tilt `-log_2 R > 517263 / 10^8`
    (unconditional global positive-test-vector spectral pressure minimization `ρ ≤ R` over all
    real tilts `t` and positive test vectors `w` is proved in
    `decimal_unconditional_perron_deadline_wall` in `Thm14Obstructions.lean`).
-4. `conditional_scale_tower_transfer`: concrete first-landing pushforward, harmonic-shell
-   domination, scale-tower transfer, and dyadic-shell summation to `[1, X]` for Theorem 1(b).
+4. `conditional_scale_tower_transfer`: from assumed `(T)` and finite-range inputs, first-landing
+   pushforward, harmonic-shell domination, scale-tower transfer, and dyadic-shell summation to `[1, X]` for Theorem 1(b).
 5. `decimal_polylog_window_and_prime_fiber_reduction`: window-minimizer contraction, geometric
    square-root sum, and refined 3-prime product count `(2W + 1)^3` for Theorem 1(c).
 
@@ -59,9 +59,9 @@ Generated and checked by AI systems.
 namespace CollatzBarriers
 
 /-- **Five 9-Step Non-Alignment Loops on `T_10` (Paper 4, Theorem 1(b)):**
-On every chart `s ∈ Fin 5`, the three explicit length-9 words `decLoopWordA s`, `decLoopWordB s`,
-and `decLoopWord0 s` return to chart `s`, have equal multiplier products `decLoopProd s = 15 · p_0`,
-satisfy `b_A - b_B = Δ_s ∈ {320, 100, 200, 800, 400}`, and `lcm Δ_s = 1600`. -/
+On every chart `s ∈ Fin 5`, the length-9 words `decLoopWordA s`, `decLoopWordB s` and `decLoopWord0 s` all return
+to `s`. Words A and B share the multiplier product `decLoopProd s`, which is 15 times that of the baseline word
+`decLoopWord0 s`. Their additive terms satisfy `b_A - b_B = Δ_s = (320, 100, 200, 800, 400)`, and `lcm Δ_s = 1600`. -/
 theorem decimal_nine_step_nonalignment_loops :
     (∀ s : Fin 5,
       (decLoopWordA s).length = 9 ∧
@@ -589,10 +589,10 @@ private theorem rpow_neg_late_le_of_ge_Zinv {Y : ℤ} (hY : 1 ≤ Y)
 /-- **Complete Conditional Scale-Tower First-Landing Transfer (Paper 4, Theorem 1(b) / U1):**
 Instantiates the concrete first-landing map `firstLanding T x` (with cemetery `none`), pushforward
 probability `pushforwardProb`, and normalized harmonic shell `harmonicShellWeight` on `[X', 2X')`.
-Given atomic `(T)` inputs (TV comparison between `H_v S_{v^{α^2}}` and `H_v S_{v^α}`, narrow-shell
-domination of `H_x H_{X'}` by `C_H · H_x S_{x^α}`, late/cemetery landing decay `C_late · v^{-c_late}`
-for ANY `c_late > 0`, with NO `δ ≤ c_late` restriction) and atomic finite-range bounds on
-`X' ≤ Z = exp(Y^η)` and `S_{u^α}` (`Z^{1/α} < u ≤ Z`), completes the full scale-tower induction and
+Let `Y ≥ 1`, `α > 1`, `Z = exp(Y^η)`, `0 < δ ≤ η D` and `Y ≤ Z^{1/α}`. Given atomic `(T)` inputs (one-sided comparison
+of `H_v S_{v^{α^2}}` with `H_v S_{v^α}` up to `C_TV (log v)^{-D}`, narrow-shell domination of `H_x H_{X'}` by
+`C_H · H_x S_{x^α}` (`C_H ≥ 1`) up to `C_TV (log x)^{-D}`, late/cemetery landing decay `C_late · v^{-c_late}` for ANY `c_late > 0`, with
+NO `δ ≤ c_late` restriction) and finite-range bounds on `X' ≤ Z` and `S_{u^α}` (`Z^{1/α} < u ≤ Z`), completes the induction and
 dyadic-shell summation over `1 ≤ n ≤ X` with explicit deadline
 `C_dead = C_fin + (log 2)⁻¹ + (C_step + α) / (α - 1)` depending ONLY on `(C_fin, C_step, α)`. -/
 theorem conditional_scale_tower_transfer
@@ -1094,9 +1094,9 @@ theorem conditional_scale_tower_transfer
 
 /-- **Theorem 1(c) Selected-Window Contraction, Geometric Deviation Sum, and Refined 3-Prime Count
 (Paper 4, Theorem 1(c)):**
-1. *Selected window minimizer contraction:* If `μ + λ < 0`, `|U_ℓ - (μ + λ) ℓ| ≤ C_A √(ℓ log N)`,
+1. *Selected window minimizer contraction:* If `ℓ > 0`, `log N ≥ 0`, `|U_ℓ - (μ + λ) ℓ| ≤ C_A √(ℓ log N)`,
    `U_{i^*} ≤ U_ℓ`, and `C_A √(log N / ℓ) ≤ -(μ + λ) / 2`, then `U_{i^*} ≤ ((μ + λ) / 2) ℓ`.
-2. *Geometric square-root sum:* If `0 < c_0 < 1` and `0 ≤ L_{r+1} ≤ (1 - c_0) L_r` for all `r < s`,
+2. *Geometric square-root sum:* If `0 < c_0 < 1`, all `L_r ≥ 0`, and `L_{r+1} ≤ (1 - c_0) L_r` for all `r < s`,
    then `∑_{r < s} √(L_r) ≤ √(L_0) / (1 - √(1 - c_0))`.
 3. *Refined 3-prime exceptional product count:* Any set of integers `3^{u_3} 5^{u_5} 7^{u_7}` whose
    prime exponents each lie in `[c_p - W, c_p + W]` has cardinality at most `(2 W + 1)^3`. -/
@@ -1189,7 +1189,7 @@ theorem decimal_polylog_window_and_prime_fiber_reduction :
 (Paper 4, Theorem 1(a)):**
 1. *Signed exceptional-shell Markov count:* For base `b ≥ 2`, modulus `L ≥ 1` with `b ∣ L`,
    scale `Z = b^ℓ`, and ANY signed exceptional predicate `Exc : ℤ → Prop` periodic modulo
-   `M = L * b^ℓ` whose residue classes obey the exponential-moment Markov bound
+   `M = L * b^ℓ` whose residue classes obey, for some `t > 0` and `C_M ≥ 0`, the exponential-moment bound
    `∀ r : Fin M, Exc r → 1 ≤ exp (t * U_ell r)` with
    `(1 / M) ∑_{r : Fin M} exp (t * U_ell r) ≤ C_M · b^{-σ ℓ}`, the FULL signed shell
    `{m ∈ ℤ : Z ≤ |m| < b * Z}` (both positive and negative integers!) contains at most

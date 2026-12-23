@@ -162,7 +162,7 @@ def decLoopWordB (s : Fin 5) : List Bool :=
   | 3 => [true, false, false, false, false, true, true, false, true]
   | _ => [false, true, false, false, true, true, false, true, false]
 
-/-- Baseline 9-step loop word (`...000...`, product ratio `15`) for each chart `s ∈ Fin 5`. -/
+/-- Baseline 9-step loop word (`...000...`) for each chart `s ∈ Fin 5`; words A and B have 15 times its product. -/
 def decLoopWord0 (s : Fin 5) : List Bool :=
   match s.val with
   | 0 => [false, false, false, false, false, false, false, false, false]
@@ -171,12 +171,12 @@ def decLoopWord0 (s : Fin 5) : List Bool :=
   | 3 => [true, false, false, false, false, false, false, false, true]
   | _ => [false, true, false, false, false, false, false, true, false]
 
-/-- Expected multiplier product `(15, 225, 525, 225, 525)` of the 9-step non-alignment loops. -/
+/-- Common multiplier product `(15, 225, 525, 225, 525)` of the 9-step loop words A and B. -/
 def decLoopProd (s : Fin 5) : ℕ :=
   match s.val with
   | 0 => 15 | 1 => 225 | 2 => 525 | 3 => 225 | _ => 525
 
-/-- Expected additive difference `Δ_s = (320, 100, 200, 800, 400)` of the 9-step loops. -/
+/-- Additive difference `Δ_s = (320, 100, 200, 800, 400)`, word A minus word B, of the 9-step loops. -/
 def decLoopDelta (s : Fin 5) : ℕ :=
   match s.val with
   | 0 => 320 | 1 => 100 | 2 => 200 | 3 => 800 | _ => 400

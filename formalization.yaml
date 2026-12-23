@@ -330,7 +330,7 @@ alignment:
     - name: "peak_obstruction_ratio_ne_three_twentyfifths"
       informal: "Post-peak non-vanishing obstruction 25 a != 3 * 15^s for every s >= 1 and a < 4^s."
     - name: "decimal_nine_step_nonalignment_loops"
-      informal: "Five explicit 9-step non-alignment loop word triples on the 5-chart decimal chain with products (15,225,525,225,525), ratio 15, and additive differences (320,100,200,800,400) with lcm 1600."
+      informal: "Five explicit triples (A, B, baseline) of 9-step non-alignment loop words on the 5-chart decimal chain. A and B share the products (15,225,525,225,525), which are 15 times the baseline products, and their additive differences are (320,100,200,800,400) with lcm 1600."
     - name: "decimal_reverse_path_mass_exact"
       informal: "Exact telescoping terminally reweighted edge-supported reverse-path mass under stationary start pi(u_0) and terminal reward 1 / (5 pi(u_n)): equals 1 / (5 * 2^n) on every admissible length-n reverse chart path and 0 on every inadmissible path."
     - name: "cap24_reserve_inequality_forces_zero_135_139"
