@@ -50,24 +50,24 @@ without `native_decide` or `sorry`:
      `≤ R = 4811771190836044491 / 4829054255000000000`, and `8 · R_num^{580} < R_den^{580}` proves
      `-log_2 R > 3/580`, hence **`(102/100) · (-log_2 R) > 52334 / 10^7`** (global spectral
      pressure minimization `ρ ≤ R` over all real tilts `t` and positive test vectors `w` is
-     unconditionally proved in `Thm14Obstructions.decimal_unconditional_perron_deadline_wall`).
+     unconditionally proved in `CollatzBarriers.decimal_unconditional_perron_deadline_wall`).
    - Exact 5-chart stationary measure `π = (5, 3, 1, 4, 2)/15`, reverse-kernel stochasticity
      `∑_{s → u} π_s / (2 π_u) = 1`, and 9-step loop additive-difference `lcm(320, 100, 200, 800, 400) = 1600`
      (`decimal_reverse_kernel_stationary`, Proposition 4).
    - Classical 14-bit shell rounding and `K = 2^{40}` constant-absorption arithmetic
      (`classical_shell_rounding_certificates`, Proposition 6).
-3. **Avoid-five one-window vs two-window comparison against the `σ_*/2` floor:**
-   - Single-window exponent `220867/10^6` vs two-window `1069/5000 = 0.2138`: strictly improves
-     (`1069/5000 < 220867/10^6`) while staying strictly above the Cauchy–Schwarz self-collision
-     floor `220866 / (2 · 10^6) < 1069 / 5000`.
+3. **Avoid-five one-window vs two-window benchmark comparison (`avoidFive_exponent_vs_half_floor`):**
+   - Lean checks only `220866 / (2 · 10^6) < 1069/5000 < 220867/10^6` between quoted benchmark
+     values (self-collision floor `σ_*/2`, two-window and one-window exponents); it does not
+     prove that these numbers equal those quantities.
 4. **One-Sided Deadline & Sublinear-Clock Partner Obstructions (Theorem 14(a)):**
    - For ANY shortcut map satisfying `x ≤ 2 · T(x)` (even/odd halving lower bound) and `T(x) ≤ 5x`
      (upper growth cap on both classical Collatz and decimal Ouroboros):
      - Any start `n` reaching `T^k(n) ≥ 2^q · n` automatically satisfies `T^{k+i}(n) ≥ 2^{q-i} · n`
        for all `0 ≤ i ≤ q` (regardless of high bits!).
      - Every smaller partner `m < n` satisfies `T^j(m) < 2^{3H} · n` for every `0 ≤ j ≤ H`
-       (since `5 < 8 = 2^3`), so any orbit staying `≥ 2^{3H} · n` cannot meet ANY
-       smaller start `m < n` within partner clock `H`!
+       (since `5 < 8 = 2^3`), so no value `≥ 2^{3H} · n` occurs in the first `H` steps
+       (time zero included) of a smaller start `m < n`.
 
 Generated and checked by AI systems.
 -/
@@ -332,8 +332,8 @@ theorem classical_shell_rounding_certificates :
     ⟨by norm_num, by norm_num⟩, ⟨by decide, by norm_num, by norm_num⟩⟩
 
 /-- **Avoid-Five One-Window vs Two-Window Comparison (`avoid-five-two-window/README.md`):**
-The two-window exponent `1069/5000 = 0.2138` strictly beats the one-window exponent `220867/10^6`,
-while lying strictly above the Cauchy–Schwarz self-collision floor `σ_5 / 2` (`220866 / (2 · 10^6)`). -/
+The quoted values satisfy `220866 / (2 · 10^6) < 1069/5000 < 220867/10^6` (self-collision floor `σ_5 / 2`, two-window
+and one-window exponents). Lean compares the numbers only; it does not prove they equal those quantities. -/
 theorem avoidFive_exponent_vs_half_floor :
     (220866 : ℚ) / (2 * 10 ^ 6) < 1069 / 5000 ∧
     (1069 : ℚ) / 5000 < 220867 / 10 ^ 6 := by
@@ -369,8 +369,8 @@ theorem halving_buffer_preserves_height (T : ℕ → ℕ)
 /-- **Sublinear-Clock Partner Horizon Bound (`sublinear-clocks.md`):**
 If `T(x) ≤ 5 · x` for all `x` (true for BOTH classical Collatz `T_3(x) ≤ 2x ≤ 5x` and
 decimal Ouroboros `T_10(x) ≤ 5x`), then for EVERY smaller start `m < n` and EVERY step `j ≤ H`,
-`T^[j](m) < 2^{3 H} · n`! Thus any orbit reaching height `≥ 2^{3 H} · n` cannot meet ANY
-smaller partner `m < n` within the partner's first `H` steps! -/
+`T^[j](m) < 2^{3 H} · n`. Thus no value `≥ 2^{3 H} · n` occurs in the first `H` steps (time zero
+included) of a smaller partner `m < n`. -/
 theorem sublinear_partner_height_cap (T : ℕ → ℕ)
     (hcap : ∀ x : ℕ, T x ≤ 5 * x) {m n : ℕ} (hmn : m < n) (H : ℕ) :
     ∀ j ≤ H, T^[j] m < 2 ^ (3 * H) * n := by

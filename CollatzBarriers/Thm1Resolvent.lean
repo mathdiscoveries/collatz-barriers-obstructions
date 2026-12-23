@@ -30,19 +30,19 @@ import Mathlib.Tactic.Ring
 
 Pure-kernel Lean 4 formalization of the resolvent spectral-contraction construction for Theorem 1(a) and positive-shell Theorem 1(b):
 
-1. `resolvent_test_vector_of_spectral_contraction`: for any finite nonnegative transfer operator
+1. `resolvent_test_vector_of_spectral_contraction`: for the finite nonnegative residue transfer operator
    `M_t` on `Fin L` (`L ≥ 1`) and any `R > 0` satisfying `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0`
    (the Gelfand spectral-radius criterion `ρ(M_t) < R`, valid even for reducible chains), the
    resolvent series `v q = ∑' j, R ^ (-j) * (M_t^[j] 1) q` converges absolutely, obeys
    `1 ≤ v q ≤ vmax`, and satisfies the exact resolvent inequality `M_t v q = R * (v q - 1) ≤ R * v q`.
-2. `thm1a_resolvent_finite_scale_bound`: Theorem 1(a) finite-scale bound without any manual test vector `v`, under
-   the affine hypotheses of `thm1a_end_to_end_finite_scale_bound` (including `b ∣ L` and nonzero multipliers
-   coprime to `b`; claim C75 of `fidelity.json`). It derives `v` from the resolvent series, invokes that theorem,
-   and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record offsets and signed
-   record-fiber bounds, and the uniform `K_{1a}` finite-scale exceptional bounds on both signed shells and
-   positive shells (`C_{1a}` is constrained only to `C_{1a} > 0` in the compared signature; the separate
-   large-threshold `Y ≥ 2 H_λ + 2` bound with explicit coefficient `C_{1a}` is exported by
-   `thm1a_end_to_end_finite_scale_bound`).
+2. `thm1a_resolvent_finite_scale_bound`: Theorem 1(a) finite-scale bound without any manual test vector `v`, under the
+   affine hypotheses of `thm1a_end_to_end_finite_scale_bound` (including `b ∣ L` and nonzero multipliers coprime to `b`;
+   claim C75 of `fidelity.json`), `0 < λ < log b`, `t, σ, R > 0`, the contraction of item 1 and `e^{t λ} R ≤ b^{-σ}`. It
+   derives `v` from the resolvent series, invokes that theorem, and exports `L b^ℓ`-periodicity, matrix-moment decay
+   `≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds for integers `|m| ≥ 2 H_λ + 2`, and the
+   uniform `K_{1a}` finite-scale exceptional bounds on both signed shells and positive shells (`C_{1a}` is constrained
+   only to `C_{1a} > 0` in the compared signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit
+   coefficient `C_{1a}` is exported by `thm1a_end_to_end_finite_scale_bound`).
 3. `thm1b_positive_shell_conditional_transport`: Theorem 1(b) on positive shells (Definition 16 convention, for
    positive-only maps such as `T_3` and `T_10`), under the affine and contraction hypotheses of item 2, with positive
    smooth supports `suppS (u^α) ⊆ [u^α, u^{α^2}]` and positive harmonic shells `Finset.Ico X' (2 * X')` with
@@ -363,16 +363,16 @@ theorem resolvent_test_vector_of_spectral_contraction
     exact ⟨hMv_eq, by linarith⟩
 
 /-- **Theorem 1(a) Resolvent Finite-Scale Bound (no manual test vector `v`, Paper 4 Thm. 1(a)):**
-For residue-class affine maps `T x = (a x * x + c x) / b` with `b ∣ L`, `L`-periodic `a`, `c`, and nonzero multipliers
-`a x` coprime to `b` (all affine hypotheses of `thm1a_end_to_end_finite_scale_bound`; claim C75 of `fidelity.json`),
-under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid even for reducible
-chains) and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test vector via the resolvent series
-`v = ∑_{j ≥ 0} (M_t / R)^j 1` and exports `L b^ℓ`-periodicity, matrix-moment decay `≤ C_M b^{-σ ℓ}`, affine record
-offsets and signed record-fiber bounds, and the uniform `K_{1a}` finite-scale exceptional bounds
-(`≤ K_{1a} (1 + log X)^r X Y^{-σ}` for all natural `X ≥ 1` and real `Y ≥ 1`) on BOTH signed shells
-`[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained only to `C_{1a} > 0` in this compared
-signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit coefficient `C_{1a}` is exported by the
-manual-vector theorem `thm1a_end_to_end_finite_scale_bound`). -/
+For residue-class affine maps `T x = (a x * x + c x) / b` with `b ∣ L`, `L`-periodic `a`, `c`, and nonzero
+multipliers `a x` coprime to `b` (all affine hypotheses of `thm1a_end_to_end_finite_scale_bound`; claim C75 of
+`fidelity.json`), under the Gelfand spectral-radius contraction `∃ j0 ≥ 1, ∀ q, (M_t^[j0] 1) q < R ^ j0` (valid
+even for reducible chains), `0 < λ < log b`, `t, σ, R > 0` and `e^{t λ} R ≤ b^{-σ}`, constructs the positive test
+vector via the resolvent series `v = ∑_{j ≥ 0} (M_t / R)^j 1` and exports `L b^ℓ`-periodicity, matrix-moment decay
+`≤ C_M b^{-σ ℓ}`, affine record offsets and signed record-fiber bounds for integers `|m| ≥ 2 H_λ + 2`, and the
+uniform `K_{1a}` finite-scale exceptional bounds (`≤ K_{1a} (1 + log X)^r X Y^{-σ}` for all natural `X ≥ 1` and
+real `Y ≥ 1`) on BOTH signed shells `[X, 2X) ∪ (-2X, -X]` and positive shells `[X, 2X)` (`C_{1a}` is constrained
+only to `C_{1a} > 0` in this compared signature; the separate large-threshold `Y ≥ 2 H_λ + 2` bound with explicit
+coefficient `C_{1a}` is exported by the manual-vector theorem `thm1a_end_to_end_finite_scale_bound`). -/
 theorem thm1a_resolvent_finite_scale_bound
     (T : ℤ → ℤ) (b L : ℕ) (hb : 2 ≤ b) (hL : 1 ≤ L) (hbL : b ∣ L)
     (a c : ℤ → ℤ) (ha_ne : ∀ x : ℤ, a x ≠ 0) (ha_cop : ∀ x : ℤ, Nat.gcd (a x).natAbs b = 1)

@@ -211,7 +211,7 @@ theorem unrestricted_oscillation_gap {k : ℕ} {s : ℝ} (ω : ℕ → ℝ)
     (hR_low : ∀ x, -(24 * (1 - s)) ≤ R x) (h0 : ω 0 = 1) (hk : ω k = 0)
     (hstep : ∀ j : ℕ, 1 ≤ j → j ≤ k → ∃ x y, ω (j - 1) ≤ ω j + (R x - R y)) :
     1 ≤ 48 * (k : ℝ) * 3 ^ k * (1 - s) := by
-  -- every defect value lies below `(2·3^k - 1)·24(1-s)`
+  -- every defect value is at most `(2·3^k - 1)·24(1-s)`
   have hup : ∀ x, R x + 24 * (1 - s) ≤ (2 * 3 ^ k : ℝ) * (24 * (1 - s)) := by
     intro x
     have h1 : R x + 24 * (1 - s) ≤ ∑ y, (R y + 24 * (1 - s)) :=
@@ -239,7 +239,7 @@ theorem inverse_stem_first_entry_bound {M a : ℕ} (ha1 : 1 ≤ a) (haM : a ≤ 
     (ha2 : a % 2 = 1) (ha3 : a % 3 ≠ 0) :
     ∃ v b : ℕ, 1 ≤ v ∧ 3 * b + 1 = 2 ^ v * a ∧ M < b ∧ b ≤ 16 * M + 5 ∧
       b % 2 = 1 ∧ b % 3 ≠ 0 := by
-  -- climbing `b ↦ 4b + 1` (that is `v ↦ v + 2`) first passes `M` below `4M + 1`
+  -- climbing `b ↦ 4b + 1` (that is `v ↦ v + 2`) first passes `M` at a value at most `4M + 1`
   have climb : ∀ n b v : ℕ, M + 1 - b ≤ n → 1 ≤ v → 3 * b + 1 = 2 ^ v * a →
       b ≤ 4 * M + 1 → ∃ v' b' : ℕ, 1 ≤ v' ∧ 3 * b' + 1 = 2 ^ v' * a ∧ M < b' ∧
         b' ≤ 4 * M + 1 := by

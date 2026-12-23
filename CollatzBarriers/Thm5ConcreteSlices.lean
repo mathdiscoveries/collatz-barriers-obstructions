@@ -52,19 +52,19 @@ Pure-kernel Lean 4 formalization of the concrete classical `T_3` slice construct
    `[-ε, 0.012] × [-ε, 1] × [0.63092975, 0.63092976]`, constructs the concrete second-window
    parity map `f_k : ℕ → (Fin m → Bool)`, transfers the menu cutoff
    `s' ≥ m_2 k - p(1 - ε) v_m`, and proves the unconditional direct-slice and menu-image caps.
-   Conditionally on an externally supplied 14-bit rectangle cover `Rects` of that box
-   (preserving `2^{13} ≤ mz2 < 2^{14}`, i.e. `z_2 ≥ 1/2`, and the non-strict `14` and `2^7`
-   shifts) satisfying the 8-corner bounds at exponent `V`, together with a single finite set
-   `Ks : Finset ℕ` of exceptional band starts and an external finite-sample collision estimate
-   holding on every eligible shell `k ≥ 2^{40}` outside
-   `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (so every sufficiently large shell satisfies the
-   estimate; an unbounded family of exceptional bands cannot be substituted directly), it
-   deduces the improved good-shell bound `|S_diag(k)| ≤ 2^{a k}` and cumulative bound
-   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside every
-   closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`, as in the unrefereed companion Zenodo
-   preprint *Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping Times:
-   N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2,
-   parts (ii)–(iii), and Lemmas 13–14; referred to as Paper 1).
+   For `0 < σ ≤ 1/1000`, `V ≥ 0.943928` and `max(7/8, 0.94476, V + 4 · 10^{-9}) ≤ a ≤ 0.94995558`, conditionally
+   on an externally supplied 14-bit rectangle cover `Rects` of that box (preserving `2^{13} ≤ mz2 < 2^{14}`,
+   i.e. `z_2 ≥ 1/2`, numerators of `x, y, w1, w0, q` in `[1, 2^{14})`, `0 < χ < 1`, and the non-strict `14` and
+   `2^7` shifts) where in each box either all eight corners have direct exponent `U ≤ V`, or all eight have
+   `(N + M_2)/2 ≤ V` and `(F + M_2)/2 ≤ V`, together with a single finite set `Ks : Finset ℕ` of exceptional
+   band starts and an external finite-sample collision estimate holding on every eligible shell `k ≥ 2^{40}`
+   outside `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (so every sufficiently large shell satisfies the estimate;
+   an unbounded family of exceptional bands cannot be substituted directly), it deduces the improved good-shell
+   bound `|S_diag(k)| ≤ 2^{a k}` and cumulative bound `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all
+   `X ≥ 2^{2^{41}}` outside every closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`, as in the unrefereed
+   companion Zenodo preprint *Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping
+   Times: N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2, parts
+   (ii)–(iii), and Lemmas 13–14; referred to as Paper 1).
 
 Generated and checked by AI systems.
 -/
@@ -979,21 +979,21 @@ external menu-image cap):
    low-product slice (`s < 1.012 · (log_3 2) · k`), concrete second-window
    parity map `f_k : ℕ → (Fin m → Bool)`, menu cutoff transfer
    `m_2 k - p(1 - ε) v_m ≤ T3OddCount m (T3^[k] n)`, unconditional two-window direct slice cap
-   `|Slice(k, s, sr)| ≤ 2^{B(r_k, s_r; x) + B(L_k, j_k; y)}`, and unconditional menu-image cap
+   `|Slice(k, s, sr)| ≤ 2^{B(r_k, s_r; x) + B(L_k, j_k; y)}` for `x, y ∈ (0, 1)`, and unconditional menu-image cap
    `|f_k(Slice(k, s, sr))| ≤ 2^{B(m_k, m_2 k - p(1 - ε) v_m; z_2)}` for `z_2 ∈ [1/2, 1)`;
-4. Conditional end-to-end composition from ONLY a certified 14-bit rectangle cover `Rects` of
-   `[-10^{-7}, 0.012] × [-10^{-7}, 1] × [0.63092975, 0.63092976]` (preserving `2^{13} ≤ mz2 < 2^{14}`
-   and the non-strict `14` and `2^7` shifts) plus a single finite set `Ks : Finset ℕ` of
-   exceptional band starts and the finite-sample collision inequality on concrete `(Slice, f_k)`
-   for every matching rectangle on all eligible shells `k ≥ 2^{40}` outside
-   `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (requiring the estimate on every sufficiently large
-   shell; an unbounded family of exceptional bands cannot be substituted directly; as in the
-   unrefereed companion Zenodo preprint `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems
-   1–2, parts (ii)–(iii), and Lemmas 13–14; referred to as Paper 1), yielding the good-shell bound
-   `|S_diag(k)| ≤ 2^{a k}` for all `k ≥ 2^{40}` outside `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]`
-   and the direct cumulative diagonal bound
-   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside every
-   closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`). -/
+4. For `0 < σ ≤ 1/1000`, `V ≥ 0.943928` and `max(7/8, 0.94476, V + 4 · 10^{-9}) ≤ a ≤ 0.94995558`, conditional end-to-end
+   composition from a certified 14-bit rectangle cover `Rects` of
+   `[-10^{-7}, 0.012] × [-10^{-7}, 1] × [0.63092975, 0.63092976]` (preserving `2^{13} ≤ mz2 < 2^{14}`, numerators of
+   `x, y, w1, w0, q` in `[1, 2^{14})`, `0 < χ < 1`, and the non-strict `14` and `2^7` shifts) where in each box either all
+   eight corners have direct exponent `U ≤ V`, or all eight have `(N + M_2)/2 ≤ V` and `(F + M_2)/2 ≤ V`, plus a single finite
+   set `Ks : Finset ℕ` of exceptional band starts and the finite-sample collision inequality on concrete `(Slice, f_k)` for
+   every matching rectangle on all eligible shells `k ≥ 2^{40}` outside `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` (requiring
+   the estimate on every sufficiently large shell; an unbounded family of exceptional bands cannot be substituted directly; as
+   in the unrefereed companion Zenodo preprint `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2, parts (ii)–(iii),
+   and Lemmas 13–14; referred to as Paper 1), yielding the good-shell bound `|S_diag(k)| ≤ 2^{a k}` for all `k ≥ 2^{40}`
+   outside `⋃_{K_i ∈ Ks} [K_i, (150801/49597) K_i]` and the direct cumulative diagonal bound
+   `#{1 ≤ n ≤ ⌊X⌋ : ∀ j ≥ 1, n ≤ T_3^[j] n} < 5 X^a` for all `X ≥ 2^{2^{41}}` outside every closed band
+   `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`). -/
 theorem thm5b_concrete_slice_to_cumulative_composition
     {σ V a : ℝ}
     (hσ0 : 0 < σ) (hσ_le : σ ≤ (1 : ℝ) / 1000)

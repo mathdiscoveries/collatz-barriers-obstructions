@@ -30,7 +30,7 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
 1. `bridge_parameter_slacks_and_deadline`: exact `(η, D)` bridge slacks across all three
    regimes (`D ∈ {1101, 27620001, 1046681}`) and the effective deadline inequality.
 2. `classical_14bit_tilt_bounds`: `-log_2(1 - z) ≤ 14`, `|log_2((1 - z) / z)| < 14`, and
-   `2 √(z(1 - z)) > 2^{-7}` for all 14-bit rational tilts `z = m / 2^{14}`.
+   `2 √(z(1 - z)) > 2^{-7}` for all 14-bit rational tilts `z = m / 2^{14}`, `1 ≤ m < 2^{14}`.
 3. `classical_cumulative_factor_lt_five`: `2^{2^{40}} X^{-a} + (1 - 2^{-a})^{-1} +
    (1 - 2^{-b_{1w}})^{-1} < 5` for `a, b_{1w} ≥ 7/8` and `X ≥ 2^{2^{41}}`.
 4. `two_window_record_stopping_and_shell_sum`: two-window record stopping within
@@ -49,7 +49,7 @@ namespace CollatzBarriers
 /-- **Two-Window Bridge Parameter Slacks and Effective Deadline Absorption (Paper 4, Theorem 5(a)):**
 Certifies the exact tower parameters `(η, D)` across all three regimes (classical wide `D = 1101`,
 classical tight `D = 27620001`, decimal `D = 1046681`), together with the general effective
-deadline bound `ε⁻¹ log_2(4X / m) + (1 + β) log_2 m ≤ ε⁻¹ log_2(4X)` whenever `1 + β ≤ ε⁻¹`. -/
+deadline bound `ε⁻¹ log_2(4X / m) + (1 + β) log_2 m ≤ ε⁻¹ log_2(4X)` for `X, ε > 0`, `m ≥ 1`, `1 + β ≤ ε⁻¹`. -/
 theorem bridge_parameter_slacks_and_deadline
     {X m ε β : ℝ} (hX : 0 < X) (hm : 1 ≤ m) (_hε : 0 < ε) (hβ : 1 + β ≤ ε⁻¹) :
     (let η1 : ℚ := ((551 : ℚ) / 10000 - 55 / 1000) / (2 * 1)
@@ -471,11 +471,11 @@ theorem two_window_A12_concrete_record_step
    derives both the uniform all-shell bound `|A_{12}(ℓ)| ≤ max C_1 (2^{g' k0}) · 2^{(1 - g') ℓ}` and
    the finite-range cardinality bound
    `#{n ∈ [X', 2X') : staysAbove T Y ⌊ε⁻¹ log_2(4X')⌋₊ n} ≤ (2^{g'} / (1 - 2^{-g'})) F C_shell X' Y^{-g'}`.
-2. *Weighted base derivation + full `[1, X]` conditional transfer (NO `hBaseS` or `h ≤ c_late`
-   assumption):* From only the smooth-support bounds `suppS(u^α) ⊆ [u^α, u^{α^2}]` and
-   `wS(u^α, n) ≤ C_w / (n log u)`, derives the weighted base estimate on `S_{u^α}` directly by
-   dyadic-shell covering over `[u^α, u^{α^2}]` with finite-range deadline coefficient
-   `C_fin = max 2 (α^2) * ε⁻¹ / log 2`, and composes with `conditional_scale_tower_transfer` to yield
+2. *Weighted base derivation + full `[1, X]` conditional transfer (NO `hBaseS` or `h ≤ c_late` assumption):* From part 1
+   and the support and weight bounds `suppS(u^α) ⊆ [u^α, u^{α^2}]`, `0 ≤ wS`, `wS(u^α, n) ≤ C_w / (n log u)`, derives the
+   weighted base estimate on `S_{u^α}` directly by dyadic-shell covering over `[u^α, u^{α^2}]` with finite-range deadline
+   coefficient `C_fin = max 2 (α^2) * ε⁻¹ / log 2`, and, under the assumed one-sided landing comparisons (`hTV`,
+   `hNarrow`) and late-time bounds (`hLateS`, `hLateH`), composes with `conditional_scale_tower_transfer` to yield
    `#{1 ≤ n ≤ X : staysAbove T Y ⌈C_h log(2X)⌉₊ n} ≤ 2 K_shell X Y^{-h}` where
    `C_h = max 2 (α^2) * ε⁻¹ / log 2 + (log 2)⁻¹ + (C_step + α) / (α - 1)` is completely independent
    of `(k0, C_1)` while `K_shell` absorbs `C_shell = max C_1 (2^{g' k0})`. -/

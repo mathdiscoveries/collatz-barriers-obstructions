@@ -184,7 +184,7 @@ def decLoopDelta (s : Fin 5) : ℕ :=
 /-- First retained valuation `v ≥ 1` satisfying `h + 4v - 7 ≥ 0`. -/
 def cap24FirstV (h : Fin 25) : ℕ := max 1 ((10 - h.val) / 4)
 
-/-- Updated height reserve `h' = min(24, h + 4v - 7)` as an element of `Fin 25`. -/
+/-- Updated height reserve `h' = min(24, max(0, h + 4v - 7))` as an element of `Fin 25`. -/
 def cap24NextH (h : Fin 25) (v : ℕ) : Fin 25 :=
   ⟨min 24 (h.val + 4 * v - 7), Nat.lt_succ_of_le (Nat.min_le_left 24 _)⟩
 
@@ -385,8 +385,8 @@ noncomputable def firstLanding (T : ℤ → ℤ) (x : ℤ) (n : ℤ) : Option �
     (fun h => some (T^[@Nat.find (fun j : ℕ => |T^[j] n| ≤ x) (Classical.decPred _) h] n))
     (fun _ => none)
 
-/-- Pushforward probability `(H_x μ)(E)` of a finitely supported weight `w` on `supp : Finset ℤ`
-under `firstLanding T x`, for any endpoint set `E : Set (Option ℤ)` (which may contain `none`). -/
+/-- Pushforward mass `(H_x μ)(E)` of a finitely supported weight `w` on `supp : Finset ℤ` under `firstLanding T x`,
+for any endpoint set `E : Set (Option ℤ)` (may contain `none`); a probability when `w ≥ 0` has total mass one. -/
 noncomputable def pushforwardProb (T : ℤ → ℤ) (x : ℤ) (supp : Finset ℤ) (w : ℤ → ℝ)
     (E : Set (Option ℤ)) : ℝ :=
   ∑ n ∈ supp, @ite ℝ (firstLanding T x n ∈ E) (Classical.propDecidable _) (w n) 0

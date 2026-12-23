@@ -63,8 +63,8 @@ import Mathlib.Tactic.Zify
 Pure-kernel Lean 4 formalization of the four structural obstruction cores of Paper 4,
 Theorem 14 (*Four Structural Obstructions Beyond Two Windows*):
 
-1. `cyclic_nonneg_prefix_rotation`: elementary cyclic rotation lemma yielding nonnegative
-   prefix sums whenever total surplus is nonnegative (a basic finite-sequence rotation step
+1. `cyclic_nonneg_prefix_rotation`: every nonempty finite real sequence with nonnegative total has a
+   cyclic rotation with all prefix sums nonnegative (a basic finite-sequence rotation step
    related in spirit to the classical cycle lemmas of Spitzer 1956 and Raney 1960, without
    asserting their stronger uniqueness or power-series inversion statements).
 2. `prob_dist_max_cell_ge_inv`: every probability law on `Fin (2^p)` has a cell of mass
@@ -88,7 +88,7 @@ Theorem 14 (*Four Structural Obstructions Beyond Two Windows*):
    obstructions.
 9. `failed_stage_division_budget`: Theorem 14(b) asymptotic affine division-budget obstruction.
 10. `af_simulation_normalization_and_termination`: Theorem 14(d) complete `AF` rewriting semantics,
-    redex uniqueness, `S1` normalization, exact `T_10` avoid-five simulation, and equivalence
+    uniqueness of the successor on canonical binary words, `S1` normalization, exact `T_10` avoid-five simulation, and equivalence
     between `AF` termination on well-formed words and every positive `T_10` orbit hitting `1` or
     an odd multiple of `5`.
 
@@ -814,8 +814,8 @@ private theorem fin_parseval_real {m : ℕ} (hm : 0 < m) (f g : Fin m → ℝ)
 
 /-- **Dyadic Fejér / Parseval Signed-vs-Absolute Fourier Overlap Equivalence (Paper 4, Theorem 14(c)):**
 On `Fin m` (`m ≥ 1`), for any nonnegative signal `f ≥ 0` and real-Fourier shift weights `W, W'`
-satisfying `0 ≤ W' h ≤ C · W h` and `‖Ŵ(ξ)‖ ≤ Ŵ'(ξ)` pointwise:
-`S ≤ A ≤ C · S` (instantiating `C = 100 J_T J_V` from `dyadic_fejer_dirichlet_majorant`). -/
+satisfying `W' h ≤ C · W h` and `‖Ŵ(ξ)‖ ≤ Ŵ'(ξ)` pointwise:
+`S ≤ A ≤ C · S` (instantiating `C = 100 J_T J_V` from `rational_shift_fejer_majorant`). -/
 theorem fejer_overlap_domination {m : ℕ} (hm : 0 < m) {C : ℝ}
     (f W W' : Fin m → ℝ)
     (hf : ∀ x : Fin m, 0 ≤ f x)
@@ -2862,18 +2862,18 @@ private theorem af_transGen_to_chain {α : Type*} {R : α → α → Prop} {x y 
       simp only [le_rfl, show ¬ (i + 1 ≤ i) by omega, ↓reduceIte, hflen]
       exact hbc
 
-/-- **Theorem 14(d) Complete `AF` Rewriting Semantics, Redex Uniqueness, `S1` Normalization,
+/-- **Theorem 14(d) Complete `AF` Rewriting Semantics, Successor Uniqueness on Canonical Binary Words, `S1` Normalization,
 Exact `T_10` Return Simulation, and Well-Formed Termination Equivalence (Hitting `1` or an Odd Multiple of `5` under `T_10`; Bounded SAT Matrix-Interpretation Reports Remain Outside Lean in `U5`):**
 1. *`S1` normalization:* Every digit body `body` denotes `afDecodeBody 1 body ≥ 1` and normalizes
    under `S1 = afCarryRules ++ afLeadRules` to `afBinWord (afDecodeBody 1 body)`.
-2. *Exact enabledness and redex uniqueness on binary words (exact `AF` domain):* For `z ≥ 1`, an
+2. *Exact enabledness and unique successor on canonical binary words (exact `AF` domain):* For `z ≥ 1`, an
    `AF` rule is enabled on `afBinWord z` iff `z` is even, `z ≡ 7 (mod 8)` with `z ≥ 15`, or
    `z ≡ 3 (mod 16)` with `z ≥ 19` (so `1, 3, 5, 7` are all terminal); the resulting one-step
    rewrite `w'` is unique; and whenever enabled, `afMap z = some z'` with `z' ≥ 1` and
    `afBinWord z →⁺_{AF} afBinWord z'`.
 3. *Exact `T_10` avoid-five return simulation:* For `z ≥ 1` and `n = 5z + 1`, `T_10` returns to
-   `5 f_AF(z) + 1` in `1, 3, 4` steps (avoiding `5ℤ`) on the three active classes and hits `5ℤ` in
-   `2` or `4` steps on every other odd class.
+   `5 f_AF(z) + 1` in `1`, `3`, `4` steps (avoiding `5ℤ`) for `z` even, `z ≡ 7 (mod 8)`, `z ≡ 3 (mod 16)` respectively
+   (terminal words `z = 7` and `z = 3` included), and hits `5ℤ` in `2` or `4` steps on every other odd class.
 4. *Global well-formed / `afMap` / `T_10` non-termination equivalence:* `AF` admits an infinite
    derivation from a well-formed word iff `afMap` admits an infinite orbit in `ℤ_{≥ 1}` iff some
    `n ≥ 1` avoids `1` and all odd multiples of `5` under `T_10`.

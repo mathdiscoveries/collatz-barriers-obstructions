@@ -42,9 +42,9 @@ peak-obstruction identities (`climb-partners/peak-obstruction.md`):
      `T_3^[2](s_j) = (3 s_j + 1)/4 < s_j` and `T_10^[4](s_j) = (15 s_j + 5)/16 < s_j`, whereas
      the edited map sending `s_j ↦ s_{j+1}` escapes strictly to infinity (`s_0 < s_1 < s_2 < ...`)!
    - **Exponent-1 comparison map (`exponent_one_tail_sum_le_six`):**
-     Since `s_{j+1} ≥ (6 / 5) s_j`, the dyadic tail sum `∑_{k < N} X / s_k ≤ 6 X / Y`, so the
-     comparison map sending evens to `n/2`, `s_j ↦ s_{j+1}`, and all other odds to `1` obeys
-     `E(X, Y) ≤ 6 X / Y` while `s_0` escapes!
+     For `X ≥ 0`, `Y ≥ 1` and the first `s_i > Y`, `s_{j+1} ≥ (6 / 5) s_j` gives `∑_{k < N} X / s_{i+k} ≤ 6 X / Y`,
+     so the comparison map sending evens to `n/2`, `s_j ↦ s_{j+1}`, and all other odds to `1` obeys
+     `E(X, Y) ≤ 6 X / Y` while `s_0` escapes.
 2. **Finite-Edit Invariance (`finite_edit_preserves_high_minima`):**
    If two deterministic maps `f, g : ℕ → ℕ` agree on all `x > D`, then for EVERY start `n` and
    EVERY threshold `Y ≥ D`:

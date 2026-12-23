@@ -34,18 +34,18 @@ Theorem 5 (*Quantitative Two-Window Band Transfer*):
    `two_window_conditional_shell_transfer` for both `T_3` (`isDec = false`, `r = 1`) and
    `T_10` (`isDec = true`, `r = 3`), deriving `hRec0`, `hRec_step`, `hFiber` (including
    concrete multiplier-product counts and record-fiber interval widths), small-`Y`
-   absorption, and all-real `(X, Y)` bounds directly from the atomic Subspace-Theorem shell
+   absorption, and bounds for all real `X, Y ≥ 1` directly from the atomic Subspace-Theorem shell
    input on concrete `A_{12}(ℓ)` and one-sided `(T)`.
-2. `thm5b_classical_shell_and_cumulative_reduction`: reductions of Theorem 5(b): `S_k ≤ |A_{12}(k)|`, all
-   five 14-bit correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`, `v_m = β k - m ∈ [0, 1)`), and,
-   conditionally, the slice bound `≤ 2^{64} (k + 1) 2^{V k}` from assumed direct, image and collision
-   caps on any finite slice and map, slice summation (`V ≥ 0.943928`, `k ≥ 2^{40}` absorption), and
-   passage from assumed bounds `S k ≤ 2^{b_{1w} k}` (large `k`) and `S k ≤ 2^{a k}` (off finitely many
-   bands `[K_i, (150801/49597) K_i]`, as in the unrefereed companion Zenodo preprint *Two-Window
-   Ineffective Upper Bound for Classical 3x+1 Collatz Infinite Stopping Times: N_T(X) = O(X^0.94476)*,
-   v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2 and Lemma 14; referred to as Paper
-   1), to `∑ S k < 5 X^a` (`K ≥ 4`, `max(7/8, 0.94476) ≤ a ≤ b_{1w} ≤ 0.94995558`) for real
-   `X ≥ 2^{2K}` outside every closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`).
+2. `thm5b_classical_shell_and_cumulative_reduction`: reductions of Theorem 5(b): `S_k ≤ |A_{12}(k)|` for `ε > 0`,
+   `β ≥ 0`, `log_2(1 + 1/(3 · 2^k)) ≤ ε`, all five 14-bit correlated rounding shifts (`u = r - ρ k ∈ [0, 1)`,
+   `v_m = β k - m ∈ [0, 1)`), and, conditionally, the slice bound `≤ 2^{64} (k + 1) 2^{V k}` from assumed direct,
+   image and collision caps on any finite slice and map with `min(U, max((N + M_2)/2, (F + M_2)/2)) ≤ V`, slice
+   summation (`V ≥ 0.943928`, `k ≥ 2^{40}` absorption), and passage from assumed bounds `S k ≤ 2^k` (all `k`),
+   `S k ≤ 2^{b_{1w} k}` (large `k`) and `S k ≤ 2^{a k}` (off finitely many bands `[K_i, (150801/49597) K_i]`, as in
+   the unrefereed companion Zenodo preprint *Two-Window Ineffective Upper Bound for Classical 3x+1 Collatz Infinite
+   Stopping Times: N_T(X) = O(X^0.94476)*, v4, `doi:10.5281/zenodo.24758733`, Sec. 3, Proof of Theorems 1–2 and
+   Lemma 14; referred to as Paper 1), to `∑ S k < 5 X^a` (`K ≥ 4`, `max(7/8, 0.94476) ≤ a ≤ b_{1w} ≤ 0.94995558`)
+   for real `X ≥ 2^{2K}` outside every closed band `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`).
 
 Generated and checked by AI systems.
 -/
@@ -223,8 +223,8 @@ private theorem tower_guard_threshold {α η y : ℝ} (hα : 1 < α) (hη : 0 < 
 set_option maxHeartbeats 600000 in
 /-- Theorem 5(a) (U2) concrete instantiation of two-window conditional transfer for both `T_3`
 (`isDec = false`, `r = 1`) and `T_10` (`isDec = true`, `r = 3`): derives `hRec0`, `hRec_step`,
-`hFiber` (including concrete product count and fiber widths), small-`Y` extension, and all-real
-`(X, Y)` bound directly from the atomic Subspace-Theorem shell bound on concrete `A_{12}(ℓ)`
+`hFiber` (including concrete product count and fiber widths), small-`Y` extension, and the bound for
+all real `X, Y ≥ 1` directly from the atomic Subspace-Theorem shell bound on concrete `A_{12}(ℓ)`
 and one-sided `(T)`. -/
 theorem thm5a_concrete_T3_T10_two_window_transfer
     (isDec : Bool)
@@ -1076,12 +1076,12 @@ private theorem T3_iter_upper_of_stays_ge {n : ℕ} (hn1 : 1 ≤ n)
         _ = (n : ℝ) * ((3 : ℝ) ^ (T3OddCount i n) * 3) * ((2 : ℝ) ^ (-(i : ℝ)) / 2) *
               ((1 + 1 / (3 * (n : ℝ))) ^ i * (1 + 1 / (3 * (n : ℝ)))) := by ring
 
-/-- Theorem 5(b) (U3) reductions: (1) `S_k ≤ |A_{12}(k)|` whenever
-`log_2(1 + 1/(3 · 2^k)) ≤ ε` (including `k ≥ 2^{40}` at `ε = 10^{-7}`); (2) all five 14-bit
-rounding shifts, and the slice bound `≤ 2^{64} (k + 1) 2^{V k}` for any finite slice and map
-with assumed direct, image and collision caps; (3) from such slice bounds, slice coverage and
-tail `≤ 2^{0.943928 k}` with `0.943928 ≤ V`, the bound `S_k ≤ 2^{a k}` if `k ≥ 2^{40}`,
-`V + 4 · 10^{-9} ≤ a`; (4) for `K ≥ 4`, `max(7/8, 0.94476) ≤ a ≤ b_{1w} ≤ 0.94995558` and any
+/-- Theorem 5(b) (U3) reductions: (1) `S_k ≤ |A_{12}(k)|` whenever `ε > 0`, `β ≥ 0` and
+`log_2(1 + 1/(3 · 2^k)) ≤ ε` (including `k ≥ 2^{40}` at `ε = 10^{-7}`); (2) all five 14-bit rounding
+shifts, and the slice bound `≤ 2^{64} (k + 1) 2^{V k}` for any finite slice and map with assumed
+direct, image and collision caps and `min(U, max((N + M_2)/2, (F + M_2)/2)) ≤ V`; (3) from such
+slice bounds, slice coverage and tail `≤ 2^{0.943928 k}` with `0.943928 ≤ V`, the bound
+`S_k ≤ 2^{a k}` if `k ≥ 2^{40}`, `V + 4 · 10^{-9} ≤ a`; (4) for `K ≥ 4`, `max(7/8, 0.94476) ≤ a ≤ b_{1w} ≤ 0.94995558` and any
 `S k ≤ 2^k` with, for `k ≥ K`, `S k ≤ 2^{b_{1w} k}` and, off finitely many bands
 `[K_i, (150801/49597) K_i]`, `S k ≤ 2^{a k}`: `∑_{k ≤ ⌊log_2 ⌊X⌋₊⌋} S k < 5 X^a` for real
 `X ≥ 2^{2K}` outside all closed bands `[2^{K_i}, 2^{3.06 K_i}]` (`K_i ∈ Ks`). -/

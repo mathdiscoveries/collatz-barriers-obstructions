@@ -29,13 +29,13 @@ and Structural Obstructions Beyond Two Windows*, Theorem 1(a), Proposition 2, an
    (ordinary real division for `b ≠ 0`; at `b = 0`, Lean's totalized real division `r / 0 = 0`
    gives `x_j = 0` for every `j ≥ 1` without reciprocal cancellation).
 2. **Record-time geometric offset bound (`record_time_geometric_offset_bound`):**
-   If `j` is a record time for the tilted log-slope `U_k = S_k + λ k` (`λ > 0`), i.e.,
-   `∏_{k ∈ Ico (i+1) j} (|a_k| / b) ≤ exp(-λ · (j - i - 1))` for all `i < j`, and `|c_i| ≤ C`,
-   then UNIFORMLY in `j` (independent of orbit length!):
+   For the recurrence of item 1 with `b > 0`, `λ > 0`, `C ≥ 0` and `|c_i| ≤ C`: if
+   `∏_{k ∈ Ico (i+1) j} (|a_k| / b) ≤ exp(-λ · (j - i - 1))` for all `i < j` (true when `j` is a record
+   time of `U_k = S_k + λ k`, a stronger condition), then, uniformly in `j`:
    `|x_j - x_0 * ∏_{i < j} (a_i / b)| ≤ (C / b) / (1 - exp(-λ))`.
 3. **Record-time fiber bounds (`record_fiber_power_bracket`, `record_fiber_exponent_gap_le_two`,
    `record_fiber_start_interval_width`):**
-   At any record value `m = x_j` with `|m| ≥ 2H + 2`, `x_0 ∈ [X, 2X)`, and `A = |∏_{i < j} a_i| > 0`:
+   If `b, X > 0`, `H ≥ 0`, `x_0 ∈ [X, 2X)`, `A = |∏_{i < j} a_i| > 0`, `|m - x_0 (∏ a_i) / b^j| ≤ H`, `|m| ≥ 2H + 2`:
    - `X · A / (|m| + H) ≤ b^j ≤ 2 · X · A / (|m| - H)`;
    - The upper/lower bracket ratio is `< 6`, forcing `b^{j_2 - j_1} < 6` (hence `j_2 - j_1 ≤ 2`
      whenever `b ≥ 2`, allowing at most 3 record times `j` for each fixed `(m, A)`!);

@@ -38,7 +38,7 @@ Generated and checked by AI systems.
 #check @CollatzBarriers.passage_exponent_gt_one_bounds_minima
 #print axioms CollatzBarriers.passage_exponent_gt_one_bounds_minima
 
--- TailCutoff (9 defs + 9 theorems)
+-- TailCutoff (11 defs + 9 theorems)
 #check @CollatzBarriers.binaryEntropy
 #print axioms CollatzBarriers.binaryEntropy
 #check @CollatzBarriers.decDigit
@@ -128,7 +128,7 @@ Generated and checked by AI systems.
 #check @CollatzBarriers.classical_reserve_gamma_bracket
 #print axioms CollatzBarriers.classical_reserve_gamma_bracket
 
--- Thm1Transport, Thm5Bridge, Thm11Reserves, Thm14Obstructions (24 defs/inductives + 14 theorems)
+-- Thm1Transport, Thm5Bridge, Thm11Reserves, Thm14Obstructions, OriginalReductions (27 defs/inductives + 26 theorems)
 #check @CollatzBarriers.decAffineStep
 #print axioms CollatzBarriers.decAffineStep
 #check @CollatzBarriers.decAffineWordAux

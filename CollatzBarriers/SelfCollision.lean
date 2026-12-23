@@ -37,8 +37,8 @@ Remark 1 and `papers/ouroboros/research/pointwise-witnesses/symbolic-window-entr
 3. **Inherent `√N_1` Ceiling (`cauchy_schwarz_sqrt_floor` & `cauchy_schwarz_exponent_half_floor`):**
    Because `C_2 ≥ N_1`, for EVERY nonempty menu (`|S| ≥ 1`) the Cauchy–Schwarz upper bound
    `√(|S| · C_2)` satisfies `√N_1 ≤ √(|S| · N_1) ≤ √(|S| · C_2)`.
-   In exponential scale (`N_1 = 2^{σ k}`), NO two-window Cauchy–Schwarz collision bound can ever
-   reduce the survivor count below `2^{(σ / 2) k}` (nor reach exponent `0` or empty shells!).
+   In exponential scale (`N_1 = 2^{σ k}`, `σ > 0`) the Cauchy–Schwarz upper bound is at least
+   `2^{(σ / 2) k}`, so it cannot give exponent `0`; this does not bound the survivor count itself.
 4. **Higher-Moment Hölder Non-Improvement Barrier (`holder_trivial_moment_no_improvement`):**
    If a higher fiber moment `C_q = ∑ a_y^q` (`q > 2`) is bounded solely via `C_q ≤ M^{q - 2} C_2`
    (where `M = max a_y`), then the resulting Hölder bound `(s^{q - 1} M^{q - 2} C_2)^{1/q}` equals

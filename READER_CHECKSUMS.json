@@ -4,25 +4,17 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "23538f73f29dfd641a3f759dc6965bffb1a6443d8aaf93bd6274ad7c4c6e1997",
+      "source_sha256": "13c81d77a976e8c35b0e7080071189b1dca91f71394803347bf274b6d4364bd7",
       "source_lines": 130,
-      "reader_sha256": "4c467276a67f4c6b522bff2a15ef001f80faf11de72859585bf590e4c395a136",
+      "reader_sha256": "d0204ab32bd657db10a110c8b699d815ce5a2cc856d1ff8e0ab5fa0bc3a4663e",
       "reader_lines": 145,
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CollatzBarriers/BARRIERS.md",
-      "source_sha256": "db7103d54d5b8bbff72ed1b235b6461609849d6c7e129a51fb6028db8b7066e8",
-      "source_lines": 59,
-      "reader_sha256": "8de0e54b96db27482aa7ab57b614bce103ea7a521f16ff9abe695317c4ba55ba",
-      "reader_lines": 59,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "CollatzBarriers/Defs.lean",
-      "source_sha256": "f11d27b5ab92316839994e6a7499d6c327428f64dcac47b32ade4d3511394272",
+      "source_sha256": "a6975b134ee80a82848d3b9d83bc1c71d334db64391ebd0ee113a7820075591b",
       "source_lines": 483,
-      "reader_sha256": "f11d27b5ab92316839994e6a7499d6c327428f64dcac47b32ade4d3511394272",
+      "reader_sha256": "a6975b134ee80a82848d3b9d83bc1c71d334db64391ebd0ee113a7820075591b",
       "reader_lines": 483,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "3a7e0f9a7f4023e719f38bd74e28064610b250a5573ef601417d17ef419bce51",
@@ -426,10 +418,37 @@
       ]
     },
     {
+      "path": "CollatzBarriers/OriginalReductions.lean",
+      "source_sha256": "9b5458154b32481442cd60266967d8397cf5763a6816b52daa278ed600f04237",
+      "source_lines": 603,
+      "reader_sha256": "9b5458154b32481442cd60266967d8397cf5763a6816b52daa278ed600f04237",
+      "reader_lines": 603,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "e7978e3b701de5567c77713ef97792c9932357222de44ddb6164bc469b34fef3",
+      "dossier_code_sha256": "3b2848c6de63f549ac878dedfa4eb8e4b397f19dd21e44676898999012bcd126",
+      "dossier_doc_slots": [
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          350,
+          false,
+          "decl_doc"
+        ],
+        [
+          435,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CollatzBarriers/RecordOffsets.lean",
-      "source_sha256": "875a140a9a2b52b9dfcf74f1da02ff6f292b9f46eee4f59ad4ffeb71bbdb5cb2",
+      "source_sha256": "6af2c116f2cf81f19afd8659e33ba5512c5f5575c14bbc7de7fbd7ebc2adf815",
       "source_lines": 311,
-      "reader_sha256": "875a140a9a2b52b9dfcf74f1da02ff6f292b9f46eee4f59ad4ffeb71bbdb5cb2",
+      "reader_sha256": "6af2c116f2cf81f19afd8659e33ba5512c5f5575c14bbc7de7fbd7ebc2adf815",
       "reader_lines": 311,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "1163844878ab9ee82f95461cfa916eb7cd05b5a8a801e48a575ee90c6f191919",
@@ -498,10 +517,82 @@
       ]
     },
     {
+      "path": "CollatzBarriers/SelfCollision.lean",
+      "source_sha256": "3cd66e2d4b29f29b093423794400fa08e8cb068a72be69abcfc285102930ea73",
+      "source_lines": 411,
+      "reader_sha256": "3cd66e2d4b29f29b093423794400fa08e8cb068a72be69abcfc285102930ea73",
+      "reader_lines": 411,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3669690727370e50bf9e150546befa1bafb02036628e946950c629cbc87eedc4",
+      "dossier_code_sha256": "82acbee507f4ceb205f2011b547beb10a2da1dd7ea1f97f851355e69f0ca45e7",
+      "dossier_doc_slots": [
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "mod_doc"
+        ],
+        [
+          16,
+          false,
+          "decl_doc"
+        ],
+        [
+          19,
+          false,
+          "decl_doc"
+        ],
+        [
+          27,
+          false,
+          "decl_doc"
+        ],
+        [
+          40,
+          false,
+          "decl_doc"
+        ],
+        [
+          56,
+          false,
+          "decl_doc"
+        ],
+        [
+          68,
+          false,
+          "mod_doc"
+        ],
+        [
+          68,
+          false,
+          "decl_doc"
+        ],
+        [
+          113,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          167,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CollatzBarriers/SparseEdits.lean",
-      "source_sha256": "f1da25170623bfd1a43ee0e8d0c74bc2384f93376dab55f38cde7d40dcfd8bb5",
+      "source_sha256": "fcc7f02a04f7eb2cd6d7c5488e3415c914257c9714016093cbe5af375c8ec71a",
       "source_lines": 348,
-      "reader_sha256": "f1da25170623bfd1a43ee0e8d0c74bc2384f93376dab55f38cde7d40dcfd8bb5",
+      "reader_sha256": "fcc7f02a04f7eb2cd6d7c5488e3415c914257c9714016093cbe5af375c8ec71a",
       "reader_lines": 348,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "8a70ac1273650e31e0afed17e23c500401894580e4fd2a03caf6b7230c129905",
@@ -579,6 +670,307 @@
       ]
     },
     {
+      "path": "CollatzBarriers/TailCutoff.lean",
+      "source_sha256": "a542ca0e2c3023bd392a70faa96ebd1d71af5eb2a140064982f2f5c9aea6b313",
+      "source_lines": 523,
+      "reader_sha256": "a542ca0e2c3023bd392a70faa96ebd1d71af5eb2a140064982f2f5c9aea6b313",
+      "reader_lines": 523,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a5a4142f35e99305f85effb62371a6a6e1f4f56876af4d0260bfa2b131c04c8c",
+      "dossier_code_sha256": "a6eeeedcb3e34b0d2f38012e7dbdf4dc7b8a69e773bb199d8c358624c37db6f7",
+      "dossier_doc_slots": [
+        [
+          24,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "mod_doc"
+        ],
+        [
+          26,
+          false,
+          "decl_doc"
+        ],
+        [
+          71,
+          false,
+          "decl_doc"
+        ],
+        [
+          117,
+          false,
+          "mod_doc"
+        ],
+        [
+          117,
+          false,
+          "decl_doc"
+        ],
+        [
+          125,
+          false,
+          "decl_doc"
+        ],
+        [
+          217,
+          false,
+          "decl_doc"
+        ],
+        [
+          228,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          241,
+          false,
+          "mod_doc"
+        ],
+        [
+          241,
+          false,
+          "decl_doc"
+        ],
+        [
+          261,
+          false,
+          "decl_doc"
+        ],
+        [
+          284,
+          false,
+          "mod_doc"
+        ],
+        [
+          284,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CollatzBarriers/Thm11Reserves.lean",
+      "source_sha256": "08fd3507942aed419e606101c91b15558b6bbb041c769c16ae47ac5625364932",
+      "source_lines": 4670,
+      "reader_sha256": "08fd3507942aed419e606101c91b15558b6bbb041c769c16ae47ac5625364932",
+      "reader_lines": 4670,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "3b5bbf87b14fc948292f4c073c153e88a855f6e6cbc397738f02d2a980294fb7",
+      "dossier_code_sha256": "fa96005199f6823cc3fb59e697a1e6adc4d7ba0c1e00a6d4506ee1b711f043bb",
+      "dossier_doc_slots": [
+        [
+          31,
+          false,
+          "mod_doc"
+        ],
+        [
+          33,
+          false,
+          "decl_doc"
+        ],
+        [
+          85,
+          false,
+          "decl_doc"
+        ],
+        [
+          432,
+          false,
+          "decl_doc"
+        ],
+        [
+          692,
+          false,
+          "decl_doc"
+        ],
+        [
+          700,
+          false,
+          "mod_doc"
+        ],
+        [
+          1434,
+          false,
+          "decl_doc"
+        ],
+        [
+          2032,
+          false,
+          "decl_doc"
+        ],
+        [
+          3278,
+          false,
+          "decl_doc"
+        ],
+        [
+          3515,
+          false,
+          "mod_doc"
+        ],
+        [
+          3641,
+          false,
+          "decl_doc"
+        ],
+        [
+          3930,
+          false,
+          "mod_doc"
+        ],
+        [
+          4020,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "CollatzBarriers/Thm14Obstructions.lean",
+      "source_sha256": "15ba2ccb06c863878908b6e27644c9ce7dd081a122e368b7650a4a9434f54c76",
+      "source_lines": 7823,
+      "reader_sha256": "15ba2ccb06c863878908b6e27644c9ce7dd081a122e368b7650a4a9434f54c76",
+      "reader_lines": 7823,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "5e264368aca05697e9330bf9a3b36f05bee8f0f035c58ff0d227a3bcf8b34354",
+      "dossier_code_sha256": "f49f6cac209c1410deb54c27e92e8a4bd56bca05a4911343c6cd4fc518633be7",
+      "dossier_doc_slots": [
+        [
+          51,
+          false,
+          "mod_doc"
+        ],
+        [
+          54,
+          false,
+          "decl_doc"
+        ],
+        [
+          90,
+          false,
+          "decl_doc"
+        ],
+        [
+          142,
+          false,
+          "decl_doc"
+        ],
+        [
+          371,
+          false,
+          "decl_doc"
+        ],
+        [
+          731,
+          false,
+          "decl_doc"
+        ],
+        [
+          769,
+          false,
+          "mod_doc"
+        ],
+        [
+          892,
+          false,
+          "decl_doc"
+        ],
+        [
+          982,
+          false,
+          "decl_doc"
+        ],
+        [
+          986,
+          false,
+          "decl_doc"
+        ],
+        [
+          1237,
+          false,
+          "decl_doc"
+        ],
+        [
+          1338,
+          false,
+          "decl_doc"
+        ],
+        [
+          1370,
+          false,
+          "decl_doc"
+        ],
+        [
+          1450,
+          false,
+          "mod_doc"
+        ],
+        [
+          1810,
+          false,
+          "decl_doc"
+        ],
+        [
+          2159,
+          false,
+          "mod_doc"
+        ],
+        [
+          2699,
+          false,
+          "decl_doc"
+        ],
+        [
+          3466,
+          false,
+          "decl_doc"
+        ],
+        [
+          3621,
+          false,
+          "mod_doc"
+        ],
+        [
+          4513,
+          false,
+          "decl_doc"
+        ],
+        [
+          4542,
+          false,
+          "mod_doc"
+        ],
+        [
+          6281,
+          false,
+          "decl_doc"
+        ],
+        [
+          6327,
+          false,
+          "decl_doc"
+        ],
+        [
+          6559,
+          false,
+          "mod_doc"
+        ],
+        [
+          7125,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CollatzBarriers/Thm1AzumaClock.lean",
       "source_sha256": "c2046d03e1a7fa5b6fab1ffab4ad9826e506214000a15213722c793ce73e45b2",
       "source_lines": 1386,
@@ -637,9 +1029,9 @@
     },
     {
       "path": "CollatzBarriers/Thm1Resolvent.lean",
-      "source_sha256": "a5318d6a8aff0a73a17b24af1e893b5ed07a43a67902578a0119e585cf078106",
+      "source_sha256": "89290c609760a603a0a42a6310df3c3f54b67055bf9e8aa172bdaa89853a8e79",
       "source_lines": 1062,
-      "reader_sha256": "a5318d6a8aff0a73a17b24af1e893b5ed07a43a67902578a0119e585cf078106",
+      "reader_sha256": "89290c609760a603a0a42a6310df3c3f54b67055bf9e8aa172bdaa89853a8e79",
       "reader_lines": 1062,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "e8801aea7391e0f3d52468656c78045d2c61052a692265d6daf55408f7a49c93",
@@ -736,9 +1128,9 @@
     },
     {
       "path": "CollatzBarriers/Thm1TransportExt.lean",
-      "source_sha256": "c9410072d6d40a41e7bd9ddbaf4ca20565251ea2e53e9a46fc0cb477cec8ec36",
+      "source_sha256": "88cf0c9b073a3c3c4b4d10adf8e2f623323f1c5b30ac938ddb754912fcf7caae",
       "source_lines": 4616,
-      "reader_sha256": "c9410072d6d40a41e7bd9ddbaf4ca20565251ea2e53e9a46fc0cb477cec8ec36",
+      "reader_sha256": "88cf0c9b073a3c3c4b4d10adf8e2f623323f1c5b30ac938ddb754912fcf7caae",
       "reader_lines": 4616,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "fb2ec6cb442a692620fc410997df689fb10fd98e9505c4595b60939dfe6649ff",
@@ -782,10 +1174,62 @@
       ]
     },
     {
+      "path": "CollatzBarriers/Thm5Bridge.lean",
+      "source_sha256": "112587d3a0e44821c4c48a797f31f20986d8e341ad7b9ecfb58813608d8fa47d",
+      "source_lines": 1032,
+      "reader_sha256": "112587d3a0e44821c4c48a797f31f20986d8e341ad7b9ecfb58813608d8fa47d",
+      "reader_lines": 1032,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "bd70339c330456cbd6772aa0db4489e8644d2af3614881c9e15e9c120a77103e",
+      "dossier_code_sha256": "61288b735522774a7fb612fe289c415276cb2a89da87fce7bedd780618743c09",
+      "dossier_doc_slots": [
+        [
+          15,
+          false,
+          "mod_doc"
+        ],
+        [
+          17,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          109,
+          false,
+          "decl_doc"
+        ],
+        [
+          163,
+          false,
+          "decl_doc"
+        ],
+        [
+          171,
+          false,
+          "decl_doc"
+        ],
+        [
+          254,
+          false,
+          "decl_doc"
+        ],
+        [
+          399,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "CollatzBarriers/Thm5BridgeExt.lean",
-      "source_sha256": "ffad7d308ff23e70f3a08a4a731985ea06fc789d05a5dde86b60c970e21fb261",
+      "source_sha256": "9f4c798059cb2ef2e13b1a0a8d60b986a698f8cef48c175e01e32d2f5bb06e8f",
       "source_lines": 1696,
-      "reader_sha256": "ffad7d308ff23e70f3a08a4a731985ea06fc789d05a5dde86b60c970e21fb261",
+      "reader_sha256": "9f4c798059cb2ef2e13b1a0a8d60b986a698f8cef48c175e01e32d2f5bb06e8f",
       "reader_lines": 1696,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "cf44d260606ce8d9d0ea17b05a22b1ed655c7a542dec9f5cf8c3a2b9caf472df",
@@ -820,9 +1264,9 @@
     },
     {
       "path": "CollatzBarriers/Thm5ConcreteSlices.lean",
-      "source_sha256": "51c2d70d4f69141c7952508e59d32f0c7dc04c3ee1ad41c3c7a24a8d2aadaaf3",
+      "source_sha256": "fad3fd55d2333284c5b74c444b84af15ea09d344644edbda7d50c2fcf100eb65",
       "source_lines": 1686,
-      "reader_sha256": "51c2d70d4f69141c7952508e59d32f0c7dc04c3ee1ad41c3c7a24a8d2aadaaf3",
+      "reader_sha256": "fad3fd55d2333284c5b74c444b84af15ea09d344644edbda7d50c2fcf100eb65",
       "reader_lines": 1686,
       "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
       "dossier_sha256": "9c1915cd357fb4a2d61f920ac25b55ef2e15a6db73d434e231c1dcbfd7c8978d",
@@ -881,6 +1325,23 @@
       ]
     },
     {
+      "path": "CollatzBarriers/Verify.lean",
+      "source_sha256": "09cf15e4a8764a48abe82700f6ec35ad1ee2ac8440ddcbadcfa84ab5f5a62cf3",
+      "source_lines": 395,
+      "reader_sha256": "09cf15e4a8764a48abe82700f6ec35ad1ee2ac8440ddcbadcfa84ab5f5a62cf3",
+      "reader_lines": 395,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "6b0eed96e910c8b4a82844ddb15b8f3e4b17496ebc82d2d54a57edd755cad076",
+      "dossier_code_sha256": "152f90387f837be268a5375061381064467ea322abd9dbbeec05e1e29220e881",
+      "dossier_doc_slots": [
+        [
+          2,
+          false,
+          "mod_doc"
+        ]
+      ]
+    },
+    {
       "path": "CollatzBarriers/fidelity-packet-record.json",
       "source_sha256": "8cb2f351aa6dac70e990588062f02648e4bd6e8f22619364526dea077b67a011",
       "source_lines": 1599,
@@ -892,23 +1353,23 @@
       "path": "CollatzBarriers/fidelity.json",
       "source_sha256": "4993d7a915966f2d0f57f5b558302ca8aeb9e2d6f8651bf86285f1b1b24452de",
       "source_lines": 2832,
-      "reader_sha256": "fb4b1674ec9f7bccfc1cd883bcd04cea5b903aa18e6a5deb84e7fd22bee8db38",
+      "reader_sha256": "bbfab061db68890512bfe459b63ea0565c790b4aab62ae206385d3510ebfae66",
       "reader_lines": 2798,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "CollatzBarriers/receipt.json",
-      "source_sha256": "30f22147829b537967e6a24dfceebe93ead3407d755fea8e5a02cae5f1879b49",
-      "source_lines": 10915,
-      "reader_sha256": "fb15372638707f2e2f9339f369207bcb48b92b52f4bba2ede85cbf57c64d6efc",
+      "source_sha256": "87918ef8edc6a09d156c23d00d01dd13df5894aa07be4cd5924c0ed2d140c537",
+      "source_lines": 10928,
+      "reader_sha256": "5c4d91e1e94f589e10c68d15cfb5372ad41a60eae5a018d99d33eca16a1fd801",
       "reader_lines": 10506,
       "summary": "standalone reader metadata export"
     },
     {
       "path": "README.md",
-      "source_sha256": "2e0d8cdffda1857718e240024e3017b8e9f0d7b6af3243c357d895bdb16ebf12",
+      "source_sha256": "07c43a8c9866978d6b63fbe089243518df8497329a1659f6b8d5465f1378b594",
       "source_lines": 66,
-      "reader_sha256": "960365ea335bfc7807460cf7464cf6649fd37f9a0bc39dcbf336d6de8582704c",
+      "reader_sha256": "ffbb6e85ffa121f00dcd97205465484fbdc8516ea75f45ba0fc8a2767c20851d",
       "reader_lines": 68,
       "summary": "reader checksum note added"
     },
@@ -931,9 +1392,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "295457bce75681c2b50220b85d95160ddc706430a8cab5bac32e844152bdc260",
+      "source_sha256": "2b998e3e5ce7a5b28839bcde3eb76775b133925ff95fc4cc87a63049035dd4a6",
       "source_lines": 435,
-      "reader_sha256": "0561929f8ed1966c16608e4ed400b38739d12febdf2452125f911fa9dc1e45c7",
+      "reader_sha256": "2cafc53ba3dbad404b340dbe72a25eeb4f0186438f5811385fd50f319870b8c0",
       "reader_lines": 435,
       "summary": "standalone reader metadata export"
     }
