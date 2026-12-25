@@ -1,0 +1,1067 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "decimal_stationary_balance",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_reverse_stochastic",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rev_paths_4step_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "loops_9step_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "poisson_deg3_zero_residual",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perron_250th_power_ceilings",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perron_r_max_lt_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sigma10_gt_00517263",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "perron_r580_times_8_lt_1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "polylog_raw_outward",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_prime_rates",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_drift_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_clock_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bridge_slack_wide",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bridge_slack_tight",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bridge_slack_dec",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deadline_absorption_classical",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "deadline_absorption_decimal",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tilt_14bit_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding_13_284_298",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "rounding_299_228_lt_2128",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "k_2_40_absorption",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "headroom_bracket",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "band_ratio_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "band_product_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "nine8_lt_five8_two7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cum_factor_eq_5",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "no_odd_mod210_hits",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "sparse_spine_40_terms",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "spine_tail_const_eq_6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reserve_7_8_gamma_bracket",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "reserve_7_8_tail_and_contr",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "ceiling_pref_rat_bounds",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cap24_ceiling_25_rows",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_escape_93_80",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_log3_2_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "h2_half_enclosure",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "paper1_two_window_gain",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "holder_c3_beats_c2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cond_budget_d1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "cond_budget_d2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "copy_ceiling_q4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "copy_ceiling_q6",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "copy_ceiling_q8",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "fejer_22_7_sq_lt_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "af_srs_faithful_1_500",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "af_grid_exact_tallies",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_roles_match_compared",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_main_split_matches_fidelity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_main_library_lemma",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_s3_compared_theorems",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_main_split_total",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_cmp_partition",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_receipt_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "lean_barriers_count",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "af_replay_max": {
+      "auxiliary": false,
+      "key": "af_replay_max",
+      "note": "Exhaustive z upper bound replayed in compute.py",
+      "ratio": null,
+      "raw": "500",
+      "tex": "500",
+      "word": "five hundred"
+    },
+    "af_rules_count": {
+      "auxiliary": false,
+      "key": "af_rules_count",
+      "note": "Number of rules in avoid-five SRS AF",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "band_ratio_dec": {
+      "auxiliary": false,
+      "key": "band_ratio_dec",
+      "note": "Upper-rounded 6-digit bound for 150801/49597 = 3.04052664... < 3.040527",
+      "ratio": null,
+      "raw": "3.0405266447567394",
+      "tex": "3.040527",
+      "word": null
+    },
+    "bridge_d_dec": {
+      "auxiliary": false,
+      "key": "bridge_d_dec",
+      "note": "Scale-tower decay order D for decimal h=0.0052334",
+      "ratio": null,
+      "raw": "1046681",
+      "tex": "1{,}046{,}681",
+      "word": null
+    },
+    "bridge_d_tight": {
+      "auxiliary": false,
+      "key": "bridge_d_tight",
+      "note": "Scale-tower decay order D for classical tight h=0.05524",
+      "ratio": null,
+      "raw": "27620001",
+      "tex": "27{,}620{,}001",
+      "word": null
+    },
+    "bridge_d_wide": {
+      "auxiliary": false,
+      "key": "bridge_d_wide",
+      "note": "Scale-tower decay order D for classical wide h=0.055",
+      "ratio": null,
+      "raw": "1101",
+      "tex": "1101",
+      "word": "one thousand one hundred one"
+    },
+    "cap24_ceil_8": {
+      "auxiliary": false,
+      "key": "cap24_ceil_8",
+      "note": "135/139 to 8 decimals",
+      "ratio": null,
+      "raw": "0.9712230215827338",
+      "tex": "0.97122302",
+      "word": null
+    },
+    "cap24_rows": {
+      "auxiliary": false,
+      "key": "cap24_rows",
+      "note": "Row count of cap-24 height-ceiling witness",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "claim_main_aux": {
+      "auxiliary": false,
+      "key": "claim_main_aux",
+      "note": "Section 1 auxiliary lemmas proved in Lean 4 (Prop. 2, Lems 9, 10, Prop 13)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "claim_main_cmp": {
+      "auxiliary": false,
+      "key": "claim_main_cmp",
+      "note": "All numbered results proved directly as compared Lean 4 theorems (10 in Sec 1 + 4 in Sec 3)",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "claim_main_lean": {
+      "auxiliary": false,
+      "key": "claim_main_lean",
+      "note": "All numbered results proved in Lean 4 (14 compared + Prop. 6 library-only; Thm 1 conditional on (T))",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "claim_main_numeric": {
+      "auxiliary": false,
+      "key": "claim_main_numeric",
+      "note": "Section 1 closed numerical checks proved in Lean 4 (Props 3, 4, 6)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "claim_main_thm_lean": {
+      "auxiliary": false,
+      "key": "claim_main_thm_lean",
+      "note": "Main theorems proved in Lean 4 (3 unconditional: Thms 7, 8, 12; 1 conditional on (T): Thm 1)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "claim_main_thm_total": {
+      "auxiliary": false,
+      "key": "claim_main_thm_total",
+      "note": "Total main theorems in Paper 4 (Thms 1, 5, 7, 8, 11, 12, 14)",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "claim_main_thm_uncond": {
+      "auxiliary": false,
+      "key": "claim_main_thm_uncond",
+      "note": "Unconditional main theorems proved in Lean 4 (Thms 7, 8, 12)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "claim_main_total": {
+      "auxiliary": false,
+      "key": "claim_main_total",
+      "note": "Total numbered results (15 Lean + 3 written compound main theorems)",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "claim_s3_lean": {
+      "auxiliary": false,
+      "key": "claim_s3_lean",
+      "note": "Section 3 numbered finite-step results proved in Lean 4 (Lems 19-21, Prop 22)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "clock_factor_5": {
+      "auxiliary": false,
+      "key": "clock_factor_5",
+      "note": "Decimal first-passage clock factor 1/|mu| truncated to 5 decimals",
+      "ratio": null,
+      "raw": "14.90744",
+      "tex": "14.90744",
+      "word": null
+    },
+    "clock_factor_7": {
+      "auxiliary": false,
+      "key": "clock_factor_7",
+      "note": "Decimal first-passage clock factor 1/|mu| truncated to 7 decimals",
+      "ratio": null,
+      "raw": "14.9074441",
+      "tex": "14.9074441",
+      "word": null
+    },
+    "cmp_aux": {
+      "auxiliary": false,
+      "key": "cmp_aux",
+      "note": "Compared auxiliary declarations in strict role partition",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "cmp_core": {
+      "auxiliary": false,
+      "key": "cmp_core",
+      "note": "Compared structural core declarations in strict role partition",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "cmp_numeric": {
+      "auxiliary": false,
+      "key": "cmp_numeric",
+      "note": "Compared numbered numeric declarations in strict role partition",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "cmp_theorems": {
+      "auxiliary": false,
+      "key": "cmp_theorems",
+      "note": "Compared pure-kernel declarations registered in Challenge.lean / comparator.json",
+      "ratio": null,
+      "raw": "79",
+      "tex": "79",
+      "word": "seventy-nine"
+    },
+    "cum_factor": {
+      "auxiliary": false,
+      "key": "cum_factor",
+      "note": "Cumulative constant 1/2 + 9/4 + 9/4 = 5",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "d_req_1": {
+      "auxiliary": false,
+      "key": "d_req_1",
+      "note": "Impossible conditioning dimension floor at eta=0.05",
+      "ratio": null,
+      "raw": "1.3293",
+      "tex": "1.3293",
+      "word": null
+    },
+    "d_req_2": {
+      "auxiliary": false,
+      "key": "d_req_2",
+      "note": "Impossible conditioning dimension floor for second h=0.0548647",
+      "ratio": null,
+      "raw": "1.4027",
+      "tex": "1.4027",
+      "word": null
+    },
+    "dec_mom_den": {
+      "auxiliary": false,
+      "key": "dec_mom_den",
+      "note": "Denominator of decimal escape first-moment lower bound",
+      "ratio": null,
+      "raw": "80",
+      "tex": "80",
+      "word": "eighty"
+    },
+    "dec_mom_num": {
+      "auxiliary": false,
+      "key": "dec_mom_num",
+      "note": "Numerator of decimal escape first-moment lower bound",
+      "ratio": null,
+      "raw": "93",
+      "tex": "93",
+      "word": "ninety-three"
+    },
+    "drift_mu_11": {
+      "auxiliary": false,
+      "key": "drift_mu_11",
+      "note": "Decimal mean log-slope mu to 11 decimals",
+      "ratio": null,
+      "raw": "-0.06708057987425556",
+      "tex": "-0.06708057987",
+      "word": null
+    },
+    "eps_den": {
+      "auxiliary": false,
+      "key": "eps_den",
+      "note": "Denominator of classical 7/8 reserve surplus eps",
+      "ratio": null,
+      "raw": "7516192768",
+      "tex": "7{,}516{,}192{,}768",
+      "word": null
+    },
+    "eps_num": {
+      "auxiliary": false,
+      "key": "eps_num",
+      "note": "Numerator of classical 7/8 reserve surplus eps",
+      "ratio": null,
+      "raw": "1557",
+      "tex": "1557",
+      "word": "one thousand five hundred fifty-seven"
+    },
+    "fejer_sq_den": {
+      "auxiliary": false,
+      "key": "fejer_sq_den",
+      "note": "Denominator of (22/7)^2 = 484/49",
+      "ratio": null,
+      "raw": "49",
+      "tex": "49",
+      "word": "forty-nine"
+    },
+    "fejer_sq_num": {
+      "auxiliary": false,
+      "key": "fejer_sq_num",
+      "note": "Numerator of (22/7)^2 = 484/49",
+      "ratio": null,
+      "raw": "484",
+      "tex": "484",
+      "word": "four hundred eighty-four"
+    },
+    "five8_two7": {
+      "auxiliary": false,
+      "key": "five8_two7",
+      "note": "5^8 * 2^7",
+      "ratio": null,
+      "raw": "50000000",
+      "tex": "50{,}000{,}000",
+      "word": null
+    },
+    "gamma_den": {
+      "auxiliary": false,
+      "key": "gamma_den",
+      "note": "Denominator of classical 7/8 reserve gamma",
+      "ratio": null,
+      "raw": "4831838208",
+      "tex": "4{,}831{,}838{,}208",
+      "word": null
+    },
+    "gamma_num": {
+      "auxiliary": false,
+      "key": "gamma_num",
+      "note": "Numerator of classical 7/8 reserve gamma",
+      "ratio": null,
+      "raw": "8738873",
+      "tex": "8{,}738{,}873",
+      "word": null
+    },
+    "grid_cells_per_sys": {
+      "auxiliary": false,
+      "key": "grid_cells_per_sys",
+      "note": "Grid cells per system (4a or 4c)",
+      "ratio": null,
+      "raw": "120",
+      "tex": "120",
+      "word": "one hundred twenty"
+    },
+    "grid_cells_total": {
+      "auxiliary": false,
+      "key": "grid_cells_total",
+      "note": "Combined grid cells across 4a and 4c",
+      "ratio": null,
+      "raw": "240",
+      "tex": "240",
+      "word": "two hundred forty"
+    },
+    "grid_to_per_sys": {
+      "auxiliary": false,
+      "key": "grid_to_per_sys",
+      "note": "Timeout cells per system (4a or 4c)",
+      "ratio": null,
+      "raw": "27",
+      "tex": "27",
+      "word": "twenty-seven"
+    },
+    "grid_to_total": {
+      "auxiliary": false,
+      "key": "grid_to_total",
+      "note": "Combined timeout cells across 4a and 4c",
+      "ratio": null,
+      "raw": "54",
+      "tex": "54",
+      "word": "fifty-four"
+    },
+    "grid_unrun_per_sys": {
+      "auxiliary": false,
+      "key": "grid_unrun_per_sys",
+      "note": "Unrun cells per system (4a or 4c)",
+      "ratio": null,
+      "raw": "36",
+      "tex": "36",
+      "word": "thirty-six"
+    },
+    "grid_unrun_total": {
+      "auxiliary": false,
+      "key": "grid_unrun_total",
+      "note": "Combined unrun cells across 4a and 4c",
+      "ratio": null,
+      "raw": "72",
+      "tex": "72",
+      "word": "seventy-two"
+    },
+    "grid_unsat_per_sys": {
+      "auxiliary": false,
+      "key": "grid_unsat_per_sys",
+      "note": "Solver-reported UNSAT cells per system (4a or 4c)",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "grid_unsat_total": {
+      "auxiliary": false,
+      "key": "grid_unsat_total",
+      "note": "Combined solver-reported UNSAT cells across 4a and 4c (no refutation logged or checked)",
+      "ratio": null,
+      "raw": "114",
+      "tex": "114",
+      "word": "one hundred fourteen"
+    },
+    "h2_half_8": {
+      "auxiliary": false,
+      "key": "h2_half_8",
+      "note": "Unrestricted Cauchy-Schwarz floor H/2 to 8 decimals",
+      "ratio": null,
+      "raw": "0.4749777635941653",
+      "tex": "0.47497776",
+      "word": null
+    },
+    "h2_log3_2_7": {
+      "auxiliary": false,
+      "key": "h2_log3_2_7",
+      "note": "Classical one-window entropy H_2(log_3 2) to 7 decimals",
+      "ratio": null,
+      "raw": "0.9499555271883307",
+      "tex": "0.9499555",
+      "word": null
+    },
+    "headroom_lo": {
+      "auxiliary": false,
+      "key": "headroom_lo",
+      "note": "Lower bound on 4e-9 * 2^40",
+      "ratio": null,
+      "raw": "4398.04",
+      "tex": "4{,}398.04",
+      "word": null
+    },
+    "holder_c2": {
+      "auxiliary": false,
+      "key": "holder_c2",
+      "note": "C_2 in third-moment improvement witness",
+      "ratio": null,
+      "raw": "575",
+      "tex": "575",
+      "word": "five hundred seventy-five"
+    },
+    "holder_c3": {
+      "auxiliary": false,
+      "key": "holder_c3",
+      "note": "C_3 in third-moment improvement witness",
+      "ratio": null,
+      "raw": "1023",
+      "tex": "1023",
+      "word": "one thousand twenty-three"
+    },
+    "lean_total_files": {
+      "auxiliary": false,
+      "key": "lean_total_files",
+      "note": "Total .lean files in lean/ including Challenge and Solution",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "lib_only_decls": {
+      "auxiliary": false,
+      "key": "lib_only_decls",
+      "note": "Library-only proved declarations verified in Verify.lean outside comparator.json",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "loop_delta_0": {
+      "auxiliary": false,
+      "key": "loop_delta_0",
+      "note": "9-step additive delta for chart 0",
+      "ratio": null,
+      "raw": "320",
+      "tex": "320",
+      "word": "three hundred twenty"
+    },
+    "loop_delta_1": {
+      "auxiliary": false,
+      "key": "loop_delta_1",
+      "note": "9-step additive delta for chart 1",
+      "ratio": null,
+      "raw": "100",
+      "tex": "100",
+      "word": "one hundred"
+    },
+    "loop_delta_2": {
+      "auxiliary": false,
+      "key": "loop_delta_2",
+      "note": "9-step additive delta for chart 2",
+      "ratio": null,
+      "raw": "200",
+      "tex": "200",
+      "word": "two hundred"
+    },
+    "loop_delta_3": {
+      "auxiliary": false,
+      "key": "loop_delta_3",
+      "note": "9-step additive delta for chart 3",
+      "ratio": null,
+      "raw": "800",
+      "tex": "800",
+      "word": "eight hundred"
+    },
+    "loop_delta_4": {
+      "auxiliary": false,
+      "key": "loop_delta_4",
+      "note": "9-step additive delta for chart 4",
+      "ratio": null,
+      "raw": "400",
+      "tex": "400",
+      "word": "four hundred"
+    },
+    "loop_lcm": {
+      "auxiliary": false,
+      "key": "loop_lcm",
+      "note": "lcm of the five 9-step loop additive deltas",
+      "ratio": null,
+      "raw": "1600",
+      "tex": "1600",
+      "word": "one thousand six hundred"
+    },
+    "nine_pow_8": {
+      "auxiliary": false,
+      "key": "nine_pow_8",
+      "note": "9^8",
+      "ratio": null,
+      "raw": "43046721",
+      "tex": "43{,}046{,}721",
+      "word": null
+    },
+    "odd_mod210_hits": {
+      "auxiliary": false,
+      "key": "odd_mod210_hits",
+      "note": "Count of odd residues mod 210 mapping to 0 mod 105",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "one_win_dec_exp": {
+      "auxiliary": false,
+      "key": "one_win_dec_exp",
+      "note": "Upper bound on 1 - sigma_10, exactly 1 - sigma10_lb",
+      "ratio": null,
+      "raw": "0.99482737",
+      "tex": "0.99482737",
+      "word": null
+    },
+    "outside_barriers_count": {
+      "auxiliary": false,
+      "key": "outside_barriers_count",
+      "note": "Outside-Lean boundary groups documented in BARRIERS.md (U1-U5)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "outside_main_count": {
+      "auxiliary": false,
+      "key": "outside_main_count",
+      "note": "Compound main theorems remaining written (Thms 5, 11, 14)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "p1_two_win_gain": {
+      "auxiliary": false,
+      "key": "p1_two_win_gain",
+      "note": "Certified lower bound on Paper 1 two-window extra gain over 1 - H",
+      "ratio": null,
+      "raw": "0.0051955",
+      "tex": "0.0051955",
+      "word": null
+    },
+    "perron_r_den": {
+      "auxiliary": false,
+      "key": "perron_r_den",
+      "note": "Exact denominator of certified t=27/250 Perron ratio R",
+      "ratio": null,
+      "raw": "4829054255000000000",
+      "tex": "4{,}829{,}054{,}255{,}000{,}000{,}000",
+      "word": null
+    },
+    "perron_r_num": {
+      "auxiliary": false,
+      "key": "perron_r_num",
+      "note": "Exact numerator of certified t=27/250 Perron ratio R",
+      "ratio": null,
+      "raw": "4811771190836044491",
+      "tex": "4{,}811{,}771{,}190{,}836{,}044{,}491",
+      "word": null
+    },
+    "perron_r_upper": {
+      "auxiliary": false,
+      "key": "perron_r_upper",
+      "note": "Certified upper bound on R",
+      "ratio": null,
+      "raw": "0.9964211",
+      "tex": "0.9964211",
+      "word": null
+    },
+    "perron_v_0": {
+      "auxiliary": false,
+      "key": "perron_v_0",
+      "note": "Perron test vector entry v_0",
+      "ratio": null,
+      "raw": "10000000000",
+      "tex": "10{,}000{,}000{,}000",
+      "word": null
+    },
+    "perron_v_1": {
+      "auxiliary": false,
+      "key": "perron_v_1",
+      "note": "Perron test vector entry v_1",
+      "ratio": null,
+      "raw": "8404487576",
+      "tex": "8{,}404{,}487{,}576",
+      "word": null
+    },
+    "perron_v_2": {
+      "auxiliary": false,
+      "key": "perron_v_2",
+      "note": "Perron test vector entry v_2",
+      "ratio": null,
+      "raw": "9658108510",
+      "tex": "9{,}658{,}108{,}510",
+      "word": null
+    },
+    "perron_v_3": {
+      "auxiliary": false,
+      "key": "perron_v_3",
+      "note": "Perron test vector entry v_3",
+      "ratio": null,
+      "raw": "9646266837",
+      "tex": "9{,}646{,}266{,}837",
+      "word": null
+    },
+    "perron_v_4": {
+      "auxiliary": false,
+      "key": "perron_v_4",
+      "note": "Perron test vector entry v_4",
+      "ratio": null,
+      "raw": "9458029208",
+      "tex": "9{,}458{,}029{,}208",
+      "word": null
+    },
+    "polylog_exp": {
+      "auxiliary": false,
+      "key": "polylog_exp",
+      "note": "Certified polylogarithmic descent exponent B = 290",
+      "ratio": null,
+      "raw": "290",
+      "tex": "290",
+      "word": "two hundred ninety"
+    },
+    "polylog_raw": {
+      "auxiliary": false,
+      "key": "polylog_raw",
+      "note": "Outward-rounded upper bound on 3/(2 sigma_10) from certified R",
+      "ratio": null,
+      "raw": "289.9879",
+      "tex": "289.9879",
+      "word": null
+    },
+    "pref_bound": {
+      "auxiliary": false,
+      "key": "pref_bound",
+      "note": "Upper bound 65 + 3*41 = 188 at K = 2^40",
+      "ratio": null,
+      "raw": "188",
+      "tex": "188",
+      "word": "one hundred eighty-eight"
+    },
+    "public_theorems": {
+      "auxiliary": false,
+      "key": "public_theorems",
+      "note": "Total public pure-kernel Lean 4 theorem declarations (compared + library-only)",
+      "ratio": null,
+      "raw": "99",
+      "tex": "99",
+      "word": "ninety-nine"
+    },
+    "q4_ceil": {
+      "auxiliary": false,
+      "key": "q4_ceil",
+      "note": "Copy-count extra-saving ceiling at q=4",
+      "ratio": null,
+      "raw": "0.0089606",
+      "tex": "0.0089606",
+      "word": null
+    },
+    "q6_ceil": {
+      "auxiliary": false,
+      "key": "q6_ceil",
+      "note": "Copy-count extra-saving ceiling at q=6",
+      "ratio": null,
+      "raw": "0.0065979",
+      "tex": "0.0065979",
+      "word": null
+    },
+    "q8_ceil": {
+      "auxiliary": false,
+      "key": "q8_ceil",
+      "note": "Copy-count extra-saving ceiling at q=8",
+      "ratio": null,
+      "raw": "0.0052212",
+      "tex": "0.0052212",
+      "word": null
+    },
+    "sanity_checks": {
+      "auxiliary": false,
+      "key": "sanity_checks",
+      "note": "Kernel-checked Sanity.lean affirmative/negative/nonvacuous theorems",
+      "ratio": null,
+      "raw": "219",
+      "tex": "219",
+      "word": "two hundred nineteen"
+    },
+    "sigma10_lb": {
+      "auxiliary": false,
+      "key": "sigma10_lb",
+      "note": "Certified lower bound on sigma_10",
+      "ratio": null,
+      "raw": "0.00517263",
+      "tex": "0.00517263",
+      "word": null
+    },
+    "spine_s0": {
+      "auxiliary": false,
+      "key": "spine_s0",
+      "note": "First term s_0 of sparse escaping spine",
+      "ratio": null,
+      "raw": "4725",
+      "tex": "4725",
+      "word": "four thousand seven hundred twenty-five"
+    },
+    "spine_s1": {
+      "auxiliary": false,
+      "key": "spine_s1",
+      "note": "Second term s_1 of sparse escaping spine",
+      "ratio": null,
+      "raw": "6405",
+      "tex": "6405",
+      "word": "six thousand four hundred five"
+    },
+    "spine_s2": {
+      "auxiliary": false,
+      "key": "spine_s2",
+      "note": "Third term s_2 of sparse escaping spine",
+      "ratio": null,
+      "raw": "8085",
+      "tex": "8085",
+      "word": "eight thousand eighty-five"
+    },
+    "spine_tail_const": {
+      "auxiliary": false,
+      "key": "spine_tail_const",
+      "note": "Geometric tail constant 1/(1 - 5/6) = 6",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "spine_terms_checked": {
+      "auxiliary": false,
+      "key": "spine_terms_checked",
+      "note": "Number of spine terms verified",
+      "ratio": null,
+      "raw": "40",
+      "tex": "40",
+      "word": "forty"
+    },
+    "states_14": {
+      "auxiliary": false,
+      "key": "states_14",
+      "note": "State count 25 * 2 * 3^13 at Q = 3^14",
+      "ratio": null,
+      "raw": "79716150",
+      "tex": "79{,}716{,}150",
+      "word": null
+    },
+    "verify_decls": {
+      "auxiliary": false,
+      "key": "verify_decls",
+      "note": "Total audited declarations (theorems + definitions/inductives) in CollatzBarriers/Verify.lean",
+      "ratio": null,
+      "raw": "176",
+      "tex": "176",
+      "word": "one hundred seventy-six"
+    }
+  }
+}

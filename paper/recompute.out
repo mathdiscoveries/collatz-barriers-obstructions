@@ -1,0 +1,38 @@
+Paper 4 (Draft 4) exact stdlib recomputation receipt
+  section1_concept_box    = spine: [4725, 6405, 8085] True (tex_verbatim=True)
+== Theorem 1 & Propositions 2-4: Transport, 5-Chart Algebra & B=290 ==
+  stationary_pi           = ['1/3', '1/5', '1/15', '4/15', '2/15']
+  prime_rates_3_5_7       = 4/15, 1/6, 1/30
+  drift_mu_enclosure      = -67080579874256/10^15 <= mu <= -67080579874255/10^15
+  clock_inv_abs_mu        = 14907444179441029/10^15 <= 1/|mu| <= 14907444179441030/10^15
+  loops_9step_deltas      = [320, 100, 200, 800, 400] (lcm=1600)
+  rev_paths_4step_checked = 80 (exact 1/(5*2^4))
+  poisson_deg3_telescope  = PASS (exact Fraction, 0 residual)
+  cert_t27_250_R          = 4811771190836044491/4829054255000000000
+  sigma_10_lower_bound    > 517263/10^8 (R^580 * 8 < 1 => B=290)
+== Theorem 5 & Proposition 6: Two-Window Bridge & Shell Rounding ==
+  bridge_classical_wide  = h=0.0550000 < g=0.055100000 (r=1, D=1101)
+  bridge_classical_tight = h=0.0552400 < g=0.055240004 (r=1, D=27620001)
+  bridge_decimal_0052334 = h=0.0052334 < g=0.005233430 (r=3, D=1046681)
+  shell_rounding_budget   = 13*2^84 + 2^98 < 2^99; 2^65(k+1)^3
+  prefactor_absorption    = K=2^40: 188 < 4398.04 < 4e-9*2^40 = 4398.0465...
+  band_slope_ratio        = 3.040527 < 3.041
+  cumulative_factor_5     = 9^8 = 43046721 < 50000000 = 5^8*2^7 ((9/5)^8 < 2^7 => < 5)
+== Theorems 7-8, 11 & Lemmas 9-10: Wall, Sparse Edits & Reserves ==
+  sparse_spine_first3     = [4725, 6405, 8085] (40 terms checked)
+  odd_shortcut_mod_105    = 0 hits across all odd mod 210
+  theta1_escape_constant  = E(X,Y) <= 6 X/Y (sum (5/6)^k = 6)
+  reserve_7_8_states      = 79716150 (gamma=8738873/4831838208)
+  reserve_7_8_threshold   = 1/2261 < gamma/5^(7/8) < 1/2260
+  reserve_7_8_eps         = 1557/7516192768
+  height_ceiling_135_139  = PASS (25 rows <= 9999993/10000000, max=0.999999255)
+  decimal_escape_moment   = 93/80 (s=1247/2500)
+== Theorems 12, 14 & Proposition 13: Obstructions & AF SRS ==
+  classical_H2_log3_2     = 0.949955527188 (H/2=0.47497776)
+  holder_example          = C2=575, C3=1023 (exact cube/sq PASS)
+  cond_budget_d_req       > 1.3293 (eta=0.05) & > 1.4027 (2nd stage)
+  extra_saving_ceilings   = q=4:<0.0089606, q=6:<0.0065979, q=8:<0.0052212 (Paper1 gain > 0.0051955)
+  fejer_pi2_lt_10         = (22/7)^2 = 484/49 < 10 (PASS)
+  af_srs_faithful_1_500   = PASS (early@3=18, early@7=15)
+  af_grid_outcomes        = 4a:(57U,27T,36-), 4c:(57U,27T,36-), total=(114U,54T,72-)
+ALL CHECKS PASSED.
