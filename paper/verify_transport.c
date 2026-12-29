@@ -19,8 +19,8 @@
  *   Stage 5 (-p 5): Independent 128-bit outward-series recomputation of both
  *                   classical two-window rectangle certificates (sigma=10^{-4}
  *                   < 0.9449 and sigma=10^{-7} < 0.944759996).
- *   Stage 6 (-p 6): Exact 128-bit verification of explicit-shell-count.md,
- *                   exceptional-scale-count.md, and strict-slack bridge
+ *   Stage 6 (-p 6): Exact 128-bit verification of the explicit shell count,
+ *                   the exceptional scale count, and strict-slack bridge
  *                   parameters (g > h, eta, D) for 0.055, 0.05524, 0.0052334.
  */
 
@@ -567,7 +567,7 @@ static int stage2_decimal_loops(int plant) {
  * ========================================================================= */
 static int stage3_mixing(int plant) {
     /*
-     * 1. Test mixing.tex Eq. (101): 4 * u_{j+1} = D_j * u_j + Q * z_j for odd Q,
+     * 1. Test the offset recursion: 4 * u_{j+1} = D_j * u_j + Q * z_j for odd Q,
      *    D_j in {1, 3, 9}, centered u in (-Q/2, Q/2). Under (4 + 9)*eps < 1/2
      *    (take eps = 1/28), EVERY consecutive small pair |u_j|/Q < eps and
      *    |u_{j+1}|/Q < eps MUST satisfy z_j == 0 and v_2(u_{j+1}) == v_2(u_j) - 2!
@@ -998,7 +998,7 @@ static int stage6_rounding_and_bridge(int plant) {
         FAIL("Threshold k = 2^{40} margin check failed");
     }
 
-    /* 4. Check exceptional-scale-count.md: (9/5)^8 < 2^7 and 1/2 + 9/4 + 9/4 == 5. */
+    /* 4. Check the exceptional scale count: (9/5)^8 < 2^7 and 1/2 + 9/4 + 9/4 == 5. */
     uint64_t pow9_8 = 43046721ULL;
     uint64_t pow5_8_2_7 = 390625ULL * 128ULL;
     uint64_t cap_const = (plant == 6) ? 4ULL : 5ULL;
