@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone exact-arithmetic verifier for Paper 4 (Draft 4).
+"""Standalone exact-arithmetic verifier for Paper 4 (Draft 5).
 
-Reproduces every headline constant, algebraic identity, transport loop,
-Poisson telescoping hierarchy, classical shell rounding bound, sparse
-escaping spine, inverse-tree reserve certificate, conditioning budget,
-and avoid-five SRS faithfulness/grid count in
-hughes-collatz-barriers-obstructions-draft4.tex using only the Python standard
-library and exact integer / Fraction arithmetic in all assertions.
+Checks selected constants and identities, a cubic Poisson sample,
+spine examples, reserve arithmetic and the cap-24 ceiling witness,
+finite AF rewrites against the partial map and the logged grid totals.
+The large reserve certificates and the C rectangle tests are separate.
 """
 
 # Standard Library
@@ -145,7 +143,7 @@ def verify_section1_box(tex_path):
 
 
 def verify_theorem_1():
-    """Verify 5-chart transport algebra, 9-step loops, Poisson, & B = 290."""
+    """Check five-chart identities, loops, a cubic sample and B = 290."""
     lines = ['== Theorem 1 & Propositions 2-4: Transport, 5-Chart Algebra & B=290 ==']
     fwd_edges = []
     for s, d in enumerate(MULTIPLIERS):
@@ -225,7 +223,7 @@ def verify_theorem_1():
     lcm_delta = math.lcm(*deltas)
     assert lcm_delta == 1600
 
-    # 3. Exact 5-chart symbolic Poisson telescoping on degree-3 polynomials
+    # 3. Sample one cubic at three points with rational substitutes for logs.
     l2, l3, l5, l7 = (
         Fraction(7, 10), Fraction(11, 10), Fraction(8, 5), Fraction(2, 1),
     )
@@ -455,7 +453,7 @@ def verify_theorem_2():
 
 
 def verify_theorem_3():
-    """Verify theta = 1 wall, sparse spine, & inverse-tree certificates."""
+    """Check spine examples, congruences, reserve constants and cap-24 rows."""
     lines = [
         '== Theorems 7-8, 11 & Lemmas 9-10: Wall, Sparse Edits & Reserves =='
     ]
@@ -544,7 +542,7 @@ def verify_theorem_3():
 
 
 def verify_theorem_4():
-    """Verify conditioning budgets, Fejer majorant, & AF SRS grid/rules."""
+    """Check conditioning constants, (22/7)^2 < 10, AF examples and tallies."""
     lines = ['== Theorems 12, 14 & Proposition 13: Obstructions & AF SRS ==']
     ln2_lo, ln2_hi = ln_bounds(Fraction(2), terms=35)
     ln3_lo, ln3_hi = ln_bounds(Fraction(3), terms=35)
@@ -606,7 +604,7 @@ def verify_theorem_4():
         assert save_hi > exp_save - Fraction(1, 10**7)
         q_ceilings.append((q_cp, float(exp_lim), float(exp_save)))
 
-    # Aggregate Fejer majorant: pi^2 < (22/7)^2 = 484/49 < 10
+    # Check the rational step (22/7)^2 = 484/49 < 10.
     assert Fraction(22, 7) ** 2 < 10
 
     # Avoid-five 12-rule SRS AF exact faithfulness on z = 1..500
@@ -706,7 +704,7 @@ def verify_theorem_4():
         + ', '.join(f'q={q}:<{sv:.7f}' for q, _, sv in q_ceilings)
         + ' (Paper1 gain > 0.0051955)'
     )
-    lines.append('  fejer_pi2_lt_10         = (22/7)^2 = 484/49 < 10 (PASS)')
+    lines.append('  rational_square_lt_10   = (22/7)^2 = 484/49 < 10 (PASS)')
     lines.append(
         f'  af_srs_faithful_1_500   = PASS '
         f'(early@3={early_3}, early@7={early_7})'
@@ -720,9 +718,9 @@ def verify_theorem_4():
 
 
 def main():
-    """Run all Paper 4 exact verifications and write recompute.out."""
+    """Print the Python checks and optionally save the receipt."""
     parser = argparse.ArgumentParser(
-        description='Exact stdlib verifier for Paper 4 (Draft 4).'
+        description='Exact stdlib verifier for Paper 4 (Draft 5).'
     )
     parser.add_argument(
         '-o', '--output', default='',
@@ -732,12 +730,12 @@ def main():
 
     here = os.path.dirname(os.path.abspath(__file__))
     tex_path = os.path.join(
-        here, 'hughes-collatz-barriers-obstructions-draft4.tex',
+        here, 'hughes-collatz-barriers-obstructions-draft5.tex',
     )
 
     box_out, tex_ok = verify_section1_box(tex_path)
     out_lines = [
-        'Paper 4 (Draft 4) exact stdlib recomputation receipt',
+        'Paper 4 (Draft 5) exact stdlib recomputation receipt',
         f'  section1_concept_box    = {box_out} (tex_verbatim={tex_ok})',
     ]
     out_lines.extend(verify_theorem_1())

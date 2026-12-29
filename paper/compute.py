@@ -1,12 +1,11 @@
-"""Hermetic exact-arithmetic verifier and emitter for Paper 4 (Draft 4).
+"""Hermetic exact-arithmetic verifier and emitter for Paper 4 (Draft 5).
 
-Reproduces every computed constant, 5-chart transport loop, degree-3 Poisson
-telescoping hierarchy, decimal t = 27/250 Perron and B = 290 bound, two-window
-bridge slacks, classical 14-bit shell rounding and K = 2^40 absorption, sparse
-escaping spine, Q = 3^14 reserve constants and 25-row cap-24 135/139 ceiling,
-decimal 93/80 escape first moment, conditioning dimension walls and copy-count
-ceilings, Fejer pi^2 < 10 bound, avoid-five AF SRS faithfulness on z = 1..500,
-240-cell bounded SAT grid tally, and live Lean 4 CollatzBarriers metadata.
+Emits constants and checks five-chart loops, a cubic Poisson sample,
+the decimal Perron bound at t = 27/250 and B = 290, bridge slacks, shell
+rounding, spine examples, reserve constants, the 25-row cap-24 ceiling
+witness, decimal escape and conditioning arithmetic, (22/7)^2 < 10,
+AF rewrites against the partial map on 1..500 and reported grid totals.
+Reads the mounted Lean package for declaration and audit counts.
 """
 
 # Standard Library
@@ -192,7 +191,7 @@ def compute_transport(e: Emitter) -> None:
     lcm_delta = math.lcm(*deltas)
     e.check('loops_9step_exact', ratios_ok and lcm_delta == 1600)
 
-    # Exact degree-3 symbolic Poisson telescoping
+    # Sample one cubic at three points with rational substitutes for logs.
     l2, l3, l5, l7 = Fraction(7, 10), Fraction(11, 10), Fraction(8, 5), Fraction(2, 1)
     log_m = {1: Fraction(0), 3: l3, 5: l5, 7: l7, 9: 2 * l3}
     p_ops = [[[Fraction(0)] * 5 for _ in range(5)] for _ in range(5)]
