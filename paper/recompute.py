@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone exact-arithmetic verifier for Paper 4 (Draft 7).
+"""Standalone exact-arithmetic verifier for Paper 4 (Draft 8).
 
 Checks selected constants and identities, a cubic Poisson sample,
 spine examples, reserve arithmetic and the cap-24 ceiling witness,
@@ -720,7 +720,7 @@ def verify_theorem_4():
 def main():
     """Print the Python checks and optionally save the receipt."""
     parser = argparse.ArgumentParser(
-        description='Exact stdlib verifier for Paper 4 (Draft 7).'
+        description='Exact stdlib verifier for Paper 4 (Draft 8).'
     )
     parser.add_argument(
         '-o', '--output', default='',
@@ -730,12 +730,12 @@ def main():
 
     here = os.path.dirname(os.path.abspath(__file__))
     tex_path = os.path.join(
-        here, 'hughes-collatz-barriers-obstructions-draft7.tex',
+        here, 'hughes-collatz-barriers-obstructions-draft8.tex',
     )
 
     box_out, tex_ok = verify_section1_box(tex_path)
     out_lines = [
-        'Paper 4 (Draft 7) exact stdlib recomputation receipt',
+        'Paper 4 (Draft 8) exact stdlib recomputation receipt',
         f'  section1_concept_box    = {box_out} (tex_verbatim={tex_ok})',
     ]
     out_lines.extend(verify_theorem_1())

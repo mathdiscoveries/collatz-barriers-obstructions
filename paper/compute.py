@@ -1,4 +1,4 @@
-"""Hermetic exact-arithmetic verifier and emitter for Paper 4 (Draft 7).
+"""Hermetic exact-arithmetic verifier and emitter for Paper 4 (Draft 8).
 
 Emits constants and checks five-chart loops, a cubic Poisson sample,
 the decimal Perron bound at t = 27/250 and B = 290, bridge slacks, shell
